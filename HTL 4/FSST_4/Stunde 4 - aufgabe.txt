@@ -1,0 +1,25 @@
+mit dem gelernten der letzten 3 stunden so eine art von libary schreiben
+
+Char* text = "Computer"; // ein string in C 
+char* menu [] = { "Sinus", "White noise", "Menüpunkt 3", ....}
+wenn mehr punkte als auf Display passen scrol Funktion realiesieren
+
+concret: schreibe ein stück code der so alggemein wie öglich ist wo man am ende nur die texte aka menüpunkte ädnert, Cursor up / down wird dann gemacht
+
+Bap: > Sinus
+
+     |
+
+     |
+
+Also das ziel diese Auswahl box soll für jegliche anwednung nutzbar sein und man einfach so wenig wie mässig änder muss fasst wie eine libay
+
+das man das menü änder knna stat signal welche sensoren man reden kann etc... 
+
+Schriebe einen code der es ermöglich abhänihing von so einen construkt ein menü dazustellen und wird durch funktion wieder gegeben. am bestne wäre 2 3 funktion oder classe undas geht schon. nutze dafür ads gelerte der letzen 3 einheiten.
+
+jostick:
+down p12;  up p15;  center p14;
+
+LCD C12832A1Z Display schau wegen pixel größe das das passt und nimm stadart font 
+tereibe von LCD C12832A1Z im project als zip

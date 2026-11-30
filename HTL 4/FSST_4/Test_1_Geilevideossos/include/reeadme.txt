@@ -1,0 +1,53 @@
+geg: ist filter mit differenzengleichung
+
+w[n] = x[n] + 0.877*w[n-1]
+y[n] = 0.0615 * w[n] + 0.0615 * w[n-1]
+
+wir  brauchen eine Klasse die die Diffgleichung implimentiert 
+
+Anforderug:
+
+die drei Koeffizienten  im Konstruktor  als Parameter übergeben
+
+die Klasse soll mit Funktion "calc_y" mit folgende signatur besitzen:
+
+float calc_yn(foat xn); // berechnet y zum y zu Zeitpunkt n // x zum Zeitpunkt  n "anliegt"
+
+in sampel1.cpp zuffallszahlen 0 - 100 generiendort auch  Objekt der Klasse instanzieert werden.
+
+diese obejkt mit den Zffalszaheln fütter 
+
+eignagswert x[n] und ausganswerte y[n] nebeneinader dar stellen // mit printf
+
+die funktion srand() und rand() stehen in mbed.h  zur verfügung 
+
+die  genrerierten werte können aus dem serial montior kopiert werden und mittels excel visuallsiert werden
+
+!bevor das passiert soll aber zuerst! 
+
+die unlocker.bin geused werden
+
+und zu beginn ist das device "gelocked" 
+
+ein 4stelliger code soll eingegeben werden 
+
+die eingabebene zahl soll am Display erscheinen und mit  pot 1 p19  eingstellt werden
+
+durch drpcken und loslassen des buttons (pin p14) soll die aktuelle Zahl bestätigt und zur nächsten gewechselt werden
+
+Sind alle 4 stellen korrekt  so ist unlocked  das soll angezeigt werden (led? oder txt am dispaly) -> wenn unlocked   dann passiert  das erst mit dme filter
+
+wenn für 10sec keine aktion (drehen oder drücken) passiert so soll die bisherige eingabe verworfen werden udn es starte von vorne  
+
+
+
+
+//komtm gerade raus das passt nur %.3f bei y[n] muss ich fixen (hat nach mbed_app.json dann geklappt beim 2 compilen warum kein plan)
+
+n       x[n]    y[n]
+0       11      %.3f 
+1       1       %.3f
+2       50      %.3f
+3       25      %.3f
+
+

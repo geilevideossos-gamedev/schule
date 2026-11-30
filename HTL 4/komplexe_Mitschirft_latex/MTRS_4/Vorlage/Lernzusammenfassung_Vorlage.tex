@@ -1,0 +1,477 @@
+\documentclass[10pt]{article}
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{fullpage}
+\usepackage[a4paper,top=20mm]{geometry}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{changepage}
+\usepackage{adjustbox}
+
+\usepackage[colorinlistoftodos,prependcaption,textsize=tiny]{todonotes}
+\usepackage{circuitikz}
+\usepackage{subcaption}
+
+\newcommand{\unsure}[1]{\todo[linecolor=red,backgroundcolor=red!25,bordercolor=red]{#1}}
+\newcommand{\change}[1]{\todo[linecolor=blue,backgroundcolor=blue!25,bordercolor=blue]{#1}}
+\newcommand{\info}[1]{\todo[linecolor=green,backgroundcolor=green!25,bordercolor=green]{#1}}
+
+\usepackage{listings}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    language=C++
+}
+
+\lstset{
+    style=codestyle,
+    literate={ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+             {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1
+             {ß}{{\ss}}1
+}
+
+%selbst --------------------------------------------------------------
+
+% Times New Roman für Text und Mathematik
+\usepackage{mathptmx} % Times für Text und Mathematik (robust, in TeX Live enthalten)
+
+%------
+\usepackage{xcolor}
+%------
+\usepackage{gensymb}
+%------
+\usepackage{graphicx} % Für \resizebox
+%------
+\usepackage{float}
+\usepackage{tikz}
+%------
+\usepackage{fancyhdr} % Für benutzerdefinierte Kopf- und Fußzeilen
+\usepackage{lastpage} % Für die Gesamtseitenanzahl
+
+\pagestyle{fancy}
+\fancyhf{} % Alle Standard-Kopf- und Fußzeilen löschen
+
+% Kopfzeile
+\renewcommand{\headrulewidth}{0.5pt} % Stärke der Linie
+\setlength{\headheight}{12pt}
+\lhead{Geilevideossos} % Text links
+\chead{MTRS -- Lernzusammenfassung} % Text in der Mitte
+\rhead{Stand «TT.MM.JJJJ»} % Text rechts
+\setlength{\headsep}{0.8cm} % Abstand zwischen Kopfzeile und Textkörper
+
+% Fußzeile
+\fancyfoot[C]{Seite \thepage{} von \pageref{LastPage}} % Seitenzahl und Gesamtzahl anzeigen
+\renewcommand{\footrulewidth}{0.5pt} % Dicke der Linie in der Fußzeile
+\setlength{\footskip}{0.7cm}  % Abstand zwischen Textkörper und Fußzeile
+
+%------
+\usepackage{siunitx}
+%------
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+%------
+\usepackage{enumitem}
+%------
+\renewcommand{\thefootnote}{\textcolor{orange}{\arabic{footnote}}} % Ändert die Farbe der Fußnotenzahl
+%------
+% Für Farbkästen in Angabe
+\usepackage{colortbl}
+\usepackage{placeins}
+
+\definecolor{lightblue}{RGB}{204, 239, 255}
+\definecolor{lightred}{RGB}{255, 102, 102}
+\definecolor{beispielgelb}{RGB}{255, 244, 204}
+%----------------------------------------------------------------
+\usepackage{xurl}
+%----------------------------------------------------------------
+
+% Befehl für klar markierte Beispiel-/Platzhalterwerte
+\newcommand{\bsp}[1]{\textcolor{red!70!black}{\textit{#1}}}
+
+% Mitschrift und Lernzusammenfassung (gleich in MTRS und KSN) -------
+\usepackage{amssymb}
+\usepackage{tabularx}
+\usepackage[most]{tcolorbox}
+\sisetup{locale = DE, per-mode = symbol}
+\pgfplotsset{/pgf/number format/.cd, use comma, 1000 sep={}}
+\graphicspath{{images/}{../Vorlage/images/}{../Input-PDF/}{../Input-MATLAB/}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\definecolor{testfarbe}{RGB}{190, 30, 45}
+\definecolor{formelfarbe}{RGB}{0, 122, 61}
+\definecolor{beispielfarbe}{RGB}{0, 84, 147}
+\definecolor{ergaenzungfarbe}{RGB}{110, 110, 110}
+\definecolor{nachfragenfarbe}{RGB}{204, 85, 0}
+
+\tcbset{
+    msbox/.style={enhanced, breakable, boxrule=0.6pt, arc=1.5mm,
+        left=2mm, right=2mm, top=1mm, bottom=1mm,
+        fonttitle=\bfseries\small, before skip=0.6em, after skip=0.6em}
+}
+\newtcolorbox{testhinweisbox}{msbox, colback=testfarbe!7, colframe=testfarbe, title={Testhinweis}}
+\newtcolorbox{formelbox}[1]{msbox, colback=formelfarbe!5, colframe=formelfarbe, title={Formel: #1}}
+\newtcolorbox{beispiel}[1][Beispiel]{msbox, colback=beispielfarbe!4, colframe=beispielfarbe, title={#1}}
+\newtcolorbox{aufgabe}[1]{msbox, colback=white, colframe=beispielfarbe, colbacklower=beispielfarbe!4,
+    title={Aufgabe: #1}, segmentation style={dashed}}
+\newtcolorbox{schwerpunkte}{msbox, colback=ergaenzungfarbe!5, colframe=ergaenzungfarbe, title={Schwerpunkte der Einheit}}
+
+\makeatletter
+\newcommand{\testhinweis}[2][]{%
+    \begin{testhinweisbox}#2\end{testhinweisbox}%
+    \addcontentsline{thw}{hinweiseintrag}{\ifx\relax#1\relax #2\else #1\fi}}
+\newcommand{\nachfragen}[1]{%
+    \textcolor{nachfragenfarbe}{\textbf{[Nachfragen:]} #1}%
+    \addcontentsline{nfr}{hinweiseintrag}{#1}}
+\newcommand{\l@hinweiseintrag}[2]{%
+    \par\noindent\hangindent=1.2em\makebox[1.2em][l]{\textbullet}#1\nobreak\dotfill\nobreak\,S.\,#2\par}
+\newcommand{\testhinweisliste}{{\setlength{\parskip}{2pt}\@starttoc{thw}}}
+\newcommand{\nachfragenliste}{{\setlength{\parskip}{2pt}\@starttoc{nfr}}}
+\makeatother
+
+\newcommand{\ergaenzung}[1]{\textcolor{ergaenzungfarbe}{\textbf{Ergänzung:} \textit{#1}}}
+\newcommand{\unklar}[1]{\textcolor{nachfragenfarbe}{[unklar: \textit{#1}]}}
+\newcommand{\nurfolie}{\textcolor{ergaenzungfarbe}{\footnotesize[nur Folie, Gewichtung unbekannt]}}
+\newcommand{\richtig}{\textcolor{formelfarbe}{\textbf{RICHTIG}}}
+\newcommand{\teilweise}{\textcolor{nachfragenfarbe}{\textbf{TEILWEISE}}}
+\newcommand{\falsch}{\textcolor{testfarbe}{\textbf{FALSCH}}}
+
+\newenvironment{groessen}{\par\smallskip\small mit\par\begin{tabular}{@{\hspace{1em}}l@{\quad}l@{\quad}l@{}}}{\end{tabular}\par}
+\newcommand{\groesse}[3]{$#1$ & #2 & \ifx\relax#3\relax --\else\unit{#3}\fi \\}
+
+\newlist{checkliste}{itemize}{1}
+\setlist[checkliste]{label=$\square$, itemsep=1pt}
+
+% MTRS: Regelkreise, Bode, Sprungantwort, MATLAB --------------------
+\usetikzlibrary{arrows.meta, calc, positioning}
+\usepgfplotslibrary{groupplots}
+
+\definecolor{ein}{RGB}{0,84,166}
+\definecolor{aus}{RGB}{200,30,30}
+\definecolor{hilf}{RGB}{120,120,120}
+
+\tikzset{
+  block/.style   = {draw, thick, fill=white, minimum height=8mm, minimum width=12mm, align=center},
+  summe/.style   = {draw, thick, circle, minimum size=4.5mm, inner sep=0pt, fill=white},
+  verzw/.style   = {circle, fill, inner sep=1.3pt},
+  sig/.style     = {-{Stealth[length=2.2mm]}, thick},
+  vz/.style      = {font=\scriptsize},
+  asym/.style    = {hilf, dashed, semithick},
+  kurve/.style   = {aus, very thick},
+  eing/.style    = {ein, very thick},
+}
+\pgfplotsset{
+  bode/.style = {xmode=log, grid=both, minor grid style={gray!20}, major grid style={gray!45},
+      width=0.82\textwidth, height=4.2cm, xlabel={$\omega$ in \unit{\radian\per\second}},
+      every axis plot post/.append style={kurve, mark=none}},
+  sprung/.style = {grid=major, major grid style={gray!35}, width=0.72\textwidth, height=5cm,
+      xlabel={$t$}, every axis plot post/.append style={kurve, mark=none}},
+}
+
+\definecolor{matlabblau}{RGB}{0, 0, 255}
+\definecolor{matlabgruen}{RGB}{34, 139, 34}
+\definecolor{matlablila}{RGB}{160, 32, 240}
+\lstdefinestyle{matlab}{
+    style=codestyle,
+    language=Matlab,
+    keywordstyle=\color{matlabblau},
+    commentstyle=\color{matlabgruen},
+    stringstyle=\color{matlablila},
+    morekeywords={tf, step, bode, feedback, series, parallel, pzmap, margin, stepinfo, lsim, linspace, logspace, subplot, xlabel, ylabel, title, grid, legend, hold}
+}
+
+\hypersetup
+{
+pdftitle = {Lernzusammenfassung\_MTRS\_Geilevideossos},
+pdfsubject = {Lernzusammenfassung Messtechnik und Regelungstechnik},
+pdfauthor = {Geilevideossos},
+colorlinks = {true}
+}
+
+%keine Einrückungen nach neuen Absätzen
+\setlength\parindent{0pt}
+
+\begin{document}
+
+\begin{center}
+        \begin{minipage}{0.1\textwidth} % Linker Bereich für das Bild
+            \makebox[\textwidth][l]{\includegraphics[width=1.4\textwidth]{schul_logo.png}}
+        \end{minipage}%
+        \hfill
+        \begin{minipage}{0.9\textwidth} % Rechter Bereich für den Titeltext
+            \centering
+            \textbf{\normalsize Höhere Technische Lehranstalt \\
+            \normalsize Höhere Abteilung für Elektronik}
+        \end{minipage}
+\end{center}
+
+\begin{center}
+\text{} \\[1em]
+\textbf{\Huge Lernzusammenfassung} \\[1.5em]
+            \textbf{\large Messtechnik und Regelungstechnik (MTRS)} \\[0.5em]
+            \normalsize «Stoffgebiet, z.\,B. Regelkreis, Übertragungsglieder, Bode-Diagramm» \\[0.5em]
+\end{center}
+
+\text{}
+
+\textbf{Informationen:}
+
+\begin{itemize}
+\item Fach: Messtechnik und Regelungstechnik (MTRS)
+\item Klasse: 4A
+\item Lehrperson: «Titel Nachname Vorname»
+\item Stand: «TT.MM.JJJJ»
+\item Enthält: Mitschrift «1» bis «N» («TT.MM.» bis «TT.MM.»)
+\item Ziel: «1. Test am TT.MM.JJJJ»
+\end{itemize}
+
+\vspace{1cm}
+
+\begin{tcolorbox}[msbox, colback=white, colframe=beispielfarbe, title={Kennzeichnung und Lernweg}]
+    \small
+    \begin{itemize}
+        \item Rote Box \glqq Testhinweis\grqq: das hat die Lehrperson zum Test gesagt.
+        \item \ergaenzung{grau-kursiv}: stammt nicht aus dem Unterricht.
+        \item \textcolor{nachfragenfarbe}{\textbf{[Nachfragen:]} orange}: Unterricht und Fachliteratur widersprechen sich oder etwas ist offen. Alle Fragen stehen gesammelt in Kapitel~\ref{sec:testhinweise}.
+        \item \unklar{orange-kursiv}: im Transkript nicht verständlich, nicht erfunden.
+        \item \nurfolie: stammt nur von den Folien einer Einheit ohne Aufnahme; ob und wie lange es besprochen wurde, ist unbekannt.
+        \item Arbeitsblätter: meine Antworten sind mit \richtig, \teilweise{} oder \falsch{} bewertet.
+        \item Lernweg: Kapitel 1 (großes Bild) $\rightarrow$ Kapitel 2 (Details) $\rightarrow$ Kapitel 4 (üben) $\rightarrow$ Kapitel 3 ganz zum Schluss auswendig lernen.
+    \end{itemize}
+\end{tcolorbox}
+
+\newpage
+\tableofcontents
+\newpage
+
+\setcounter{section}{-1}
+
+\section{Testhinweise}
+\label{sec:testhinweise}
+
+\subsection{Was die Lehrperson zum Test gesagt hat}
+
+\begin{itemize}
+    \item \textbf{Termin und Stoff:} «Datum, Stoffumfang, erlaubte Hilfsmittel (Taschenrechner, Formelsammlung)»
+    \item \textbf{Aufgabenformat:} «z.\,B. Bode-Diagramm skizzieren, Sprungantwort zuordnen, Rechenbeispiel»
+    \item \textbf{Antwortstil:} «z.\,B. immer mit Einheit, Rechenweg zeigen, Skizze beschriften»
+\end{itemize}
+
+\subsection{Testhinweise in dieser Zusammenfassung}
+\testhinweisliste
+
+\subsection{Nachfragen, ob testrelevant}
+% Alle Punkte aus "Nur auf den Folien, nicht besprochen" der Mitschriften, eine Zeile pro Punkt.
+\begin{itemize}
+    \item «Thema» (Mitschrift «N», Folie «N»)
+\end{itemize}
+
+\subsection{Offene Fragen an die Lehrperson}
+\nachfragenliste
+
+\section{Struktur: das große Bild}
+
+\subsection{Überblick}
+
+«Wie die Themen zusammenhängen, in zwei bis drei Sätzen.»
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small, node distance=12mm]
+    \node (w) {$w$};
+    \node[summe, right=8mm of w] (s) {};
+    \node[block, right=of s] (r) {Regler\\$G_R(s)$};
+    \node[block, right=of r] (g) {Strecke\\$G_S(s)$};
+    \node[verzw, right=10mm of g] (v) {};
+    \node[right=8mm of v] (x) {$x$};
+    \node[block, below=8mm of g, fill=gray!8] (m) {Messglied};
+    \draw[sig] (w) -- (s);
+    \draw[sig] (s) -- node[above, vz]{$e$} (r);
+    \draw[sig] (r) -- node[above, vz]{$y$} (g);
+    \draw[thick] (g) -- (v);
+    \draw[sig] (v) -- (x);
+    \draw[sig] (v) |- (m);
+    \draw[sig] (m) -| (s);
+    \node[vz, below left=0mm and 0mm of s] {$-$};
+\end{tikzpicture}
+\caption{«Regelkreis als Landkarte: wo Messtechnik und Regelungstechnik zusammenkommen»}
+\label{fig:landkarte}
+\end{figure}
+
+\subsection{Zusammenhänge}
+
+\begin{itemize}
+    \item «Zusammenhang, z.\,B. Zeitkonstante $T$ $\leftrightarrow$ Grenzfrequenz $\omega_g = 1/T$»
+    \item «Zusammenhang»
+\end{itemize}
+
+\subsection{Lösungsschemata}
+
+\textbf{«Schema: Übertragungsglied aus der Sprungantwort bestimmen»}
+\begin{enumerate}
+    \item «Endwert ablesen $\rightarrow$ Verstärkung $K$»
+    \item «Tangente im Ursprung bzw. 63-\%-Punkt $\rightarrow$ Zeitkonstante $T$»
+    \item «Typ festlegen und $G(s)$ hinschreiben»
+\end{enumerate}
+
+% Reihenfolge und Umfang wie in den Mitschriften: was die Lehrperson betont oder lange erklärt hat, steht vorne und ausführlich.
+\section{Themen im Detail}
+
+\subsection{«Thema»}
+
+\textit{Quelle: Mitschrift «N» vom «TT.MM.JJJJ»}
+
+«Inhalt in eigenen Worten.» \ergaenzung{«Erklärung aus der Fachliteratur, nicht aus dem Unterricht»}
+
+«Aussage aus dem Unterricht.» \nachfragen{«Unterricht sagt X, Fachliteratur sagt Y»}
+
+\testhinweis{«Hinweis der Lehrperson zu diesem Thema.»}
+
+\begin{formelbox}{«PT1-Glied»}
+    \[
+        G(s) = \frac{K}{1 + sT}
+    \]
+    \begin{groessen}
+        \groesse{K}{Verstärkung}{}
+        \groesse{T}{Zeitkonstante}{\second}
+        \groesse{s}{komplexe Frequenz}{\per\second}
+    \end{groessen}
+\end{formelbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[sprung, xmin=0, xmax=5, ymin=0, ymax=1.15, domain=0:5, samples=80,
+        xtick={0,1,2,3,4,5}, xticklabels={$0$,$T$,$2T$,$3T$,$4T$,$5T$},
+        ytick={0,0.632,1}, yticklabels={$0$,$0{,}63\,K$,$K$}, ylabel={$x(t)$}]
+    \addplot {1-exp(-x)};
+    \draw[asym] (axis cs:0,0) -- (axis cs:1,1);
+    \draw[asym] (axis cs:1,0) -- (axis cs:1,0.632);
+\end{axis}
+\end{tikzpicture}
+\caption{«Sprungantwort PT1-Glied»}
+\label{fig:sprung}
+\end{figure}
+
+\begin{beispiel}[Beispiel: «Titel»]
+    «Angabe und Lösung mit Einheiten, z.\,B.» $T = \qty{10}{\milli\second} \Rightarrow \omega_g = 1/T = \qty{100}{\radian\per\second}$
+\end{beispiel}
+
+\section{Zum Auswendiglernen}
+
+\subsection{Formeln}
+
+\begin{table}[H]
+\centering
+\caption{Formeln mit Einheiten (nur Formeln, die im Unterricht verwendet wurden)}
+\begin{tabularx}{\textwidth}{>{$}l<{$} X l l}
+\toprule
+\textbf{Formel} & \textbf{Bedeutung} & \textbf{Einheiten} & \textbf{Quelle} \\
+\midrule
+\tau = R \cdot C & Zeitkonstante RC-Glied & \unit{\second}, \unit{\ohm}, \unit{\farad} & Unterricht \\
+\omega_g = 1/T & Grenzfrequenz PT1 & \unit{\radian\per\second} & «Ergänzung» \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Begriffe}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{>{\bfseries}l X}
+\toprule
+\textbf{Begriff} & \textbf{Bedeutung} \\
+\midrule
+Führungsgröße $w$ & «Sollwert, den die Regelgröße erreichen soll» \\
+«Begriff» & «Bedeutung» \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Abkürzungen}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{>{\bfseries}l X}
+\toprule
+\textbf{Kürzel} & \textbf{Bedeutung} \\
+\midrule
+PT1 & Proportionalglied mit Verzögerung 1. Ordnung \\
+«Kürzel» & «Bedeutung» \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Üben}
+
+\subsection{«Arbeitsblatt / Input-PDF» vom «TT.MM.» -- Musterlösung mit Check meiner Antworten}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l L{3.2cm} X L{3.2cm}}
+\toprule
+\textbf{Nr.} & \textbf{Aufgabe} & \textbf{Musterlösung mit Begründung} & \textbf{Meine Antwort} \\
+\midrule
+1 & «Aufgabe» & «Lösung, weil …» & \richtig \\
+2 & «Aufgabe» & «Lösung, weil …» & \teilweise: «was fehlt» \\
+3 & «Aufgabe» & «Lösung, weil …» & \falsch: «meine Antwort» \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Zusatzübungen im Testformat}
+
+\textit{Lösungen in Abschnitt~\ref{sec:loesungen}. Erst selbst probieren.}
+
+\begin{aufgabe}{Ü1 -- «Titel»}
+    «Aufgabenstellung im Stil des Tests.»
+\end{aufgabe}
+
+\begin{aufgabe}{Ü2 -- «Titel»}
+    «Aufgabenstellung im Stil des Tests.»
+\end{aufgabe}
+
+\subsection{Stolperfallen-Checkliste}
+
+\begin{checkliste}
+    \item «Einheit vergessen, z.\,B. \unit{\radian\per\second} statt \unit{\hertz}»
+    \item «Phase bei der Grenzfrequenz ist $-45^\circ$, nicht $-90^\circ$»
+\end{checkliste}
+
+\subsection{Lösungen}
+\label{sec:loesungen}
+
+\textbf{Ü1:} «Lösung mit Rechenweg und Einheiten»
+
+\textbf{Ü2:} «Lösung mit Rechenweg und Einheiten»
+
+\section{Update-Verlauf}
+
+\begin{itemize}
+    \item \textbf{«TT.MM.JJJJ»} (Mitschrift «N»): «neu: …», «ergänzt: …», «korrigiert: …»
+\end{itemize}
+
+\end{document}

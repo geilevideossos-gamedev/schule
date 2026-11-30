@@ -1,0 +1,5 @@
+# Beschleunigt den Build: Netzwerk- und Funk-Stacks werden nicht mitkompiliert
+# (Ethernet, TCP/UDP, WLAN, Bluetooth, Mobilfunk, LoRa, NFC, TLS).
+# mbed.h, Threads, Interrupts, Serial, SPI, I2C, CAN usw. sind davon nicht betroffen.
+# Wird Netzwerk gebraucht: diese Datei loeschen, dann wird wieder alles gebaut.
+connectivity/*

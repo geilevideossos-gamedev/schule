@@ -1,0 +1,395 @@
+\documentclass[10pt]{article}
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{fullpage}
+\usepackage[a4paper,top=20mm]{geometry}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{changepage}
+\usepackage{adjustbox}
+
+\usepackage[colorinlistoftodos,prependcaption,textsize=tiny]{todonotes}
+\usepackage{circuitikz}
+\usepackage{subcaption}
+
+\newcommand{\unsure}[1]{\todo[linecolor=red,backgroundcolor=red!25,bordercolor=red]{#1}}
+\newcommand{\change}[1]{\todo[linecolor=blue,backgroundcolor=blue!25,bordercolor=blue]{#1}}
+\newcommand{\info}[1]{\todo[linecolor=green,backgroundcolor=green!25,bordercolor=green]{#1}}
+
+\usepackage{listings}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    language=C++
+}
+
+\lstset{
+    style=codestyle,
+    literate={ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+             {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1
+             {ß}{{\ss}}1
+}
+
+%selbst --------------------------------------------------------------
+
+% Times New Roman für Text und Mathematik
+\usepackage{mathptmx} % Times für Text und Mathematik (robust, in TeX Live enthalten)
+
+%------
+\usepackage{xcolor}
+%------
+\usepackage{gensymb}
+%------
+\usepackage{graphicx} % Für \resizebox
+%------
+\usepackage{float}
+\usepackage{tikz}
+%------
+\usepackage{fancyhdr} % Für benutzerdefinierte Kopf- und Fußzeilen
+\usepackage{lastpage} % Für die Gesamtseitenanzahl
+
+\pagestyle{fancy}
+\fancyhf{} % Alle Standard-Kopf- und Fußzeilen löschen
+
+% Kopfzeile
+\renewcommand{\headrulewidth}{0.5pt} % Stärke der Linie
+\setlength{\headheight}{12pt}
+\lhead{Geilevideossos} % Text links
+\chead{MTRS -- Mitschrift «Nr»} % Text in der Mitte
+\rhead{«TT.MM.JJJJ»} % Text rechts
+\setlength{\headsep}{0.8cm} % Abstand zwischen Kopfzeile und Textkörper
+
+% Fußzeile
+\fancyfoot[C]{Seite \thepage{} von \pageref{LastPage}} % Seitenzahl und Gesamtzahl anzeigen
+\renewcommand{\footrulewidth}{0.5pt} % Dicke der Linie in der Fußzeile
+\setlength{\footskip}{0.7cm}  % Abstand zwischen Textkörper und Fußzeile
+
+%------
+\usepackage{siunitx}
+%------
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+%------
+\usepackage{enumitem}
+%------
+\renewcommand{\thefootnote}{\textcolor{orange}{\arabic{footnote}}} % Ändert die Farbe der Fußnotenzahl
+%------
+% Für Farbkästen in Angabe
+\usepackage{colortbl}
+\usepackage{placeins}
+
+\definecolor{lightblue}{RGB}{204, 239, 255}
+\definecolor{lightred}{RGB}{255, 102, 102}
+\definecolor{beispielgelb}{RGB}{255, 244, 204}
+%----------------------------------------------------------------
+\usepackage{xurl}
+%----------------------------------------------------------------
+
+% Befehl für klar markierte Beispiel-/Platzhalterwerte
+\newcommand{\bsp}[1]{\textcolor{red!70!black}{\textit{#1}}}
+
+% Mitschrift und Lernzusammenfassung (gleich in MTRS und KSN) -------
+\usepackage{amssymb}
+\usepackage{tabularx}
+\usepackage[most]{tcolorbox}
+\sisetup{locale = DE, per-mode = symbol}
+\pgfplotsset{/pgf/number format/.cd, use comma, 1000 sep={}}
+\graphicspath{{images/}{../Vorlage/images/}{../Input-PDF/}{../Input-MATLAB/}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\definecolor{testfarbe}{RGB}{190, 30, 45}
+\definecolor{formelfarbe}{RGB}{0, 122, 61}
+\definecolor{beispielfarbe}{RGB}{0, 84, 147}
+\definecolor{ergaenzungfarbe}{RGB}{110, 110, 110}
+\definecolor{nachfragenfarbe}{RGB}{204, 85, 0}
+
+\tcbset{
+    msbox/.style={enhanced, breakable, boxrule=0.6pt, arc=1.5mm,
+        left=2mm, right=2mm, top=1mm, bottom=1mm,
+        fonttitle=\bfseries\small, before skip=0.6em, after skip=0.6em}
+}
+\newtcolorbox{testhinweisbox}{msbox, colback=testfarbe!7, colframe=testfarbe, title={Testhinweis}}
+\newtcolorbox{formelbox}[1]{msbox, colback=formelfarbe!5, colframe=formelfarbe, title={Formel: #1}}
+\newtcolorbox{beispiel}[1][Beispiel]{msbox, colback=beispielfarbe!4, colframe=beispielfarbe, title={#1}}
+\newtcolorbox{aufgabe}[1]{msbox, colback=white, colframe=beispielfarbe, colbacklower=beispielfarbe!4,
+    title={Aufgabe: #1}, segmentation style={dashed}}
+\newtcolorbox{schwerpunkte}{msbox, colback=ergaenzungfarbe!5, colframe=ergaenzungfarbe, title={Schwerpunkte der Einheit}}
+
+\makeatletter
+\newcommand{\testhinweis}[2][]{%
+    \begin{testhinweisbox}#2\end{testhinweisbox}%
+    \addcontentsline{thw}{hinweiseintrag}{\ifx\relax#1\relax #2\else #1\fi}}
+\newcommand{\nachfragen}[1]{%
+    \textcolor{nachfragenfarbe}{\textbf{[Nachfragen:]} #1}%
+    \addcontentsline{nfr}{hinweiseintrag}{#1}}
+\newcommand{\l@hinweiseintrag}[2]{%
+    \par\noindent\hangindent=1.2em\makebox[1.2em][l]{\textbullet}#1\nobreak\dotfill\nobreak\,S.\,#2\par}
+\newcommand{\testhinweisliste}{{\setlength{\parskip}{2pt}\@starttoc{thw}}}
+\newcommand{\nachfragenliste}{{\setlength{\parskip}{2pt}\@starttoc{nfr}}}
+\makeatother
+
+\newcommand{\ergaenzung}[1]{\textcolor{ergaenzungfarbe}{\textbf{Ergänzung:} \textit{#1}}}
+\newcommand{\unklar}[1]{\textcolor{nachfragenfarbe}{[unklar: \textit{#1}]}}
+\newcommand{\nurfolie}{\textcolor{ergaenzungfarbe}{\footnotesize[nur Folie, Gewichtung unbekannt]}}
+\newcommand{\richtig}{\textcolor{formelfarbe}{\textbf{RICHTIG}}}
+\newcommand{\teilweise}{\textcolor{nachfragenfarbe}{\textbf{TEILWEISE}}}
+\newcommand{\falsch}{\textcolor{testfarbe}{\textbf{FALSCH}}}
+
+\newenvironment{groessen}{\par\smallskip\small mit\par\begin{tabular}{@{\hspace{1em}}l@{\quad}l@{\quad}l@{}}}{\end{tabular}\par}
+\newcommand{\groesse}[3]{$#1$ & #2 & \ifx\relax#3\relax --\else\unit{#3}\fi \\}
+
+\newlist{checkliste}{itemize}{1}
+\setlist[checkliste]{label=$\square$, itemsep=1pt}
+
+% MTRS: Regelkreise, Bode, Sprungantwort, MATLAB --------------------
+\usetikzlibrary{arrows.meta, calc, positioning}
+\usepgfplotslibrary{groupplots}
+
+\definecolor{ein}{RGB}{0,84,166}
+\definecolor{aus}{RGB}{200,30,30}
+\definecolor{hilf}{RGB}{120,120,120}
+
+\tikzset{
+  block/.style   = {draw, thick, fill=white, minimum height=8mm, minimum width=12mm, align=center},
+  summe/.style   = {draw, thick, circle, minimum size=4.5mm, inner sep=0pt, fill=white},
+  verzw/.style   = {circle, fill, inner sep=1.3pt},
+  sig/.style     = {-{Stealth[length=2.2mm]}, thick},
+  vz/.style      = {font=\scriptsize},
+  asym/.style    = {hilf, dashed, semithick},
+  kurve/.style   = {aus, very thick},
+  eing/.style    = {ein, very thick},
+}
+\pgfplotsset{
+  bode/.style = {xmode=log, grid=both, minor grid style={gray!20}, major grid style={gray!45},
+      width=0.82\textwidth, height=4.2cm, xlabel={$\omega$ in \unit{\radian\per\second}},
+      every axis plot post/.append style={kurve, mark=none}},
+  sprung/.style = {grid=major, major grid style={gray!35}, width=0.72\textwidth, height=5cm,
+      xlabel={$t$}, every axis plot post/.append style={kurve, mark=none}},
+}
+
+\definecolor{matlabblau}{RGB}{0, 0, 255}
+\definecolor{matlabgruen}{RGB}{34, 139, 34}
+\definecolor{matlablila}{RGB}{160, 32, 240}
+\lstdefinestyle{matlab}{
+    style=codestyle,
+    language=Matlab,
+    keywordstyle=\color{matlabblau},
+    commentstyle=\color{matlabgruen},
+    stringstyle=\color{matlablila},
+    morekeywords={tf, step, bode, feedback, series, parallel, pzmap, margin, stepinfo, lsim, linspace, logspace, subplot, xlabel, ylabel, title, grid, legend, hold}
+}
+
+\hypersetup
+{
+pdftitle = {Mitschrift\_MTRS\_«Nr»\_Geilevideossos},
+pdfsubject = {Mitschrift Messtechnik und Regelungstechnik},
+pdfauthor = {Geilevideossos},
+colorlinks = {true}
+}
+
+%keine Einrückungen nach neuen Absätzen
+\setlength\parindent{0pt}
+
+\begin{document}
+
+\begin{center}
+        \begin{minipage}{0.1\textwidth} % Linker Bereich für das Bild
+            \makebox[\textwidth][l]{\includegraphics[width=1.4\textwidth]{schul_logo.png}}
+        \end{minipage}%
+        \hfill
+        \begin{minipage}{0.9\textwidth} % Rechter Bereich für den Titeltext
+            \centering
+            \textbf{\normalsize Höhere Technische Lehranstalt \\
+            \normalsize Höhere Abteilung für Elektronik}
+        \end{minipage}
+\end{center}
+
+\begin{center}
+\textbf{\Huge Mitschrift MTRS «Nr»} \\[1em]
+            \textbf{\large «Thema der Einheit»} \\[0.5em]
+\end{center}
+
+\textbf{Informationen:}
+
+\begin{itemize}
+\item Fach: Messtechnik und Regelungstechnik (MTRS)
+\item Klasse: 4A
+\item Mitschrift Nr.: «Nr»
+\item Datum: «TT.MM.JJJJ» («Dauer, z.\,B. 2 Stunden»)
+\item Thema: «Thema der Einheit»
+\item Lehrperson: «Titel Nachname Vorname»
+\item Aufnahme: «ja» bzw. «keine Aufnahme» (ohne Aufnahme: Quellen sind die Wiederholung in der nächsten Einheit und die Folien; was nur von den Folien stammt, ist mit \nurfolie{} markiert)
+\item Quellen: Transkript \texttt{«mtrsN.txt»}, «Fotos», «Input-PDF», «Input-MATLAB»
+\end{itemize}
+
+\begin{schwerpunkte}
+«Worüber die Lehrperson am längsten gesprochen und was sie betont hat, nach Gewicht geordnet, je eine Zeile. Kein Ablaufprotokoll.»
+\end{schwerpunkte}
+
+\subsection*{Testhinweise dieser Einheit}
+\testhinweisliste
+
+% Gliederung und Umfang richten sich nach dem Transkript: was lange erklärt, wiederholt oder betont wurde, bekommt viel Platz, was nur gestreift wurde, eine Zeile.
+% Folien sind nur Hilfsmittel für Formeln, Schreibweisen und Skizzen. Überschriften nach Thema benennen: keine Foliennummern, keine Zeitstempel, keine Zeit- oder Folienbereiche.
+% Lernstoff statt Gesprächsprotokoll: kein "dann sagt er", kein "danach geht es um".
+\section{«Thema 1»}
+
+\subsection{«Unterthema»}
+
+«Inhalt aus dem Unterricht in eigenen Worten, nach Themen gegliedert.»
+
+\begin{itemize}
+    \item «Kernaussage»
+    \item «Kernaussage» \ergaenzung{«steht so nicht im Unterricht, z.\,B. aus Fachliteratur»}
+    \item «Kernaussage» \unklar{«Begriff im Transkript nicht verständlich; Stelle über das Thema beschreiben, keine Zeitangabe»}
+    \item «Kernaussage» \nachfragen{«Unterricht widerspricht der Fachliteratur: beides nennen»}
+\end{itemize}
+
+\testhinweis{«Was laut Lehrperson im Test kommt und wie man antworten soll.»}
+
+\begin{formelbox}{«Zeitkonstante RC-Glied»}
+    \[
+        \tau = R \cdot C
+    \]
+    \begin{groessen}
+        \groesse{\tau}{Zeitkonstante}{\second}
+        \groesse{R}{Widerstand}{\ohm}
+        \groesse{C}{Kapazität}{\farad}
+    \end{groessen}
+\end{formelbox}
+
+\begin{beispiel}[Beispiel: «Titel»]
+    «Angabe:» $R = \qty{10}{\kilo\ohm}$, $C = \qty{100}{\nano\farad}$ \\
+    «Lösung:» $\tau = R \cdot C = \qty{10}{\kilo\ohm} \cdot \qty{100}{\nano\farad} = \qty{1}{\milli\second}$
+\end{beispiel}
+
+\subsection{«Schaltung»}
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[european]
+\draw (0,0) to[R, l=$R$, o-] (3,0) to[short, -o] (5,0);
+\draw (3,0) to[C, l=$C$] (3,-2);
+\draw (0,-2) to[short, o-o] (5,-2);
+\draw[ein, thick, -{Stealth[length=2mm]}] (0,-0.25) -- node[left]{$u_e$} (0,-1.75);
+\draw[aus, thick, -{Stealth[length=2mm]}] (5,-0.25) -- node[right]{$u_a$} (5,-1.75);
+\end{circuitikz}
+\caption{«RC-Tiefpass als Beispiel für ein PT1-Glied»}
+\label{fig:schaltung}
+\end{figure}
+
+\section{«Thema 2»}
+
+\subsection{«Regelkreis»}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small, node distance=12mm]
+    \node (w) {$w$};
+    \node[summe, right=8mm of w] (s) {};
+    \node[block, right=of s] (r) {Regler\\$G_R(s)$};
+    \node[block, right=of r] (g) {Strecke\\$G_S(s)$};
+    \node[verzw, right=10mm of g] (v) {};
+    \node[right=8mm of v] (x) {$x$};
+    \draw[sig] (w) -- (s);
+    \draw[sig] (s) -- node[above, vz]{$e$} (r);
+    \draw[sig] (r) -- node[above, vz]{$y$} (g);
+    \draw[thick] (g) -- (v);
+    \draw[sig] (v) -- (x);
+    \draw[sig] (v) |- ($(s)+(0,-12mm)$) -- (s);
+    \node[vz, below left=0mm and 0mm of s] {$-$};
+\end{tikzpicture}
+\caption{«Standardregelkreis mit Führungsgröße $w$, Regeldifferenz $e$, Stellgröße $y$ und Regelgröße $x$»}
+\label{fig:regelkreis}
+\end{figure}
+
+\subsection{«Bode-Diagramm»}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[bode, group style={group size=1 by 2, vertical sep=6mm,
+        xlabels at=edge bottom, xticklabels at=edge bottom},
+        xmin=1, xmax=1e4, domain=0:4, samples=120]
+    \nextgroupplot[ylabel={$|G|$ in \unit{\decibel}}, ymin=-45, ymax=5]
+    \addplot ({10^x}, {-10*log10(1+(10^x/100)^2)});
+    \draw[asym] (axis cs:100,-45) -- (axis cs:100,5);
+    \nextgroupplot[ylabel={$\varphi$ in \unit{\degree}}, ymin=-95, ymax=5, ytick={-90,-45,0}]
+    \addplot ({10^x}, {-atan(10^x/100)});
+    \draw[asym] (axis cs:100,-95) -- (axis cs:100,5);
+\end{groupplot}
+\end{tikzpicture}
+\caption{«Bode-Diagramm PT1-Glied mit $K = 1$ und $\omega_g = \qty{100}{\radian\per\second}$»}
+\label{fig:bode}
+\end{figure}
+
+\subsection{«Sprungantwort»}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[sprung, xmin=0, xmax=5, ymin=0, ymax=1.15, domain=0:5, samples=80,
+        xtick={0,1,2,3,4,5}, xticklabels={$0$,$T$,$2T$,$3T$,$4T$,$5T$},
+        ytick={0,0.632,1}, yticklabels={$0$,$0{,}63\,K$,$K$}, ylabel={$x(t)$}]
+    \addplot {1-exp(-x)};
+    \draw[asym] (axis cs:0,0) -- (axis cs:1,1);
+    \draw[asym] (axis cs:1,0) -- (axis cs:1,0.632);
+\end{axis}
+\end{tikzpicture}
+\caption{«Sprungantwort PT1-Glied mit Tangente im Ursprung»}
+\label{fig:sprung}
+\end{figure}
+
+\subsection{«MATLAB im Unterricht»}
+
+«Was der Code macht und wozu er im Unterricht verwendet wurde.» Datei aus \texttt{Input-MATLAB/} einbinden mit \verb|\lstinputlisting[style=matlab]{../Input-MATLAB/datei.m}|.
+
+\begin{lstlisting}[style=matlab, caption={«PT1-Glied: Sprungantwort und Bode-Diagramm»}]
+% PT1-Glied mit K = 1 und T = 10 ms
+K = 1;
+T = 10e-3;
+G = tf(K, [T 1]);
+subplot(2,1,1); step(G); grid on;
+subplot(2,1,2); bode(G); grid on;
+\end{lstlisting}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{example-image}
+\caption{«MATLAB-Plot aus Input-MATLAB/ bzw. Tafelfoto aus images/»}
+\label{fig:matlabplot}
+\end{figure}
+
+\section*{Nur auf den Folien, nicht besprochen}
+% Folieninhalt, der im Unterricht nicht vorkam: nicht ausarbeiten, nur eine Zeile pro Punkt (Thema, Folie).
+\begin{itemize}
+    \item «Thema» (Folie «N»)
+\end{itemize}
+
+\section*{Offene Fragen}
+\nachfragenliste
+
+\end{document}

@@ -1,0 +1,353 @@
+\documentclass[10pt]{article}
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{fullpage}
+\usepackage[a4paper,top=20mm]{geometry}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{changepage}
+\usepackage{adjustbox}
+
+\usepackage[colorinlistoftodos,prependcaption,textsize=tiny]{todonotes}
+\usepackage{circuitikz}
+\usepackage{subcaption}
+
+\newcommand{\unsure}[1]{\todo[linecolor=red,backgroundcolor=red!25,bordercolor=red]{#1}}
+\newcommand{\change}[1]{\todo[linecolor=blue,backgroundcolor=blue!25,bordercolor=blue]{#1}}
+\newcommand{\info}[1]{\todo[linecolor=green,backgroundcolor=green!25,bordercolor=green]{#1}}
+
+\usepackage{listings}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    language=C++
+}
+
+\lstset{
+    style=codestyle,
+    literate={ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+             {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1
+             {ß}{{\ss}}1
+}
+
+%selbst --------------------------------------------------------------
+
+% Times New Roman für Text und Mathematik
+\usepackage{mathptmx} % Times für Text und Mathematik (robust, in TeX Live enthalten)
+
+%------
+\usepackage{xcolor}
+%------
+\usepackage{gensymb}
+%------
+\usepackage{graphicx} % Für \resizebox
+%------
+\usepackage{float}
+\usepackage{tikz}
+%------
+\usepackage{fancyhdr} % Für benutzerdefinierte Kopf- und Fußzeilen
+\usepackage{lastpage} % Für die Gesamtseitenanzahl
+
+\pagestyle{fancy}
+\fancyhf{} % Alle Standard-Kopf- und Fußzeilen löschen
+
+% Kopfzeile
+\renewcommand{\headrulewidth}{0.5pt} % Stärke der Linie
+\setlength{\headheight}{12pt}
+\lhead{Geilevideossos} % Text links
+\chead{KSN -- Mitschrift «Nr»} % Text in der Mitte
+\rhead{«TT.MM.JJJJ»} % Text rechts
+\setlength{\headsep}{0.8cm} % Abstand zwischen Kopfzeile und Textkörper
+
+% Fußzeile
+\fancyfoot[C]{Seite \thepage{} von \pageref{LastPage}} % Seitenzahl und Gesamtzahl anzeigen
+\renewcommand{\footrulewidth}{0.5pt} % Dicke der Linie in der Fußzeile
+\setlength{\footskip}{0.7cm}  % Abstand zwischen Textkörper und Fußzeile
+
+%------
+\usepackage{siunitx}
+%------
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+%------
+\usepackage{enumitem}
+%------
+\renewcommand{\thefootnote}{\textcolor{orange}{\arabic{footnote}}} % Ändert die Farbe der Fußnotenzahl
+%------
+% Für Farbkästen in Angabe
+\usepackage{colortbl}
+\usepackage{placeins}
+
+\definecolor{lightblue}{RGB}{204, 239, 255}
+\definecolor{lightred}{RGB}{255, 102, 102}
+\definecolor{beispielgelb}{RGB}{255, 244, 204}
+%----------------------------------------------------------------
+\usepackage{xurl}
+%----------------------------------------------------------------
+
+% Befehl für klar markierte Beispiel-/Platzhalterwerte
+\newcommand{\bsp}[1]{\textcolor{red!70!black}{\textit{#1}}}
+
+% Mitschrift und Lernzusammenfassung (gleich in KSN und KSN) -------
+\usepackage{amssymb}
+\usepackage{tabularx}
+\usepackage[most]{tcolorbox}
+\sisetup{locale = DE, per-mode = symbol}
+\pgfplotsset{/pgf/number format/.cd, use comma, 1000 sep={}}
+\graphicspath{{images/}{../Vorlage/images/}{../Input-Slides/}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\definecolor{testfarbe}{RGB}{190, 30, 45}
+\definecolor{formelfarbe}{RGB}{0, 122, 61}
+\definecolor{beispielfarbe}{RGB}{0, 84, 147}
+\definecolor{ergaenzungfarbe}{RGB}{110, 110, 110}
+\definecolor{nachfragenfarbe}{RGB}{204, 85, 0}
+
+\tcbset{
+    msbox/.style={enhanced, breakable, boxrule=0.6pt, arc=1.5mm,
+        left=2mm, right=2mm, top=1mm, bottom=1mm,
+        fonttitle=\bfseries\small, before skip=0.6em, after skip=0.6em}
+}
+\newtcolorbox{testhinweisbox}{msbox, colback=testfarbe!7, colframe=testfarbe, title={Testhinweis}}
+\newtcolorbox{formelbox}[1]{msbox, colback=formelfarbe!5, colframe=formelfarbe, title={Formel: #1}}
+\newtcolorbox{beispiel}[1][Beispiel]{msbox, colback=beispielfarbe!4, colframe=beispielfarbe, title={#1}}
+\newtcolorbox{aufgabe}[1]{msbox, colback=white, colframe=beispielfarbe, colbacklower=beispielfarbe!4,
+    title={Aufgabe: #1}, segmentation style={dashed}}
+\newtcolorbox{schwerpunkte}{msbox, colback=ergaenzungfarbe!5, colframe=ergaenzungfarbe, title={Schwerpunkte der Einheit}}
+
+\makeatletter
+\newcommand{\testhinweis}[2][]{%
+    \begin{testhinweisbox}#2\end{testhinweisbox}%
+    \addcontentsline{thw}{hinweiseintrag}{\ifx\relax#1\relax #2\else #1\fi}}
+\newcommand{\nachfragen}[1]{%
+    \textcolor{nachfragenfarbe}{\textbf{[Nachfragen:]} #1}%
+    \addcontentsline{nfr}{hinweiseintrag}{#1}}
+\newcommand{\l@hinweiseintrag}[2]{%
+    \par\noindent\hangindent=1.2em\makebox[1.2em][l]{\textbullet}#1\nobreak\dotfill\nobreak\,S.\,#2\par}
+\newcommand{\testhinweisliste}{{\setlength{\parskip}{2pt}\@starttoc{thw}}}
+\newcommand{\nachfragenliste}{{\setlength{\parskip}{2pt}\@starttoc{nfr}}}
+\makeatother
+
+\newcommand{\ergaenzung}[1]{\textcolor{ergaenzungfarbe}{\textbf{Ergänzung:} \textit{#1}}}
+\newcommand{\unklar}[1]{\textcolor{nachfragenfarbe}{[unklar: \textit{#1}]}}
+\newcommand{\nurfolie}{\textcolor{ergaenzungfarbe}{\footnotesize[nur Folie, Gewichtung unbekannt]}}
+\newcommand{\richtig}{\textcolor{formelfarbe}{\textbf{RICHTIG}}}
+\newcommand{\teilweise}{\textcolor{nachfragenfarbe}{\textbf{TEILWEISE}}}
+\newcommand{\falsch}{\textcolor{testfarbe}{\textbf{FALSCH}}}
+
+\newenvironment{groessen}{\par\smallskip\small mit\par\begin{tabular}{@{\hspace{1em}}l@{\quad}l@{\quad}l@{}}}{\end{tabular}\par}
+\newcommand{\groesse}[3]{$#1$ & #2 & \ifx\relax#3\relax --\else\unit{#3}\fi \\}
+
+\newlist{checkliste}{itemize}{1}
+\setlist[checkliste]{label=$\square$, itemsep=1pt}
+
+% KSN: Tabellen, Netzwerkskizzen, Konsole ----------------------------
+\usepackage{multirow}
+\usetikzlibrary{arrows.meta, calc, positioning, fit, backgrounds, shapes.symbols}
+
+\tikzset{
+  geraet/.style = {draw, thick, rounded corners=2pt, align=center, font=\footnotesize,
+      minimum height=8mm, minimum width=14mm},
+  pc/.style     = {geraet, fill=blue!6},
+  server/.style = {geraet, fill=gray!12},
+  switch/.style = {geraet, fill=green!10, minimum width=20mm},
+  router/.style = {draw, thick, circle, fill=orange!15, align=center, font=\footnotesize, minimum size=11mm},
+  wolke/.style  = {draw, thick, cloud, cloud puffs=11, aspect=2, fill=gray!5, align=center, font=\footnotesize},
+  link/.style   = {thick},
+  funk/.style   = {thick, dashed},
+  netz/.style   = {draw, dashed, rounded corners=3pt, inner sep=3mm, gray},
+  adr/.style    = {font=\scriptsize\ttfamily, text=black!70},
+}
+
+\lstdefinelanguage{klartext}{}
+\lstdefinestyle{konsole}{
+    style=codestyle,
+    language=klartext,
+    numbers=none,
+    backgroundcolor=\color{black!5}
+}
+
+\hypersetup
+{
+pdftitle = {Mitschrift\_KSN\_«Nr»\_Geilevideossos},
+pdfsubject = {Mitschrift Kommunikationssysteme und -netze},
+pdfauthor = {Geilevideossos},
+colorlinks = {true}
+}
+
+%keine Einrückungen nach neuen Absätzen
+\setlength\parindent{0pt}
+
+\begin{document}
+
+\begin{center}
+        \begin{minipage}{0.1\textwidth} % Linker Bereich für das Bild
+            \makebox[\textwidth][l]{\includegraphics[width=1.4\textwidth]{schul_logo.png}}
+        \end{minipage}%
+        \hfill
+        \begin{minipage}{0.9\textwidth} % Rechter Bereich für den Titeltext
+            \centering
+            \textbf{\normalsize Höhere Technische Lehranstalt \\
+            \normalsize Höhere Abteilung für Elektronik}
+        \end{minipage}
+\end{center}
+
+\begin{center}
+\textbf{\Huge Mitschrift KSN «Nr»} \\[1em]
+            \textbf{\large «Thema der Einheit»} \\[0.5em]
+\end{center}
+
+\textbf{Informationen:}
+
+\begin{itemize}
+\item Fach: Kommunikationssysteme und -netze (KSN)
+\item Klasse: 4A
+\item Mitschrift Nr.: «Nr»
+\item Datum: «TT.MM.JJJJ» («Dauer, z.\,B. 2 Stunden»)
+\item Thema: «Thema der Einheit»
+\item Lehrperson: «Titel Nachname Vorname»
+\item Aufnahme: «ja» bzw. «keine Aufnahme» (ohne Aufnahme: Quellen sind die Wiederholung in der nächsten Einheit und die Folien; was nur von den Folien stammt, ist mit \nurfolie{} markiert)
+\item Quellen: Transkript \texttt{«ksnN.txt»}, «Fotos», «Input-Slides»
+\end{itemize}
+
+\begin{schwerpunkte}
+«Worüber die Lehrperson am längsten gesprochen und was sie betont hat, nach Gewicht geordnet, je eine Zeile. Kein Ablaufprotokoll.»
+\end{schwerpunkte}
+
+\subsection*{Testhinweise dieser Einheit}
+\testhinweisliste
+
+% Gliederung und Umfang richten sich nach dem Transkript: was lange erklärt, wiederholt oder betont wurde, bekommt viel Platz, was nur gestreift wurde, eine Zeile.
+% Folien sind nur Hilfsmittel für Formeln, Schreibweisen und Skizzen. Überschriften nach Thema benennen: keine Foliennummern, keine Zeitstempel, keine Zeit- oder Folienbereiche.
+% Lernstoff statt Gesprächsprotokoll: kein "dann sagt er", kein "danach geht es um".
+\section{«Thema 1»}
+
+\subsection{«Unterthema»}
+
+«Inhalt aus dem Unterricht in eigenen Worten, nach Themen gegliedert.»
+
+\begin{itemize}
+    \item «Kernaussage»
+    \item «Kernaussage» \ergaenzung{«steht so nicht im Unterricht, z.\,B. aus RFC oder Fachliteratur»}
+    \item «Kernaussage» \unklar{«Begriff im Transkript nicht verständlich; Stelle über das Thema beschreiben, keine Zeitangabe»}
+    \item «Kernaussage» \nachfragen{«Unterricht widerspricht den Slides oder der Fachliteratur: beides nennen»}
+\end{itemize}
+
+\testhinweis{«Was laut Lehrperson im Test kommt und wie man antworten soll.»}
+
+\begin{formelbox}{«Übertragungszeit»}
+    \[
+        t = \frac{L}{R}
+    \]
+    \begin{groessen}
+        \groesse{t}{Übertragungszeit}{\second}
+        \groesse{L}{Datenmenge}{\bit}
+        \groesse{R}{Datenrate}{\bit\per\second}
+    \end{groessen}
+\end{formelbox}
+
+\begin{beispiel}[Beispiel: «Titel»]
+    «Angabe:» $L = \qty{12000}{\bit}$, $R = \qty{100}{\mega\bit\per\second}$ \\
+    «Lösung:» $t = L / R = \qty{12000}{\bit} / \qty{100}{\mega\bit\per\second} = \qty{120}{\micro\second}$
+\end{beispiel}
+
+\subsection{«Schichtenmodell»}
+
+\begin{table}[H]
+\centering
+\caption{«OSI-Modell und TCP/IP-Modell»}
+\begin{tabularx}{\textwidth}{c l l X l}
+\toprule
+\textbf{Nr.} & \textbf{OSI-Schicht} & \textbf{TCP/IP} & \textbf{Protokolle} & \textbf{PDU} \\
+\midrule
+7 & Anwendung    & \multirow{3}{*}{Anwendung} & «HTTP, DNS» & \multirow{3}{*}{Daten} \\
+6 & Darstellung  &                            & «TLS»       & \\
+5 & Sitzung      &                            & «»          & \\
+\midrule
+4 & Transport    & Transport                  & «TCP, UDP»  & Segment \\
+3 & Vermittlung  & Internet                   & «IP, ICMP»  & Paket \\
+\midrule
+2 & Sicherung    & \multirow{2}{*}{Netzzugang} & «Ethernet, WLAN» & Frame \\
+1 & Bitübertragung &                           & «»          & Bit \\
+\bottomrule
+\end{tabularx}
+\label{tab:schichten}
+\end{table}
+
+\section{«Thema 2»}
+
+\subsection{«Netzwerkskizze»}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=8mm and 12mm]
+    \node[switch] (sw) {Switch};
+    \node[pc, below left=of sw] (pc1) {PC 1};
+    \node[pc, below right=of sw] (pc2) {PC 2};
+    \node[router, right=18mm of sw] (r) {R1};
+    \node[wolke, right=14mm of r] (inet) {Internet};
+    \node[adr, below=0mm of pc1] {«192.168.1.10/24»};
+    \node[adr, below=0mm of pc2] {«192.168.1.11/24»};
+    \node[adr, above=0mm of r] {«192.168.1.1»};
+    \draw[link] (pc1) |- (sw);
+    \draw[link] (pc2) |- (sw);
+    \draw[link] (sw) -- (r);
+    \draw[link] (r) -- (inet);
+    \begin{scope}[on background layer]
+        \node[netz, fit=(sw)(pc1)(pc2), inner ysep=6mm,
+            label={[adr]above left:«LAN 192.168.1.0/24»}] {};
+    \end{scope}
+\end{tikzpicture}
+\caption{«LAN mit Switch und Router ins Internet»}
+\label{fig:netz}
+\end{figure}
+
+\subsection{«Befehle im Unterricht»}
+
+«Was der Befehl zeigt und wozu er im Unterricht verwendet wurde.»
+
+\begin{lstlisting}[style=konsole, caption={«ping auf das Gateway»}]
+C:\> ping 192.168.1.1
+Antwort von 192.168.1.1: Bytes=32 Zeit<1ms TTL=64
+\end{lstlisting}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{example-image}
+\caption{«Folie aus Input-Slides/ bzw. Tafelfoto aus images/»}
+\label{fig:slide}
+\end{figure}
+
+\section*{Nur auf den Folien, nicht besprochen}
+% Folieninhalt, der im Unterricht nicht vorkam: nicht ausarbeiten, nur eine Zeile pro Punkt (Thema, Folie).
+\begin{itemize}
+    \item «Thema» (Folie «N»)
+\end{itemize}
+
+\section*{Offene Fragen}
+\nachfragenliste
+
+\end{document}

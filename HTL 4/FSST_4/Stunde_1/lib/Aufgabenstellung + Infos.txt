@@ -1,0 +1,6 @@
+LPC1769
+
+-> schrieben sie eine code der die fallende flake auf dem button entdekct, parrlel dazu leuchtet blinkt eine led mit 300ms on of wenn erknantnm eine led soll getoggelt werden. (wir solel ndas ohne interupt probieren es eine übugn die uns zeigen sol lwie schwer das ohne interupts ist)
+
+Threds , priemtive / non priamtive , diffrenc (wenn eine Auto in eine park anlage fährt und eine Auto am andern schalter parrallel raus fährt kann es ohne priemtivefication zu problemen kommen da weill fpp-- oder fpp ++ jeweils 3 cpu läufe braucht und wenn des zeit gleich passiert kann datenschrott / datne verzerung ensteht (wenn alles auf eine core läuft)
+

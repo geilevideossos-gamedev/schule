@@ -1,0 +1,479 @@
+\documentclass[10pt]{article}
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{fullpage}
+\usepackage[a4paper,top=20mm]{geometry}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{changepage}
+\usepackage{adjustbox}
+
+\usepackage[colorinlistoftodos,prependcaption,textsize=tiny]{todonotes}
+\usepackage{circuitikz}
+\usepackage{subcaption}
+
+\newcommand{\unsure}[1]{\todo[linecolor=red,backgroundcolor=red!25,bordercolor=red]{#1}}
+\newcommand{\change}[1]{\todo[linecolor=blue,backgroundcolor=blue!25,bordercolor=blue]{#1}}
+\newcommand{\info}[1]{\todo[linecolor=green,backgroundcolor=green!25,bordercolor=green]{#1}}
+
+\usepackage{listings}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    language=C++
+}
+
+\lstset{
+    style=codestyle,
+    literate={ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+             {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1
+             {ß}{{\ss}}1
+}
+
+%selbst --------------------------------------------------------------
+
+% Times New Roman für Text und Mathematik
+\usepackage{mathptmx} % Times für Text und Mathematik (robust, in TeX Live enthalten)
+
+%------
+\usepackage{xcolor}
+%------
+\usepackage{gensymb}
+%------
+\usepackage{graphicx} % Für \resizebox
+%------
+\usepackage{float}
+\usepackage{tikz}
+%------
+\usepackage{fancyhdr} % Für benutzerdefinierte Kopf- und Fußzeilen
+\usepackage{lastpage} % Für die Gesamtseitenanzahl
+
+\pagestyle{fancy}
+\fancyhf{} % Alle Standard-Kopf- und Fußzeilen löschen
+
+% Kopfzeile
+\renewcommand{\headrulewidth}{0.5pt} % Stärke der Linie
+\setlength{\headheight}{12pt}
+\lhead{Geilevideossos} % Text links
+\chead{KSN -- Mitschrift 3} % Text in der Mitte
+\rhead{15.10.2026} % Text rechts
+\setlength{\headsep}{0.8cm} % Abstand zwischen Kopfzeile und Textkörper
+
+% Fußzeile
+\fancyfoot[C]{Seite \thepage{} von \pageref{LastPage}} % Seitenzahl und Gesamtzahl anzeigen
+\renewcommand{\footrulewidth}{0.5pt} % Dicke der Linie in der Fußzeile
+\setlength{\footskip}{0.7cm}  % Abstand zwischen Textkörper und Fußzeile
+
+%------
+\usepackage{siunitx}
+%------
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+%------
+\usepackage{enumitem}
+%------
+\renewcommand{\thefootnote}{\textcolor{orange}{\arabic{footnote}}} % Ändert die Farbe der Fußnotenzahl
+%------
+% Für Farbkästen in Angabe
+\usepackage{colortbl}
+\usepackage{placeins}
+
+\definecolor{lightblue}{RGB}{204, 239, 255}
+\definecolor{lightred}{RGB}{255, 102, 102}
+\definecolor{beispielgelb}{RGB}{255, 244, 204}
+%----------------------------------------------------------------
+\usepackage{xurl}
+%----------------------------------------------------------------
+
+% Befehl für klar markierte Beispiel-/Platzhalterwerte
+\newcommand{\bsp}[1]{\textcolor{red!70!black}{\textit{#1}}}
+
+% Mitschrift und Lernzusammenfassung (gleich in KSN und KSN) -------
+\usepackage{amssymb}
+\usepackage{tabularx}
+\usepackage[most]{tcolorbox}
+\sisetup{locale = DE, per-mode = symbol}
+\pgfplotsset{/pgf/number format/.cd, use comma, 1000 sep={}}
+\graphicspath{{images/}{../Vorlage/images/}{../Input-Slides/}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\definecolor{testfarbe}{RGB}{190, 30, 45}
+\definecolor{formelfarbe}{RGB}{0, 122, 61}
+\definecolor{beispielfarbe}{RGB}{0, 84, 147}
+\definecolor{ergaenzungfarbe}{RGB}{110, 110, 110}
+\definecolor{nachfragenfarbe}{RGB}{204, 85, 0}
+
+\tcbset{
+    msbox/.style={enhanced, breakable, boxrule=0.6pt, arc=1.5mm,
+        left=2mm, right=2mm, top=1mm, bottom=1mm,
+        fonttitle=\bfseries\small, before skip=0.6em, after skip=0.6em}
+}
+\newtcolorbox{testhinweisbox}{msbox, colback=testfarbe!7, colframe=testfarbe, title={Testhinweis}}
+\newtcolorbox{formelbox}[1]{msbox, colback=formelfarbe!5, colframe=formelfarbe, title={Formel: #1}}
+\newtcolorbox{beispiel}[1][Beispiel]{msbox, colback=beispielfarbe!4, colframe=beispielfarbe, title={#1}}
+\newtcolorbox{aufgabe}[1]{msbox, colback=white, colframe=beispielfarbe, colbacklower=beispielfarbe!4,
+    title={Aufgabe: #1}, segmentation style={dashed}}
+\newtcolorbox{schwerpunkte}{msbox, colback=ergaenzungfarbe!5, colframe=ergaenzungfarbe, title={Schwerpunkte der Einheit}}
+
+\makeatletter
+\newcommand{\testhinweis}[2][]{%
+    \begin{testhinweisbox}#2\end{testhinweisbox}%
+    \addcontentsline{thw}{hinweiseintrag}{\ifx\relax#1\relax #2\else #1\fi}}
+\newcommand{\nachfragen}[1]{%
+    \textcolor{nachfragenfarbe}{\textbf{[Nachfragen:]} #1}%
+    \addcontentsline{nfr}{hinweiseintrag}{#1}}
+\newcommand{\l@hinweiseintrag}[2]{%
+    \par\noindent\hangindent=1.2em\makebox[1.2em][l]{\textbullet}#1\nobreak\dotfill\nobreak\,S.\,#2\par}
+\newcommand{\testhinweisliste}{{\setlength{\parskip}{2pt}\@starttoc{thw}}}
+\newcommand{\nachfragenliste}{{\setlength{\parskip}{2pt}\@starttoc{nfr}}}
+\makeatother
+
+\newcommand{\ergaenzung}[1]{\textcolor{ergaenzungfarbe}{\textbf{Ergänzung:} \textit{#1}}}
+\newcommand{\unklar}[1]{\textcolor{nachfragenfarbe}{[unklar: \textit{#1}]}}
+\newcommand{\nurfolie}{\textcolor{ergaenzungfarbe}{\footnotesize[nur Folie, Gewichtung unbekannt]}}
+\newcommand{\richtig}{\textcolor{formelfarbe}{\textbf{RICHTIG}}}
+\newcommand{\teilweise}{\textcolor{nachfragenfarbe}{\textbf{TEILWEISE}}}
+\newcommand{\falsch}{\textcolor{testfarbe}{\textbf{FALSCH}}}
+
+\newenvironment{groessen}{\par\smallskip\small mit\par\begin{tabular}{@{\hspace{1em}}l@{\quad}l@{\quad}l@{}}}{\end{tabular}\par}
+\newcommand{\groesse}[3]{$#1$ & #2 & \ifx\relax#3\relax --\else\unit{#3}\fi \\}
+
+\newlist{checkliste}{itemize}{1}
+\setlist[checkliste]{label=$\square$, itemsep=1pt}
+
+% KSN: Tabellen, Netzwerkskizzen, Konsole ----------------------------
+\usepackage{multirow}
+\usetikzlibrary{arrows.meta, calc, positioning, fit, backgrounds, shapes.symbols}
+
+\tikzset{
+  geraet/.style = {draw, thick, rounded corners=2pt, align=center, font=\footnotesize,
+      minimum height=8mm, minimum width=14mm},
+  pc/.style     = {geraet, fill=blue!6},
+  server/.style = {geraet, fill=gray!12},
+  switch/.style = {geraet, fill=green!10, minimum width=20mm},
+  router/.style = {draw, thick, circle, fill=orange!15, align=center, font=\footnotesize, minimum size=11mm},
+  wolke/.style  = {draw, thick, cloud, cloud puffs=11, aspect=2, fill=gray!5, align=center, font=\footnotesize},
+  link/.style   = {thick},
+  funk/.style   = {thick, dashed},
+  netz/.style   = {draw, dashed, rounded corners=3pt, inner sep=3mm, gray},
+  adr/.style    = {font=\scriptsize\ttfamily, text=black!70},
+}
+
+\lstdefinelanguage{klartext}{}
+\lstdefinestyle{konsole}{
+    style=codestyle,
+    language=klartext,
+    numbers=none,
+    backgroundcolor=\color{black!5}
+}
+
+\hypersetup
+{
+pdftitle = {Mitschrift\_KSN\_3\_Geilevideossos},
+pdfsubject = {Mitschrift Kommunikationssysteme und -netze},
+pdfauthor = {Geilevideossos},
+colorlinks = {true}
+}
+
+%keine Einrückungen nach neuen Absätzen
+\setlength\parindent{0pt}
+
+\begin{document}
+
+\sloppy
+
+\begin{center}
+        \begin{minipage}{0.1\textwidth} % Linker Bereich für das Bild
+            \makebox[\textwidth][l]{\includegraphics[width=1.4\textwidth]{schul_logo.png}}
+        \end{minipage}%
+        \hfill
+        \begin{minipage}{0.9\textwidth} % Rechter Bereich für den Titeltext
+            \centering
+            \textbf{\normalsize Höhere Technische Lehranstalt \\
+            \normalsize Höhere Abteilung für Elektronik}
+        \end{minipage}
+\end{center}
+
+\begin{center}
+\textbf{\Huge Mitschrift KSN 3} \\[1em]
+            \textbf{\large Klirrfaktor, Pegel in dB, Nachricht und Information, Quellcodierung} \\[0.5em]
+\end{center}
+
+\textbf{Informationen:}
+
+\begin{itemize}
+\item Fach: Kommunikationssysteme und -netze (KSN)
+\item Klasse: 4A
+\item Mitschrift Nr.: 3
+\item Datum: 15.10.2026 (2 Unterrichtsstunden)
+\item Thema: Klirrfaktor, Rechnen mit Pegeln in dB (Aufgabe~2), Nachricht, Information und Redundanz, Klassen von Codierverfahren, Quellcodierung und Entropie, verlustbehaftete Kompression, Testtermin
+\item Lehrperson: Lehrperson
+\item Aufnahme: ja
+\item Quellen: Transkript \texttt{Traskkripte/\allowbreak{}ksn\_3.txt} (im Kopf steht 13.10.2026, richtig ist der 15.10.2026), Folien \texttt{KSN1\_\allowbreak{}4\_\allowbreak{}Übertragungssysteme.pdf} und \texttt{KSN\_\allowbreak{}4\_\allowbreak{}Informationstheorie\_\allowbreak{}20261022.pdf}, Aufgabe~2 \texttt{Input-Aufgaben/\allowbreak{}kos\_\allowbreak{}zwei\_\allowbreak{}arten\_\allowbreak{}db\_\allowbreak{}zu\_\allowbreak{}rechnen\_\allowbreak{}2.xlsx} (meine Abgabe). Längere Übungsphasen am PC mit Gesprächen in der Klasse und Erkennungsfehlern der Spracherkennung sind weggelassen.
+\end{itemize}
+
+\begin{schwerpunkte}
+\begin{itemize}
+    \item \textbf{Klirrfaktor:} lange an der Formel besprochen, ob groß oder klein gut ist, Grenzfälle 0 und 1.
+    \item \textbf{Nachricht, Information, Redundanz:} ausführlich mit Beispielen (Sprechen, Speichern, Sensoren), ausdrücklich zum Merken.
+    \item \textbf{Quellcodierung und Entropie:} ausdrücklich \glqq das sollt ihr erklären\grqq.
+    \item \textbf{Pegel in dB:} Rechenregeln, Übung in Excel (Aufgabe~2), Kopfrechnen mit \qty{3}{\decibel}.
+    \item Verlustbehaftete Kompression: wann sinnvoll, Beispiele aus der Klasse.
+    \item Kürzer: Klassen von Codierverfahren, Wiederholung Übertragungssysteme, Modellgrenzen, Testtermin.
+\end{itemize}
+\end{schwerpunkte}
+
+\subsection*{Testhinweise dieser Einheit}
+\testhinweisliste
+
+%=====================================================================
+\section{Wiederholung: Übertragungssysteme}
+
+Kurz wiederholt (ausführlich in Mitschrift~2): zeitinvariant (ideales Widerstandsnetzwerk, Filter, Integratoren) und zeitvariant (Störungen, Distanz, Reflexion, Abschattung, aktive Filter); linear heißt, am Ausgang kommen die gleichen Frequenzen heraus, nichtlinear heißt, \textbf{am Ausgang treten andere Frequenzen auf}. Beispiel: Die Übertragungskennlinie eines Transistors ist keine Gerade.
+
+%=====================================================================
+\section{Klirrfaktor}
+
+\subsection{Nichtlinearität als Störung}
+
+Nichtlinearitäten fallen in der Elektronik meist als \textbf{Störung} auf. Beispiel Audio: Früher hat man viel über die Qualität von Audiosystemen philosophiert und Geld für möglichst gute Klangqualität ausgegeben (Röhrenverstärker). Die Nichtlinearität in der Verstärkung eines Audioverstärkers misst man mit dem \textbf{Klirrfaktor}. Er zeigt, wie gut ein Verstärker ein Signal verstärken kann, \textbf{ohne es im Frequenzanteil zu verändern}.
+
+Oberwellen erzeugen in akustischen Signalen ein Klirren. Der Effekt ist \textbf{unerwünscht}.
+
+\begin{formelbox}{Klirrfaktor}
+    \[
+        k = \sqrt{\frac{U_{2\omega}^2 + U_{3\omega}^2 + U_{4\omega}^2 + U_{5\omega}^2 + \ldots}{U_{\omega}^2 + U_{2\omega}^2 + U_{3\omega}^2 + U_{4\omega}^2 + U_{5\omega}^2 + \ldots}}
+    \]
+    \begin{groessen}
+        \groesse{k}{Klirrfaktor, Angabe in \%}{}
+        \groesse{U_{\omega}}{Effektivwert der Grundwelle (Nutzsignal)}{\volt}
+        \groesse{U_{2\omega},\ U_{3\omega},\ \ldots}{Effektivwerte der Oberwellen (doppelte, dreifache, \ldots{} Frequenz)}{\volt}
+    \end{groessen}
+    \smallskip
+    \footnotesize In Worten: Effektivwert aller Oberwellen zum Effektivwert des Gesamtsignals. Oben stehen nur die Oberwellen, unten fängt es mit der Grundwelle an.
+\end{formelbox}
+
+\subsection{Was die Formel aussagt}
+
+Die Lehrperson hat die Klasse lange auf die Formel schauen lassen und gefragt: Ist ein großer oder ein kleiner Klirrfaktor gut?
+
+\begin{itemize}
+    \item Die Grundwelle (das Nutzsignal) habe ich auf jeden Fall. Die Oberwellen will ich nicht, sie sollen möglichst klein sein.
+    \item \textbf{Klein ist gut.} Je stärker die Oberwellen, desto größer der Klirrfaktor, desto stärker die Störung. Die Vermutung aus der Klasse \glqq höher ist besser\grqq{} ist falsch. \unklar{ein Teil der Diskussion in der Klasse ist im Transkript nicht verständlich}
+    \item \textbf{Der Klirrfaktor wird je Frequenz angegeben.} Gemessen wird, indem man einen Sinus mit \textbf{einer} Frequenz hineinsteckt und schaut, welche Oberwellen zusätzlich herauskommen. \unklar{dazu der Satz \glqq das haben wir letzte Woche gemacht\grqq; was genau gemacht wurde, bleibt offen}
+\end{itemize}
+
+\begin{beispiel}[Grenzfälle, wie im Unterricht durchgegangen]
+    Keine Oberwellen: Zähler $= 0$ $\Rightarrow$ $k = 0$, ideal. \\
+    Winzige Oberwellen (z.\,B. $10^{-99}$): \glqq etwas ganz Kleines durch 1 plus etwas ganz Kleines\grqq{} $\Rightarrow$ $k$ sehr klein, sehr gut. \\
+    Oberwellen sehr groß im Vergleich zur Grundwelle: Zähler und Nenner fast gleich $\Rightarrow$ $k \rightarrow 1 = \qty{100}{\percent}$, \textbf{Worst Case}.
+\end{beispiel}
+
+\testhinweis[Klirrfaktor: Bedeutung, klein ist gut, Grenzfälle, Messung]{Lange an der Formel besprochen: Oben nur die Oberwellen, unten das Gesamtsignal mit Grundwelle. $k = 0$ ideal, $k \rightarrow \qty{100}{\percent}$ Worst Case, klein ist gut. Angabe je Frequenz in \%, gemessen mit einem Sinus einer Frequenz.}
+
+%=====================================================================
+\section{Pegel und Dezibel}
+
+Dezibel kennt man aus der 3. Klasse. Man kann Verstärkungen mit Leistungsverhältnissen oder mit Pegeln anschauen:
+\begin{itemize}
+    \item Mit \textbf{Leistungen} bleibt ein Produkt eine Multiplikation, ein Quotient eine Division, ein Exponent ein Exponent.
+    \item Mit \textbf{Pegeln} muss man nicht mehr multiplizieren, sondern kann \textbf{addieren}: \qty{10}{\decibel} plus \qty{10}{\decibel} sind \qty{20}{\decibel}, das ist aber nicht \glqq mal 20\grqq, sondern Faktor $10\cdot 10 = 100$.
+\end{itemize}
+
+\begin{formelbox}{Pegel eines Leistungsverhältnisses und Rechenregeln}
+    \[
+        L_P = 10\cdot\lg v \ \unit{\decibel} \qquad v = \frac{P_a}{P_e} = 10^{L_P/10}
+    \]
+    \[
+        v = v_1\cdot v_2 \leftrightarrow L = L_1 + L_2 \qquad
+        v = v_1 / v_2 \leftrightarrow L = L_1 - L_2 \qquad
+        v = v_1^{\,b} \leftrightarrow L = b\cdot L_1
+    \]
+    \begin{groessen}
+        \groesse{L_P,\ L}{Pegel(differenz)}{\decibel}
+        \groesse{v}{Leistungsverhältnis}{}
+        \groesse{P_e,\ P_a}{Eingangs- und Ausgangsleistung}{\watt}
+        \groesse{b}{Exponent bzw. Faktor}{}
+    \end{groessen}
+    \smallskip
+    \footnotesize Gilt für Leistungsverhältnisse (Folien 16 und 17). Auf Folie 17 fehlt im rechten Kasten das $10\lg$; richtig ist $L_P = 10\lg(P_a/P_e)$.
+\end{formelbox}
+
+\subsection{Übung in Excel (Aufgabe 2)}
+
+\begin{aufgabe}{2 -- Exponent und Faktor}
+    Zeigt (z.\,B. in Excel) an mehreren Zahlenbeispielen, dass das Leistungsverhältnis eines Exponenten gleich dem Faktor der Pegeldifferenz ist (Folie 18).
+    \tcblower
+    Meine Abgabe: \texttt{kos\_\allowbreak{}zwei\_\allowbreak{}arten\_\allowbreak{}db\_\allowbreak{}zu\_\allowbreak{}rechnen\_\allowbreak{}2.xlsx}. Bewertung: Lernzusammenfassung, Kapitel~4.
+\end{aufgabe}
+
+\begin{itemize}
+    \item Ausdrücklich verlangt, es wirklich auszuprobieren, in Excel oder am Taschenrechner mit einem Zahlenbeispiel: Man soll die Regel nicht nur zur Kenntnis nehmen.
+    \item Vorgehen: Verhältnis und Exponent vorgeben, den Pegel auf beide Arten ausrechnen und in einer Spalte die Differenz bilden. Ist die Differenz 0, stimmt die Regel.
+    \item Mit Formeln rechnen, nicht mit abgetippten Werten: Mit gerundeten Werten \glqq kommt man nicht genau auf 3\grqq{} ($10\lg 2 = 3{,}0103$).
+    \item Tipp: Neben dem berechneten Wert die verwendete Formel anzeigen, um sie zu kontrollieren.
+\end{itemize}
+
+\subsection{Rechnen im Kopf}
+
+Frage: \glqq Was ist eine Verstärkung von 2 in Dezibel?\grqq{} Antwort aus der Klasse: \qty{6}{\decibel}. Das hängt davon ab, ob man in Leistung oder Spannung rechnet. Für \textbf{Leistungsverhältnisse} gilt:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l l l}
+\toprule
+\textbf{Leistungsverhältnis} & \textbf{Pegel} & \textbf{Rechenweg} \\
+\midrule
+2 & \qty{3}{\decibel} & merken \\
+4 & \qty{6}{\decibel} & $2\cdot 2 \rightarrow 3 + 3$ \\
+10 & \qty{10}{\decibel} & merken \\
+$8 = 2\cdot 2\cdot 2$ & \qty{9}{\decibel} & $3 + 3 + 3$ \\
+$1/4 = 1/(2\cdot 2)$ & \qty{-6}{\decibel} & $0 - 3 - 3$ (Verhältnis 1 sind \qty{0}{\decibel}) \\
+\bottomrule
+\end{tabular}
+\label{tab:dbkopf}
+\end{table}
+
+\glqq Wer sich die 3 gemerkt hat, dem reicht es eigentlich.\grqq{} Alles andere setzt man aus 2 und 10 zusammen. Sinn der dB-Rechnung: Man arbeitet nicht mit so großen Zahlen. Bei 2, 4, 10 oder 100 ist das noch übersichtlich, \qty{50}{\decibel} ist aber schon ein sehr großes Leistungsverhältnis ($10^5$).
+
+\ergaenzung{Die \qty{6}{\decibel} aus der Klasse gelten für Spannungen: Bei gleichem Widerstand ist $P \sim U^2$, also $L = 20\lg(U_2/U_1)$, und doppelte Spannung ergibt $20\lg 2 = \qty{6}{\decibel}$.}
+
+\testhinweis[Pegel in dB im Kopf: 2 entspricht 3 dB]{Mit Signalpegeln muss man arbeiten können: \glqq Erinnert euch daran, man sollte es wissen.\grqq{} Merkwert: Leistungsverhältnis 2 $\rightarrow$ \qty{3}{\decibel}, 10 $\rightarrow$ \qty{10}{\decibel}; Produkt wird Summe, Quotient wird Differenz.}
+
+%=====================================================================
+\section{Nachricht, Information und Redundanz}
+
+\begin{itemize}
+    \item \textbf{Nachricht:} alles, was ein Sender verschickt bzw. kommuniziert (Folie: die Menge aller von einem Sender verschickten Symbole). Beim Sprechen gehören auch Gestik und Mimik dazu.
+    \item \textbf{Information:} wird vom Sender zum Empfänger übertragen und bewirkt dort einen \textbf{Wissenszuwachs}. Technisch wird sie codiert, in digitalen Systemen meist mit Nullen und Einsen, gemessen in Bit.
+    \item \textbf{Redundanz:} zusätzliche Information, die man mitschickt, um die eigentliche Information abzusichern; die Differenz zwischen Nachricht und Information.
+\end{itemize}
+
+\begin{formelbox}{Nachricht, Information, Redundanz}
+    \[
+        \text{Nachricht} = \text{Information} + \text{Redundanz}
+    \]
+\end{formelbox}
+
+Auf den Unterricht bezogen: \glqq Die Nachricht ist alles, die Information ist das bisschen, was euch wirklich weiterbringt und was ihr euch merken sollt, und Redundanz ist das ganze Drumherum, das man aufwendet, damit die Information ankommt.\grqq
+
+\testhinweis[Nachricht, Information, Redundanz unterscheiden]{Ausdrücklich zum Merken und in Einheit~4 wieder abgefragt: Nachricht = alles, was geschickt wird; Information = was beim Empfänger einen Wissenszuwachs bewirkt; Redundanz = das Drumherum, das die Information absichert.}
+
+\subsection{Redundanz im Flugzeug und beim Speichern}
+
+\begin{itemize}
+    \item Frage aus der Klasse: Sind redundante Systeme im Flugzeug nicht dasselbe? Antwort: ähnliche, aber nicht genau die gleiche Bedeutung. Im Flugzeug ist Redundanz Ausfallsicherheit. Auch nachrichtentechnisch führt Redundanz zu höherer Sicherheit.
+    \item \textbf{Übertragung über die Zeit:} Eine Übertragungsstrecke muss nicht von einem Ort zum anderen gehen. Daten auf einer Festplatte speichern und ein Jahr später lesen ist mathematisch dasselbe.
+    \item Damit gespeicherte Daten nach einem Jahr, einem Systemausfall oder einem Wohnungsbrand noch verfügbar sind: so speichern, dass einzelne Bitfehler erkannt und korrigiert werden; auf redundanten Systemen speichern, z.\,B. auf drei weltweit verteilten Servern.
+    \item Redundante Sensoren: Im Tauch-Sicherheitssystem aus der Dissertation der Lehrperson gab es drei Sauerstoffsensoren. Liefern zwei das Gleiche, wird mit diesem Wert gerechnet und gewarnt: Ein Sensor funktioniert nicht, bitte tauschen und abbrechen.
+    \item Weitere Möglichkeiten: Daten auf zwei verschiedenen Wegen erfassen, Redundanz in der Übertragungsstrecke, fehlerkorrigierende Codes.
+\end{itemize}
+
+\textbf{Flüsse:} Nachrichtenfluss = Nachrichtenmenge pro Zeit, Informationsfluss = Informationsmenge pro Zeit, \textbf{Transinformationsfluss} = erfolgreich (fehlerfrei) übertragene Information pro Zeit.
+
+%=====================================================================
+\section{Klassen von Codierverfahren}
+
+Beim Übertragen von Nachrichten in digitalen Systemen gibt es drei Klassen von Codierverfahren. Die erste Vermutung aus der Klasse (Quellencodierung habe mit der Herkunft, z.\,B. der IP-Adresse, zu tun) war falsch; richtig ist:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Klasse} & \textbf{Wozu} \\
+\midrule
+Quellencodierung & An der Quelle liegt die Information. Man will möglichst wenig übertragen, nur das Relevante, also \textbf{komprimiert} man so gut es geht. \\
+Kanalcodierung & Beim Übertragen sicherstellen, dass die Information ankommt: Man fügt wieder \textbf{Redundanz} hinzu, um Bitfehler zu erkennen oder auszugleichen. \\
+Kryptographie & Der Empfänger soll die Information bekommen, aber kein anderer. Verfahren mit gleichem Schlüssel bei Sender und Empfänger oder mit Public Key und Private Key. \\
+\bottomrule
+\end{tabularx}
+\label{tab:codierklassen}
+\end{table}
+
+Lehrplan: Methoden der Datenkompression und Speicherung waren schon in der 3. Klasse. Jetzt wird erklärt, was Quellcodierung ist und was es da gibt, in diesem Jahr kommt die Kanalcodierung dazu.
+
+%=====================================================================
+\section{Quellcodierung und Entropie}
+
+Ziel der Quellcodierung: die Nachricht an der Quelle so zu codieren, dass man sie mit \textbf{minimaler Datenmenge} speichern bzw. übertragen kann. Mit den Begriffen von vorher: Redundanz entfernen, nur die Information bleibt. Dabei kommt der Begriff \textbf{Entropie} ins Spiel. Aus der Klasse: \glqq Maß der Unordnung\grqq. Nachrichtentechnisch ist Entropie erreicht, wenn \textbf{perfekt komprimiert} ist.
+
+\begin{beispiel}[Beispiel aus dem Unterricht: 4 und 5 Symbole]
+    \textbf{4 verschiedene Symbole}, absolut zufällig und ohne Muster: Man überträgt jedes Symbol mit \textbf{2 Bit}. Weil nicht vorhersehbar ist, welches Symbol als Nächstes kommt, braucht jedes Symbol diese 2 Bit. Die Daten sind dann Entropie, man kann sie \textbf{nicht weiter komprimieren}. \\[3pt]
+    \textbf{5 Symbole}: Man bräuchte nicht 2, sondern \glqq 2 komma irgendwas\grqq{} Bit.
+\end{beispiel}
+
+\begin{itemize}
+    \item Komprimieren heißt, im Datenstrom \textbf{nach Mustern suchen}: Kommen z.\,B. regelmäßig dieselben 8 Zeichen, kann man das nutzen. \textbf{Erkennt man kein Muster, kann man nicht komprimieren.}
+    \item Das Komprimierverfahren macht man einmal aus, beide Seiten kennen es. Man könnte den Symbolsatz laufend ändern, müsste dann aber das \glqq Wörterbuch\grqq{} mitschicken, und die Datenmenge steigt wieder. Ob das hilft, hängt von den Daten ab.
+    \item Echter Zufall: Computer können schlecht Zufallszahlen erzeugen, messtechnisch geht es aber, z.\,B. indem man Rauschen aufnimmt.
+\end{itemize}
+
+\testhinweis[Quellcodierung und Entropie erklären können]{\glqq Wichtig, und das ist das, was ihr erklären sollt: Quellcodierung heißt, an der Quelle die Daten zu komprimieren. Und wenn es möglich ist, etwas perfekt zu komprimieren, heißt das Entropie.\grqq{} Entropie heißt: komprimiert, und zwar ohne Datenverlust.}
+
+\testhinweis[Was im Unterricht erklärt wird, muss man wissen]{\glqq Ich kann euch eins versichern: Die Dinge, die ich euch im Unterricht erzähle, solltet ihr wissen.\grqq{} Wer nicht aufpasst, bekommt Probleme; den Stoff in der 4. oder 5. Klasse noch einmal zu wiederholen, ist nicht vorgesehen.}
+
+%=====================================================================
+\section{Verlustbehaftete Kompression}
+
+Auf der Folie steht \glqq Kompression ohne Datenverlust\grqq{} und \glqq Kompression mit Datenverlust\grqq. Frage: Wann würdet ihr mit Datenverlust komprimieren?
+
+\begin{itemize}
+    \item Wenn nicht alles wichtig ist. Aus der Klasse: beim Gaming ist es nicht so schlimm, wenn man den Gegner nicht ganz scharf sieht; ein halb fehlendes Bild wäre dagegen schlecht.
+    \item \textbf{Audio:} Tastet man Sprache von \qty{1}{\hertz} bis \qty{100}{\kilo\hertz} mit sehr feiner Werteauflösung ab, ist das so gut, dass man es analog (Magnetband) nicht besser speichern könnte. Trotzdem gehen Daten verloren, für den Menschen ist es aber nicht wahrnehmbar.
+    \item Einwand aus der Klasse, von der Lehrperson als guter Einwand hervorgehoben: Für den Menschen fehlt nichts, aber es kann andere Information darin stecken. Tiere hören höhere Frequenzen, und in einem technischen System könnten überlagerte hochfrequente Signale interessant sein, die dann verloren sind.
+    \item \textbf{Video:} 4K aufnehmen und in Full HD versenden; Pixel werden weggeschnitten oder zusammengefasst.
+    \item Beim verlustbehafteten Komprimieren entscheidet der \textbf{Sender}, wie viel Information er verwerfen darf und wo die wesentliche Information steckt.
+    \item \textbf{Streaming} (z.\,B. Netflix): Vorrang hat, dass Audio und Video synchron und kontinuierlich laufen. Reicht die Leitung nicht, wird die Qualität heruntergedreht, z.\,B. von 4K auf Full HD oder im schlimmsten Fall auf $640\times 480$ Pixel und Mono im Bereich \qtyrange{2}{8}{\kilo\hertz}. Dabei geht viel Information verloren.
+    \item Redundanz kann man durch Komprimierungsverfahren stark verringern, aber nicht jedes Signal lässt sich perfekt komprimieren. Welche Verfahren es gibt, folgt in Einheit~4.
+\end{itemize}
+
+%=====================================================================
+\section{Modelle und Systemgrenzen}
+
+Bei allen Betrachtungen hängt es davon ab, wo man die Grenzen seines Modells setzt. In der 1. Klasse wurden Gleichspannungsnetzwerke wortlos vereinfacht: Leitungen mit \qty{0}{\ohm}, Widerstände nur als Widerstand, keine Temperatur- oder Feuchtigkeitsabhängigkeit, keine elektromagnetischen Einflüsse. Tatsächlich hat ein Widerstand auch kapazitives und induktives Verhalten, eine Zuleitung hat Kapazität gegen Erde und zu Nachbarleitungen und baut ein Magnetfeld auf. Man muss Umgebungsbedingungen und Systemgrenzen kennen und entscheiden, was man vernachlässigt. \textbf{Diese Entscheidung aus Erfahrung treffen zu können macht einen Experten aus}, nicht nur das Rechnen.
+
+%=====================================================================
+\section{Testtermin}
+
+\testhinweis[1. Test am 10.12.2026]{Auf die Frage nach dem Test: zuerst \glqq Mitte bis Ende November\grqq{} überlegt, festgelegt wurde der \textbf{10. Dezember 2026}.}
+
+%=====================================================================
+\section*{Nur auf den Folien, nicht besprochen}
+
+\begin{itemize}
+    \item Zählweise der Oberwellen: $2f$ = 1. Oberwelle usw. (Übertragungssysteme, Folie 13)
+    \item Frage, ob sich der Klirrfaktor eines Lautsprechers bei doppelter Amplitude ändert (Übertragungssysteme, Folie 15)
+    \item SNR in dB: $\mathrm{SNR}[\unit{\decibel}] = S[\unit{\decibel}] - N[\unit{\decibel}]$ (Übertragungssysteme, Folie 16)
+    \item Zahlenbeispiele $25 \rightarrow \qty{14}{\decibel}$ und $2000 \rightarrow \qty{33}{\decibel}$ (Übertragungssysteme, Folie 19)
+\end{itemize}
+
+\section*{Offene Fragen}
+\nachfragenliste
+\noindent\textit{Keine offenen Fragen. Unverständliche Stellen im Transkript sind mit \unklar{\ldots} markiert.}
+
+\end{document}

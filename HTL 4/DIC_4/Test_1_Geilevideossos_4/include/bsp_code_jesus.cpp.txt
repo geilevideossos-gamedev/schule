@@ -1,0 +1,514 @@
+#include "mbed.h"
+#include "C12832_lcd.h"
+#include "Small_7.h"
+#include <cstdarg>
+
+static BufferedSerial pc(USBTX, USBRX, MBED_CONF_PLATFORM_STDIO_BAUD_RATE);
+
+FileHandle *mbed::mbed_override_console(int)
+{
+    return &pc;
+}
+
+C12832_LCD lcd;
+
+AnalogIn pot1(p19);
+AnalogIn pot2(p20);
+
+DigitalIn joyRunter(p12, PullDown);
+DigitalIn joyLinks(p13, PullDown);
+DigitalIn joyMitte(p14, PullDown);
+DigitalIn joyRauf(p15, PullDown);
+DigitalIn joyRechts(p16, PullDown);
+
+PwmOut ledRot(p23);
+PwmOut ledGruen(p24);
+PwmOut ledBlau(p25);
+PwmOut speaker(p26);
+
+I2C i2c(p28, p27);
+
+BusOut leds(LED1, LED2, LED3, LED4);
+
+const int LM75_ADRESSE = 0x90;
+const int MMA_ADRESSE = 0x98;
+
+const int SEITEN = 7;
+
+enum Richtung { RAUF, RUNTER, LINKS, RECHTS, MITTE, RICHTUNGEN };
+
+DigitalIn *joy[RICHTUNGEN] = {&joyRauf, &joyRunter, &joyLinks, &joyRechts, &joyMitte};
+const char *const JOY_KURZ[RICHTUNGEN] = {"U", "D", "L", "R", "C"};
+const char *const JOY_NAME[RICHTUNGEN] = {"UP", "DOWN", "LEFT", "RIGHT", "CENTER"};
+
+const char *const TITEL[SEITEN] = {
+    "Potis",
+    "Joystick (L/R 1s)",
+    "RGB-LED",
+    "Speaker",
+    "Temperatur LM75B",
+    "Lage MMA7660",
+    "LED1-LED4"
+};
+
+struct Farbe {
+    const char *name;
+    int r;
+    int g;
+    int b;
+};
+
+const Farbe FARBEN[] = {
+    {"Rot", 1, 0, 0},
+    {"Gruen", 0, 1, 0},
+    {"Blau", 0, 0, 1},
+    {"Gelb", 1, 1, 0},
+    {"Cyan", 0, 1, 1},
+    {"Magenta", 1, 0, 1},
+    {"Weiss", 1, 1, 1}
+};
+const int FARB_ANZAHL = sizeof(FARBEN) / sizeof(FARBEN[0]);
+
+struct Messwerte {
+    float pot1;
+    float pot2;
+    int joyRoh[RICHTUNGEN];
+    bool tempOk;
+    float temp;
+    float tempMin;
+    float tempMax;
+    bool tempMinMaxGesetzt;
+    bool accOk;
+    float ax;
+    float ay;
+    float az;
+};
+
+Messwerte m;
+
+int joyStabil[RICHTUNGEN];
+int joyZaehler[RICHTUNGEN];
+int joyHalten[RICHTUNGEN];
+bool joyAusgeloest[RICHTUNGEN];
+
+bool accBereit = false;
+int pwmPeriodeUs = 0;
+int farbIndex = 0;
+float rgbDuty[3] = {1.0f, 1.0f, 1.0f};
+int tonFrequenz = 0;
+bool tonAn = false;
+int lauflichtPos = 0;
+
+bool tempLesen(float &grad)
+{
+    char reg = 0x00;
+    char d[2];
+    if (i2c.write(LM75_ADRESSE, &reg, 1, true) != 0) {
+        return false;
+    }
+    if (i2c.read(LM75_ADRESSE, d, 2) != 0) {
+        return false;
+    }
+    int16_t roh = (int16_t)(((uint8_t)d[0] << 8) | (uint8_t)d[1]);
+    grad = (roh >> 5) * 0.125f;
+    return true;
+}
+
+bool accStarten()
+{
+    char d[2] = {0x07, 0x00};
+    if (i2c.write(MMA_ADRESSE, d, 2) != 0) {
+        return false;
+    }
+    d[0] = 0x08;
+    d[1] = 0x00;
+    if (i2c.write(MMA_ADRESSE, d, 2) != 0) {
+        return false;
+    }
+    d[0] = 0x07;
+    d[1] = 0x01;
+    return i2c.write(MMA_ADRESSE, d, 2) == 0;
+}
+
+int accWert(char roh)
+{
+    int wert = roh & 0x3F;
+    if (wert > 31) {
+        wert -= 64;
+    }
+    return wert;
+}
+
+bool accLesen(float &x, float &y, float &z)
+{
+    char reg = 0x00;
+    char d[3];
+    for (int versuch = 0; versuch < 3; versuch++) {
+        if (i2c.write(MMA_ADRESSE, &reg, 1, true) != 0) {
+            return false;
+        }
+        if (i2c.read(MMA_ADRESSE, d, 3) != 0) {
+            return false;
+        }
+        if (((d[0] | d[1] | d[2]) & 0x40) == 0) {
+            x = accWert(d[0]) / 21.33f;
+            y = accWert(d[1]) / 21.33f;
+            z = accWert(d[2]) / 21.33f;
+            return true;
+        }
+    }
+    return false;
+}
+
+void sensorenLesen()
+{
+    m.tempOk = tempLesen(m.temp);
+    if (m.tempOk) {
+        if (!m.tempMinMaxGesetzt) {
+            m.tempMin = m.temp;
+            m.tempMax = m.temp;
+            m.tempMinMaxGesetzt = true;
+        }
+        if (m.temp < m.tempMin) {
+            m.tempMin = m.temp;
+        }
+        if (m.temp > m.tempMax) {
+            m.tempMax = m.temp;
+        }
+    }
+
+    if (!accBereit) {
+        accBereit = accStarten();
+    }
+    m.accOk = accBereit && accLesen(m.ax, m.ay, m.az);
+    if (!m.accOk) {
+        accBereit = false;
+    }
+}
+
+void joystickLesen()
+{
+    for (int i = 0; i < RICHTUNGEN; i++) {
+        m.joyRoh[i] = joy[i]->read();
+        if (m.joyRoh[i] == joyStabil[i]) {
+            joyZaehler[i] = 0;
+        } else if (++joyZaehler[i] >= 3) {
+            joyStabil[i] = m.joyRoh[i];
+            joyZaehler[i] = 0;
+        }
+        if (joyStabil[i] == 1) {
+            joyHalten[i]++;
+        } else {
+            joyHalten[i] = 0;
+            joyAusgeloest[i] = false;
+        }
+    }
+}
+
+bool blaettern(Richtung r, int seite)
+{
+    if (joyStabil[r] == 1 && !joyAusgeloest[r] && (seite != 1 || joyHalten[r] >= 100)) {
+        joyAusgeloest[r] = true;
+        return true;
+    }
+    return false;
+}
+
+void pwmPeriode(int us)
+{
+    if (us != pwmPeriodeUs) {
+        pwmPeriodeUs = us;
+        speaker.period_us(us);
+    }
+}
+
+void ausgaengeSetzen(int seite)
+{
+    tonAn = false;
+    if (seite == 3) {
+        tonFrequenz = 200 + ((int)(m.pot1 * 1800.0f) / 10) * 10;
+        if (joyStabil[MITTE] == 1) {
+            tonAn = true;
+            pwmPeriode(1000000 / tonFrequenz);
+        }
+    } else if (seite == 2) {
+        pwmPeriode(1000);
+    }
+    speaker = tonAn ? 0.5f : 0.0f;
+
+    if (seite == 2) {
+        farbIndex = (int)(m.pot1 * FARB_ANZAHL);
+        if (farbIndex >= FARB_ANZAHL) {
+            farbIndex = FARB_ANZAHL - 1;
+        }
+        float hell = m.pot2;
+        rgbDuty[0] = 1.0f - hell * FARBEN[farbIndex].r;
+        rgbDuty[1] = 1.0f - hell * FARBEN[farbIndex].g;
+        rgbDuty[2] = 1.0f - hell * FARBEN[farbIndex].b;
+    } else {
+        rgbDuty[0] = 1.0f;
+        rgbDuty[1] = 1.0f;
+        rgbDuty[2] = 1.0f;
+    }
+    ledRot = rgbDuty[0];
+    ledGruen = rgbDuty[1];
+    ledBlau = rgbDuty[2];
+
+    leds = (seite == 6) ? (1 << lauflichtPos) : 0;
+}
+
+int textBreite(const char *text)
+{
+    int breite = 0;
+    for (; *text; text++) {
+        unsigned char c = *text;
+        if (c >= 32 && c < 128) {
+            breite += Small_7[4 + (c - 32) * Small_7[0]];
+        }
+    }
+    return breite;
+}
+
+void schreiben(int x, int y, const char *format, ...)
+{
+    char text[40];
+    va_list args;
+    va_start(args, format);
+    vsnprintf(text, sizeof(text), format, args);
+    va_end(args);
+    lcd.locate(x, y);
+    lcd.printf("%s", text);
+}
+
+void balken(int x, int y, int breite, int hoehe, float wert)
+{
+    if (wert < 0.0f) {
+        wert = 0.0f;
+    }
+    if (wert > 1.0f) {
+        wert = 1.0f;
+    }
+    lcd.rect(x, y, x + breite - 1, y + hoehe - 1, 1);
+    int fuellung = (int)(wert * (breite - 2) + 0.5f);
+    if (fuellung > 0) {
+        lcd.fillrect(x + 1, y + 1, x + fuellung, y + hoehe - 2, 1);
+    }
+}
+
+void mittenBalken(int mitte, int y, float wert, float pixelProEinheit)
+{
+    int laenge = (int)(wert * pixelProEinheit);
+    if (laenge > 30) {
+        laenge = 30;
+    }
+    if (laenge < -30) {
+        laenge = -30;
+    }
+    lcd.line(mitte - 30, y + 3, mitte + 30, y + 3, 1);
+    lcd.line(mitte, y, mitte, y + 6, 1);
+    if (laenge > 0) {
+        lcd.fillrect(mitte, y + 1, mitte + laenge, y + 5, 1);
+    } else if (laenge < 0) {
+        lcd.fillrect(mitte + laenge, y + 1, mitte, y + 5, 1);
+    }
+}
+
+void seitePotis()
+{
+    schreiben(0, 8, "Pot1 %.2f", m.pot1);
+    balken(52, 9, 76, 7, m.pot1);
+    schreiben(0, 16, "Pot2 %.2f", m.pot2);
+    balken(52, 17, 76, 7, m.pot2);
+    schreiben(0, 23, "Joystick L/R: Seite");
+}
+
+void seiteJoystick()
+{
+    char aktiv[40] = "";
+    for (int i = 0; i < RICHTUNGEN; i++) {
+        if (m.joyRoh[i] == 1) {
+            if (aktiv[0] != '\0') {
+                strncat(aktiv, "+", sizeof(aktiv) - strlen(aktiv) - 1);
+            }
+            strncat(aktiv, JOY_NAME[i], sizeof(aktiv) - strlen(aktiv) - 1);
+        }
+    }
+    schreiben(0, 8, "U%d D%d L%d R%d C%d", m.joyRoh[RAUF], m.joyRoh[RUNTER], m.joyRoh[LINKS], m.joyRoh[RECHTS], m.joyRoh[MITTE]);
+    schreiben(0, 16, "%s", aktiv[0] != '\0' ? aktiv : "-");
+    schreiben(0, 23, "Roh, Ruhe = 0");
+
+    const int mx = 116;
+    const int my = 19;
+    const int px[RICHTUNGEN] = {mx, mx, mx - 7, mx + 7, mx};
+    const int py[RICHTUNGEN] = {my - 7, my + 7, my, my, my};
+    for (int i = 0; i < RICHTUNGEN; i++) {
+        if (m.joyRoh[i] == 1) {
+            lcd.fillcircle(px[i], py[i], 3, 1);
+        } else {
+            lcd.circle(px[i], py[i], 3, 1);
+        }
+    }
+}
+
+void seiteRgb()
+{
+    schreiben(0, 8, "Farbe: %s", FARBEN[farbIndex].name);
+    schreiben(0, 16, "Hell %d%%", (int)(m.pot2 * 100.0f + 0.5f));
+    balken(52, 17, 76, 7, m.pot2);
+    schreiben(0, 23, "R%.2f G%.2f B%.2f", rgbDuty[0], rgbDuty[1], rgbDuty[2]);
+}
+
+void seiteSpeaker()
+{
+    schreiben(0, 8, "Ton: %d Hz", tonFrequenz);
+    schreiben(0, 16, "CENTER: %s", tonAn ? "Ton AN" : "aus");
+    balken(0, 25, 128, 7, (tonFrequenz - 200) / 1800.0f);
+}
+
+void seiteTemperatur()
+{
+    if (!m.tempOk) {
+        schreiben(0, 8, "LM75B 0x%02X FEHLER", LM75_ADRESSE);
+        schreiben(0, 16, "keine Antwort (I2C)");
+        return;
+    }
+    char text[20];
+    snprintf(text, sizeof(text), "Temp: %.1f", m.temp);
+    schreiben(0, 8, "%s", text);
+    int x = textBreite(text) + 2;
+    lcd.circle(x + 1, 10, 1, 1);
+    schreiben(x + 4, 8, "C");
+    schreiben(0, 16, "Min %.1f  Max %.1f", m.tempMin, m.tempMax);
+    schreiben(0, 23, "Finger drauf: steigt");
+}
+
+void seiteLage()
+{
+    if (!m.accOk) {
+        schreiben(0, 8, "MMA7660 0x%02X FEHLER", MMA_ADRESSE);
+        schreiben(0, 16, "keine Antwort (I2C)");
+        return;
+    }
+    schreiben(0, 8, "X %.2f g", m.ax);
+    mittenBalken(96, 9, m.ax, 20.0f);
+    schreiben(0, 16, "Y %.2f g", m.ay);
+    mittenBalken(96, 17, m.ay, 20.0f);
+    schreiben(0, 23, "Z %.2f g", m.az);
+    mittenBalken(96, 25, m.az, 20.0f);
+}
+
+void seiteLeds()
+{
+    schreiben(0, 8, "LED%d an", lauflichtPos + 1);
+    for (int i = 0; i < 4; i++) {
+        int x = 52 + i * 19;
+        if (i == lauflichtPos) {
+            lcd.fillrect(x, 10, x + 14, 22, 1);
+        } else {
+            lcd.rect(x, 10, x + 14, 22, 1);
+        }
+    }
+    schreiben(0, 23, "Lauflicht 200 ms");
+}
+
+void anzeigen(int seite)
+{
+    lcd.fillrect(0, 0, 127, 31, 0);
+    schreiben(0, 0, "%d/%d %s", seite + 1, SEITEN, TITEL[seite]);
+    switch (seite) {
+        case 0: seitePotis(); break;
+        case 1: seiteJoystick(); break;
+        case 2: seiteRgb(); break;
+        case 3: seiteSpeaker(); break;
+        case 4: seiteTemperatur(); break;
+        case 5: seiteLage(); break;
+        case 6: seiteLeds(); break;
+    }
+    lcd.copy_to_lcd();
+}
+
+void uartSenden(int seite)
+{
+    printf("Seite %d | Pot1 %.2f Pot2 %.2f | Joy U%d D%d L%d R%d C%d | ",
+           seite + 1, m.pot1, m.pot2,
+           m.joyRoh[RAUF], m.joyRoh[RUNTER], m.joyRoh[LINKS], m.joyRoh[RECHTS], m.joyRoh[MITTE]);
+    if (m.tempOk) {
+        printf("Temp %.1f C | ", m.temp);
+    } else {
+        printf("Temp FEHLER | ");
+    }
+    if (m.accOk) {
+        printf("Acc X %.2f Y %.2f Z %.2f g\r\n", m.ax, m.ay, m.az);
+    } else {
+        printf("Acc FEHLER\r\n");
+    }
+}
+
+int main()
+{
+    i2c.frequency(100000);
+    lcd.set_auto_up(0);
+    lcd.cls();
+
+    pwmPeriode(1000);
+    ledRot = 1.0f;
+    ledGruen = 1.0f;
+    ledBlau = 1.0f;
+    speaker = 0.0f;
+    leds = 0;
+
+    m.pot1 = pot1.read();
+    m.pot2 = pot2.read();
+    for (int i = 0; i < RICHTUNGEN; i++) {
+        joyStabil[i] = joy[i]->read();
+        joyZaehler[i] = 0;
+        joyHalten[i] = 0;
+        joyAusgeloest[i] = joyStabil[i] == 1;
+    }
+    m.tempMinMaxGesetzt = false;
+    sensorenLesen();
+
+    printf("\r\nBoard-Test gestartet, %d Baud\r\n", MBED_CONF_PLATFORM_STDIO_BAUD_RATE);
+
+    Timer t;
+    t.start();
+    auto anzeigeZeit = t.elapsed_time();
+    auto uartZeit = anzeigeZeit;
+    auto lauflichtZeit = anzeigeZeit;
+
+    int seite = 0;
+
+    while (true) {
+        auto jetzt = t.elapsed_time();
+
+        m.pot1 = 0.7f * m.pot1 + 0.3f * pot1.read();
+        m.pot2 = 0.7f * m.pot2 + 0.3f * pot2.read();
+        joystickLesen();
+
+        if (blaettern(RECHTS, seite)) {
+            seite = (seite + 1) % SEITEN;
+        } else if (blaettern(LINKS, seite)) {
+            seite = (seite + SEITEN - 1) % SEITEN;
+        }
+
+        if (jetzt - lauflichtZeit >= 200ms) {
+            lauflichtZeit = jetzt;
+            lauflichtPos = (lauflichtPos + 1) % 4;
+        }
+
+        ausgaengeSetzen(seite);
+
+        if (jetzt - anzeigeZeit >= 100ms) {
+            anzeigeZeit = jetzt;
+            sensorenLesen();
+            anzeigen(seite);
+        }
+
+        if (jetzt - uartZeit >= 1s) {
+            uartZeit = jetzt;
+            uartSenden(seite);
+        }
+
+        ThisThread::sleep_for(10ms);
+    }
+}

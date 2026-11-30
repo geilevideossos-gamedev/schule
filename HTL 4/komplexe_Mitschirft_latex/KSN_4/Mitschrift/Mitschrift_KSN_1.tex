@@ -1,0 +1,467 @@
+\documentclass[10pt]{article}
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{fullpage}
+\usepackage[a4paper,top=20mm]{geometry}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{changepage}
+\usepackage{adjustbox}
+
+\usepackage[colorinlistoftodos,prependcaption,textsize=tiny]{todonotes}
+\usepackage{circuitikz}
+\usepackage{subcaption}
+
+\newcommand{\unsure}[1]{\todo[linecolor=red,backgroundcolor=red!25,bordercolor=red]{#1}}
+\newcommand{\change}[1]{\todo[linecolor=blue,backgroundcolor=blue!25,bordercolor=blue]{#1}}
+\newcommand{\info}[1]{\todo[linecolor=green,backgroundcolor=green!25,bordercolor=green]{#1}}
+
+\usepackage{listings}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    language=C++
+}
+
+\lstset{
+    style=codestyle,
+    literate={ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+             {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1
+             {ß}{{\ss}}1
+}
+
+%selbst --------------------------------------------------------------
+
+% Times New Roman für Text und Mathematik
+\usepackage{mathptmx} % Times für Text und Mathematik (robust, in TeX Live enthalten)
+
+%------
+\usepackage{xcolor}
+%------
+\usepackage{gensymb}
+%------
+\usepackage{graphicx} % Für \resizebox
+%------
+\usepackage{float}
+\usepackage{tikz}
+%------
+\usepackage{fancyhdr} % Für benutzerdefinierte Kopf- und Fußzeilen
+\usepackage{lastpage} % Für die Gesamtseitenanzahl
+
+\pagestyle{fancy}
+\fancyhf{} % Alle Standard-Kopf- und Fußzeilen löschen
+
+% Kopfzeile
+\renewcommand{\headrulewidth}{0.5pt} % Stärke der Linie
+\setlength{\headheight}{12pt}
+\lhead{Geilevideossos} % Text links
+\chead{KSN -- Mitschrift 1} % Text in der Mitte
+\rhead{01.10.2026} % Text rechts
+\setlength{\headsep}{0.8cm} % Abstand zwischen Kopfzeile und Textkörper
+
+% Fußzeile
+\fancyfoot[C]{Seite \thepage{} von \pageref{LastPage}} % Seitenzahl und Gesamtzahl anzeigen
+\renewcommand{\footrulewidth}{0.5pt} % Dicke der Linie in der Fußzeile
+\setlength{\footskip}{0.7cm}  % Abstand zwischen Textkörper und Fußzeile
+
+%------
+\usepackage{siunitx}
+%------
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{pgfplotstable}
+%------
+\usepackage{enumitem}
+%------
+\renewcommand{\thefootnote}{\textcolor{orange}{\arabic{footnote}}} % Ändert die Farbe der Fußnotenzahl
+%------
+% Für Farbkästen in Angabe
+\usepackage{colortbl}
+\usepackage{placeins}
+
+\definecolor{lightblue}{RGB}{204, 239, 255}
+\definecolor{lightred}{RGB}{255, 102, 102}
+\definecolor{beispielgelb}{RGB}{255, 244, 204}
+%----------------------------------------------------------------
+\usepackage{xurl}
+%----------------------------------------------------------------
+
+% Befehl für klar markierte Beispiel-/Platzhalterwerte
+\newcommand{\bsp}[1]{\textcolor{red!70!black}{\textit{#1}}}
+
+% Mitschrift und Lernzusammenfassung (gleich in KSN und KSN) -------
+\usepackage{amssymb}
+\usepackage{tabularx}
+\usepackage[most]{tcolorbox}
+\sisetup{locale = DE, per-mode = symbol}
+\pgfplotsset{/pgf/number format/.cd, use comma, 1000 sep={}}
+\graphicspath{{images/}{../Vorlage/images/}{../Input-Slides/}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\definecolor{testfarbe}{RGB}{190, 30, 45}
+\definecolor{formelfarbe}{RGB}{0, 122, 61}
+\definecolor{beispielfarbe}{RGB}{0, 84, 147}
+\definecolor{ergaenzungfarbe}{RGB}{110, 110, 110}
+\definecolor{nachfragenfarbe}{RGB}{204, 85, 0}
+
+\tcbset{
+    msbox/.style={enhanced, breakable, boxrule=0.6pt, arc=1.5mm,
+        left=2mm, right=2mm, top=1mm, bottom=1mm,
+        fonttitle=\bfseries\small, before skip=0.6em, after skip=0.6em}
+}
+\newtcolorbox{testhinweisbox}{msbox, colback=testfarbe!7, colframe=testfarbe, title={Testhinweis}}
+\newtcolorbox{formelbox}[1]{msbox, colback=formelfarbe!5, colframe=formelfarbe, title={Formel: #1}}
+\newtcolorbox{beispiel}[1][Beispiel]{msbox, colback=beispielfarbe!4, colframe=beispielfarbe, title={#1}}
+\newtcolorbox{aufgabe}[1]{msbox, colback=white, colframe=beispielfarbe, colbacklower=beispielfarbe!4,
+    title={Aufgabe: #1}, segmentation style={dashed}}
+\newtcolorbox{schwerpunkte}{msbox, colback=ergaenzungfarbe!5, colframe=ergaenzungfarbe, title={Schwerpunkte der Einheit}}
+
+\makeatletter
+\newcommand{\testhinweis}[2][]{%
+    \begin{testhinweisbox}#2\end{testhinweisbox}%
+    \addcontentsline{thw}{hinweiseintrag}{\ifx\relax#1\relax #2\else #1\fi}}
+\newcommand{\nachfragen}[1]{%
+    \textcolor{nachfragenfarbe}{\textbf{[Nachfragen:]} #1}%
+    \addcontentsline{nfr}{hinweiseintrag}{#1}}
+\newcommand{\l@hinweiseintrag}[2]{%
+    \par\noindent\hangindent=1.2em\makebox[1.2em][l]{\textbullet}#1\nobreak\dotfill\nobreak\,S.\,#2\par}
+\newcommand{\testhinweisliste}{{\setlength{\parskip}{2pt}\@starttoc{thw}}}
+\newcommand{\nachfragenliste}{{\setlength{\parskip}{2pt}\@starttoc{nfr}}}
+\makeatother
+
+\newcommand{\ergaenzung}[1]{\textcolor{ergaenzungfarbe}{\textbf{Ergänzung:} \textit{#1}}}
+\newcommand{\unklar}[1]{\textcolor{nachfragenfarbe}{[unklar: \textit{#1}]}}
+\newcommand{\nurfolie}{\textcolor{ergaenzungfarbe}{\footnotesize[nur Folie, Gewichtung unbekannt]}}
+\newcommand{\richtig}{\textcolor{formelfarbe}{\textbf{RICHTIG}}}
+\newcommand{\teilweise}{\textcolor{nachfragenfarbe}{\textbf{TEILWEISE}}}
+\newcommand{\falsch}{\textcolor{testfarbe}{\textbf{FALSCH}}}
+
+\newenvironment{groessen}{\par\smallskip\small mit\par\begin{tabular}{@{\hspace{1em}}l@{\quad}l@{\quad}l@{}}}{\end{tabular}\par}
+\newcommand{\groesse}[3]{$#1$ & #2 & \ifx\relax#3\relax --\else\unit{#3}\fi \\}
+
+\newlist{checkliste}{itemize}{1}
+\setlist[checkliste]{label=$\square$, itemsep=1pt}
+
+% KSN: Tabellen, Netzwerkskizzen, Konsole ----------------------------
+\usepackage{multirow}
+\usetikzlibrary{arrows.meta, calc, positioning, fit, backgrounds, shapes.symbols}
+
+\tikzset{
+  geraet/.style = {draw, thick, rounded corners=2pt, align=center, font=\footnotesize,
+      minimum height=8mm, minimum width=14mm},
+  pc/.style     = {geraet, fill=blue!6},
+  server/.style = {geraet, fill=gray!12},
+  switch/.style = {geraet, fill=green!10, minimum width=20mm},
+  router/.style = {draw, thick, circle, fill=orange!15, align=center, font=\footnotesize, minimum size=11mm},
+  wolke/.style  = {draw, thick, cloud, cloud puffs=11, aspect=2, fill=gray!5, align=center, font=\footnotesize},
+  link/.style   = {thick},
+  funk/.style   = {thick, dashed},
+  netz/.style   = {draw, dashed, rounded corners=3pt, inner sep=3mm, gray},
+  adr/.style    = {font=\scriptsize\ttfamily, text=black!70},
+}
+
+\lstdefinelanguage{klartext}{}
+\lstdefinestyle{konsole}{
+    style=codestyle,
+    language=klartext,
+    numbers=none,
+    backgroundcolor=\color{black!5}
+}
+
+\hypersetup
+{
+pdftitle = {Mitschrift\_KSN\_1\_Geilevideossos},
+pdfsubject = {Mitschrift Kommunikationssysteme und -netze},
+pdfauthor = {Geilevideossos},
+colorlinks = {true}
+}
+
+%keine Einrückungen nach neuen Absätzen
+\setlength\parindent{0pt}
+
+\pgfplotstableread{daten/A1_sinus_mischen.dat}\aeinsdaten
+
+\begin{document}
+
+\sloppy
+
+\begin{center}
+        \begin{minipage}{0.1\textwidth} % Linker Bereich für das Bild
+            \makebox[\textwidth][l]{\includegraphics[width=1.4\textwidth]{schul_logo.png}}
+        \end{minipage}%
+        \hfill
+        \begin{minipage}{0.9\textwidth} % Rechter Bereich für den Titeltext
+            \centering
+            \textbf{\normalsize Höhere Technische Lehranstalt \\
+            \normalsize Höhere Abteilung für Elektronik}
+        \end{minipage}
+\end{center}
+
+\begin{center}
+\textbf{\Huge Mitschrift KSN 1} \\[1em]
+            \textbf{\large Signale, Sinussignal und Mischen von Signalen} \\[0.5em]
+\end{center}
+
+\textbf{Informationen:}
+
+\begin{itemize}
+\item Fach: Kommunikationssysteme und -netze (KSN)
+\item Klasse: 4A
+\item Mitschrift Nr.: 1
+\item Datum: 01.10.2026
+\item Thema: Nachrichtentechnisches System, Signalarten, Sinussignal, Testsignale, additives und multiplikatives Mischen, Aufgabe~1 \glqq Sinus mischen\grqq
+\item Lehrperson: Lehrperson
+\item Aufnahme: \textbf{keine Aufnahme.} Was im Unterricht gesagt wurde, ist nicht bekannt. Quellen sind die Folien und meine Abgabe zu Aufgabe~1. Später im Unterricht wieder aufgegriffen wurden das Mischen (Einheit~3) und der Verlust bei der Digitalisierung (Einheit~4). Alles, was nur von den Folien stammt, ist mit \nurfolie{} markiert.
+\item Quellen: Folien \texttt{Input-Slides/\allowbreak{}KSN1\_\allowbreak{}4\_\allowbreak{}20261001.pdf} (Foliennummern in dieser Mitschrift beziehen sich auf diese Datei), Aufgabe~1 \texttt{Input-Aufgaben/\allowbreak{}4A\_\allowbreak{}Geilevideossos\_\allowbreak{}Sinus\_\allowbreak{}Mischen\_\allowbreak{}1.xlsx} (meine Abgabe)
+\end{itemize}
+
+\begin{schwerpunkte}
+\begin{itemize}
+    \item Gewichtung im Unterricht unbekannt (keine Aufnahme).
+    \item Sicher bearbeitet: Aufgabe~1, zwei Sinussignale in Excel additiv und multiplikativ mischen (Abgabe in Moodle).
+    \item In Einheit~3 wiederholt: Additiv gemischt bleiben die Frequenzen gleich, multiplikativ gemischt entstehen neue Frequenzen.
+\end{itemize}
+\end{schwerpunkte}
+
+\subsection*{Testhinweise dieser Einheit}
+Ohne Aufnahme sind keine Testhinweise bekannt.
+
+%=====================================================================
+\section{Nachrichtentechnisches System und Nachrichtenübertragung}
+
+\nurfolie
+
+\textbf{Nachrichtentechnisches System:} Sprache, Musik, Bilder oder Video werden in elektrische Signale gewandelt, digitalisiert, in der Datenmenge reduziert (ggf. gespeichert) und vom Sender über ein Kommunikationsnetz bzw. Kommunikationssystem als Signal zum Empfänger geschickt. Dort folgen Signalaufbereitung und Wiedergabe.
+
+\textbf{Nachrichtenübertragung:}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[blk/.style={draw, thick, align=center, font=\footnotesize, minimum height=8mm, minimum width=17mm},
+                    pf/.style={-{Stealth}, thick}]
+    \node[blk] (q) {Quelle};
+    \node[blk, right=6mm of q] (kc) {Kanal-\\codierung};
+    \node[blk, right=6mm of kc] (mod) {Modulation};
+    \node[blk, right=6mm of mod] (v) {Verstärkung};
+    \node[blk, below=12mm of q] (s) {Senke};
+    \node[blk, below=12mm of kc] (kd) {Kanal-\\decodierung};
+    \node[blk, below=12mm of mod] (dem) {Demodulation};
+    \node[blk, below=12mm of v] (fi) {Filterung};
+    \draw[pf] (q) -- (kc); \draw[pf] (kc) -- (mod); \draw[pf] (mod) -- (v);
+    \draw[pf] (fi) -- (dem); \draw[pf] (dem) -- (kd); \draw[pf] (kd) -- (s);
+    \draw[pf, dashed] (v.east) -- ++(8mm,0) |- node[pos=0.25, right, font=\footnotesize, align=left]{Signal} (fi.east);
+\end{tikzpicture}
+\caption{Nachrichtenübertragung von der Quelle zur Senke, nachgezeichnet nach Folie 4}
+\label{fig:uebertragung}
+\end{figure}
+
+Die Empfangsseite macht die Schritte der Sendeseite in umgekehrter Reihenfolge rückgängig. Die Kanalcodierung wird in Einheit~3 und 4 ausführlich besprochen.
+
+%=====================================================================
+\section{Signalarten}
+
+\nurfolie{} Ein Signal wird nach Zeit und Wert eingeteilt:
+
+\begin{table}[H]
+\centering
+\small
+\caption{Die vier Signalarten (Skizzen auf Folie 6 bis 8)}
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\textbf{Signalart} & \textbf{Achse} & \textbf{Merkmal} \\
+\midrule
+wert- und zeitkontinuierlich & $u(t)$ & durchgehende Kurve, zu jedem Zeitpunkt jeder Wert möglich \\
+wertkontinuierlich, zeitdiskret & $u(nT)$ & Werte nur zu den Zeitpunkten $T, 2T, \ldots$, Höhe beliebig \\
+wertdiskret, zeitkontinuierlich & Stufe & zu jedem Zeitpunkt definiert, aber nur bestimmte Stufen \\
+wert- und zeitdiskret & Zahl & einzelne Punkte mit endlich vielen möglichen Werten \\
+\bottomrule
+\end{tabularx}
+\label{tab:signalarten}
+\end{table}
+
+Aus dem Unterricht (Einheit~4): Jede Digitalisierung, also der Weg aus der analogen in die digitale Welt, erzeugt einen Verlust, und zwar in der Auflösung der Amplitude (wertdiskret) und in der zeitlichen Auflösung (zeitdiskret).
+
+%=====================================================================
+\section{Sinussignal}
+
+\nurfolie{} Das Sinussignal ist wert- und zeitkontinuierlich. Es wird als Zeitfunktion $s(t)$ dargestellt.
+
+\begin{formelbox}{Sinussignal, Frequenz und Kreisfrequenz}
+    \[
+        s(t) = \hat{s}\cdot\sin\!\left(\frac{2\pi}{T}\,t + \varphi_0\right) = \hat{s}\cdot\sin(\omega t + \varphi_0)
+        \qquad f = \frac{1}{T} \qquad \omega = 2\pi f
+    \]
+    \begin{groessen}
+        \groesse{s(t)}{Augenblickswert}{\volt}
+        \groesse{\hat{s}}{Amplitude}{\volt}
+        \groesse{T}{Periodendauer}{\second}
+        \groesse{f}{Frequenz}{\hertz}
+        \groesse{\omega}{Kreisfrequenz}{\radian\per\second}
+        \groesse{\varphi_0}{Anfangsphasenwinkel}{\radian}
+    \end{groessen}
+    \smallskip
+    \footnotesize Die Folien geben für $s$ keine Einheit an; \unit{\volt} passt zu Aufgabe~1.
+\end{formelbox}
+
+\begin{itemize}
+    \item Amplitude $\hat{s}$: größter Ausschlag. Periodendauer $T$: Dauer einer Schwingung. Anfangsphasenwinkel $\varphi_0$: Winkel bei $t = 0$.
+    \item Sinus und Kosinus mit gleichem $\varphi_0$ (Folie 11 und 12): \ergaenzung{Der Kosinus ist der um $T/4$ (\ang{90}) nach links verschobene Sinus; im Beispiel der Folie haben beide $\varphi_0 = 0$.}
+    \item Zeigerdiagramm: Der Sinus ist ein rotierender Zeiger der Länge $\hat{s}$. Merksatz von Folie 15: \textbf{Sinusse darf man nur vektoriell addieren, wenn beide die gleiche Frequenz haben.}
+    \item Spektrum: Ein einzelner Sinus ist im Spektrum eine einzige Linie bei seiner Frequenz.
+    \item Kurze Übung \glqq Sinus\grqq{} (Folie 18): Sinussignal in Excel darstellen. Meine Datei liegt nicht in \texttt{Input-Aufgaben/}.
+\end{itemize}
+
+%=====================================================================
+\section{Testsignale: Rechteck, Dirac-Impuls, Einheitssprung}
+
+\nurfolie
+
+\begin{table}[H]
+\centering
+\small
+\caption{Testsignale nach Folie 19 bis 21}
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Signal} & \textbf{Definition auf der Folie} \\
+\midrule
+Rechtecksignal & $s(t) = \hat{s}$ für $nT_0 < t \le (n+\tfrac{1}{2})T_0$, sonst 0; also halbe Periode \glqq ein\grqq, halbe Periode \glqq aus\grqq \\
+Einheitsimpuls (Dirac-Impuls) & $\delta(t) = 1$ für $t = 0$, sonst 0 \\
+Einheitssprung & $u(t) = 1$ für $t \ge 0$, $0$ für $t < 0$ \\
+\bottomrule
+\end{tabularx}
+\label{tab:testsignale}
+\end{table}
+
+\ergaenzung{Der Dirac-Impuls ist genau genommen unendlich schmal und hat die Fläche 1; die 1 auf der Folie ist die Höhe des Pfeils, mit dem man ihn zeichnet.}
+
+%=====================================================================
+\section{Mischen von Signalen}
+
+Frage auf der Folie: Wie kann man mehrere Signale zu einem zusammenführen oder ein Signal in ein anderes Frequenzband verschieben (\textbf{Frequenzumsetzung})? Dafür mischt man zwei Signale.
+
+\begin{formelbox}{Additives und multiplikatives Mischen}
+    \[
+        \text{additiv: } s_3(t) = s_1(t) + s_2(t) \qquad\qquad \text{multiplikativ: } s_4(t) = s_1(t)\cdot s_2(t)
+    \]
+    \[
+        \text{multiplikativ entstehen: } f_O = f_i + f_{LO} \qquad f_U = |f_i - f_{LO}|
+    \]
+    \begin{groessen}
+        \groesse{s_1,\ s_2}{Eingangssignale}{\volt}
+        \groesse{s_3}{additiv gemischtes Signal}{\volt}
+        \groesse{s_4}{multiplikativ gemischtes Signal}{\volt\squared}
+        \groesse{f_i,\ f_{LO}}{Frequenzen der beiden Eingangssignale}{\hertz}
+        \groesse{f_O,\ f_U}{obere und untere Mischfrequenz}{\hertz}
+    \end{groessen}
+    \smallskip
+    \footnotesize Die Frequenzen $f_O$ und $f_U$ stehen auf Folie 25 (\nurfolie). Die Folie schreibt $f_U = f_i - f_{LO}$; als Frequenz gibt man den Betrag an.
+\end{formelbox}
+
+Aus dem Unterricht (Wiederholung in Einheit~3):
+\begin{itemize}
+    \item \textbf{Additiv} gemischt (in einem linearen System) kommen am Ausgang \textbf{wieder die gleichen Frequenzen} heraus.
+    \item \textbf{Multiplikativ} gemischt verändern sich die Frequenzen grundsätzlich: Es entstehen neue Frequenzen (Summe und Differenz), die Eingangsfrequenzen selbst sind nicht mehr enthalten.
+\end{itemize}
+
+%=====================================================================
+\section{Aufgabe 1: Sinus mischen in Excel}
+
+\begin{aufgabe}{1 -- Mischen von Signalen}
+    Zwei Sinussignale mit unterschiedlicher Frequenz im Zeitbereich darstellen, additiv oder multiplikativ gemischt. Dargestellt werden die 2 Eingangssignale und das gemischte Signal. MS Excel, Abgabe in Moodle (Folie 24).
+    \tcblower
+    Meine Abgabe: \texttt{4A\_\allowbreak{}Geilevideossos\_\allowbreak{}Sinus\_\allowbreak{}Mischen\_\allowbreak{}1.xlsx}, Blatt \texttt{Signale}, beide Mischarten berechnet, vier Diagramme. Bewertung meiner Abgabe: Lernzusammenfassung, Kapitel~4.
+\end{aufgabe}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Parameter und Formeln in meiner Datei}
+\begin{tabularx}{\textwidth}{l X l}
+\toprule
+\textbf{Größe} & \textbf{Wert bzw. Excel-Formel} & \textbf{Zelle/Spalte} \\
+\midrule
+Signal 1 & $A_1 = \qty{1}{\volt}$, $f_1 = \qty{1}{\hertz}$ & B5, B6 \\
+Signal 2 & $A_2 = \qty{1}{\volt}$, $f_2 = 50\cdot f_1 = \qty{50}{\hertz}$ & B7 bis B9 \\
+Zeitachse & $T_D = \qty{1}{\second}$, $N = 1000$, $\Delta t = T_D/N = \qty{1}{\milli\second}$ & B11 bis B13 \\
+$s_1(t)$ & \texttt{=\$B\$5*SIN(2*PI()*\$B\$6*B17)} & C \\
+$s_2(t)$ & \texttt{=\$B\$7*SIN(2*PI()*\$B\$9*B17)} & D \\
+additiv & \texttt{=C17+D17} & E \\
+multiplikativ & \texttt{=C17*D17} & F \\
+\bottomrule
+\end{tabularx}
+\label{tab:a1}
+\end{table}
+
+\pgfplotsset{aeins/.style={width=0.5\textwidth, height=4.4cm, grid=major, xmin=0, xmax=1, ymin=-2.2, ymax=2.2,
+    xlabel={Zeit $t$ [\si{\second}]}, title style={font=\footnotesize}, label style={font=\footnotesize},
+    tick label style={font=\scriptsize}, xtick={0,0.2,...,1}}}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[aeins, name=e1, title={Eingangssignal 1 ($f_1 = \qty{1}{\hertz}$)}, ylabel={$s_1$ [\si{\volt}]}]
+    \addplot[blue, thin] table[x=t, y=s1] {\aeinsdaten};
+\end{axis}
+\begin{axis}[aeins, at={(e1.east)}, anchor=west, xshift=12mm, title={Eingangssignal 2 ($f_2 = \qty{50}{\hertz}$)}, ylabel={$s_2$ [\si{\volt}]}]
+    \addplot[red, thin] table[x=t, y=s2] {\aeinsdaten};
+\end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+\begin{axis}[aeins, name=m1, title={additiv: $s_1 + s_2$}, ylabel={$s_3$ [\si{\volt}]}]
+    \addplot[green!50!black, thin] table[x=t, y=add] {\aeinsdaten};
+\end{axis}
+\begin{axis}[aeins, at={(m1.east)}, anchor=west, xshift=12mm, title={multiplikativ: $s_1 \cdot s_2$}, ylabel={$s_4$ [\si{\volt\squared}]}]
+    \addplot[violet, thin] table[x=t, y=mult] {\aeinsdaten};
+    \addplot[gray, dashed] table[x=t, y=s1] {\aeinsdaten};
+    \addplot[gray, dashed] table[x=t, y expr=-\thisrow{s1}] {\aeinsdaten};
+\end{axis}
+\end{tikzpicture}
+\caption{Die vier Diagramme aus Aufgabe 1, mit pgfplots aus den Werten meiner Excel-Datei nachgebaut. Grau strichliert: Hüllkurve $\pm s_1(t)$.}
+\label{fig:a1}
+\end{figure}
+
+\begin{itemize}
+    \item Additiv: Das schnelle Signal sitzt auf dem langsamen, der Wert geht bis etwa $\pm(A_1 + A_2) = \pm\qty{2}{\volt}$. Im Spektrum bleiben \qty{1}{\hertz} und \qty{50}{\hertz}.
+    \item Multiplikativ: Signal~1 bildet die Hüllkurve, wo $s_1$ null ist, ist auch das Produkt null. Im Spektrum entstehen $f_U = \qty{49}{\hertz}$ und $f_O = \qty{51}{\hertz}$, \qty{1}{\hertz} und \qty{50}{\hertz} sind nicht mehr enthalten.
+\end{itemize}
+
+%=====================================================================
+\section*{Nur auf den Folien, nicht besprochen}
+
+Ohne Aufnahme ist nicht bekannt, was davon im Unterricht vorkam. Die folgenden Folieninhalte wurden in keiner späteren Einheit wieder aufgegriffen und sind hier nicht ausgearbeitet:
+\begin{itemize}
+    \item Wirkung von Amplitude, Frequenz und Phase im Vergleichsdiagramm (Folie 13)
+    \item Komplexe Darstellung des Zeigers mit Real- und Imaginärteil, Zeitfunktion aus dem Zeiger (Folie 14 bis 16)
+    \item Betrags- und Phasenspektrum des Sinus (Folie 17)
+    \item Vollständige Rechnung des multiplikativen Mischers mit Mischerkonstante $k$ und Kosinussatz (Folie 25)
+\end{itemize}
+
+\section*{Offene Fragen}
+\nachfragenliste
+\noindent\textit{Keine offenen Fragen.}
+
+\end{document}

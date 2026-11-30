@@ -1,0 +1,1063 @@
+\documentclass[10pt]{article}
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{fullpage}
+\usepackage[a4paper,top=20mm]{geometry}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{changepage}
+\usepackage{adjustbox}
+
+\usepackage[colorinlistoftodos,prependcaption,textsize=tiny]{todonotes}
+\usepackage{circuitikz}
+\usepackage{subcaption}
+
+\newcommand{\unsure}[1]{\todo[linecolor=red,backgroundcolor=red!25,bordercolor=red]{#1}}
+\newcommand{\change}[1]{\todo[linecolor=blue,backgroundcolor=blue!25,bordercolor=blue]{#1}}
+\newcommand{\info}[1]{\todo[linecolor=green,backgroundcolor=green!25,bordercolor=green]{#1}}
+
+\usepackage{listings}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true, 
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    language=C++
+}
+
+\lstset{
+    style=codestyle,
+    literate={ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+             {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1
+             {ß}{{\ss}}1
+}
+
+%selbst --------------------------------------------------------------
+
+% Times New Roman für Text und Mathematik
+\usepackage{mathptmx} % Times für Text und Mathematik (robust, in TeX Live enthalten)
+
+%------
+\usepackage{xcolor}
+%------
+\usepackage{gensymb}
+%------
+\usepackage{graphicx} % Für \resizebox
+%------
+\usepackage{float}
+\usepackage{tikz}
+%------
+\usepackage{fancyhdr} % Für benutzerdefinierte Kopf- und Fußzeilen
+\usepackage{lastpage} % Für die Gesamtseitenanzahl
+
+\pagestyle{fancy}
+\fancyhf{} % Alle Standard-Kopf- und Fußzeilen löschen
+
+% Kopfzeile
+\renewcommand{\headrulewidth}{0.5pt} % Stärke der Linie
+\setlength{\headheight}{12pt}
+\lhead{Geilevideossos} % Text links
+\chead{KSN -- Lernzusammenfassung} % Text in der Mitte
+\rhead{Stand 04.11.2026} % Text rechts
+\setlength{\headsep}{0.8cm} % Abstand zwischen Kopfzeile und Textkörper
+
+% Fußzeile
+\fancyfoot[C]{Seite \thepage{} von \pageref{LastPage}} % Seitenzahl und Gesamtzahl anzeigen
+\renewcommand{\footrulewidth}{0.5pt} % Dicke der Linie in der Fußzeile
+\setlength{\footskip}{0.7cm}  % Abstand zwischen Textkörper und Fußzeile
+
+%------
+\usepackage{siunitx}
+%------
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+%------
+\usepackage{enumitem}
+%------
+\renewcommand{\thefootnote}{\textcolor{orange}{\arabic{footnote}}} % Ändert die Farbe der Fußnotenzahl
+%------
+% Für Farbkästen in Angabe
+\usepackage{colortbl}
+\usepackage{placeins}
+
+\definecolor{lightblue}{RGB}{204, 239, 255}
+\definecolor{lightred}{RGB}{255, 102, 102}
+\definecolor{beispielgelb}{RGB}{255, 244, 204}
+%----------------------------------------------------------------
+\usepackage{xurl}
+%----------------------------------------------------------------
+
+% Befehl für klar markierte Beispiel-/Platzhalterwerte
+\newcommand{\bsp}[1]{\textcolor{red!70!black}{\textit{#1}}}
+
+% Mitschrift und Lernzusammenfassung (gleich in KSN und KSN) -------
+\usepackage{amssymb}
+\usepackage{tabularx}
+\usepackage[most]{tcolorbox}
+\sisetup{locale = DE, per-mode = symbol}
+\pgfplotsset{/pgf/number format/.cd, use comma, 1000 sep={}}
+\graphicspath{{images/}{../Vorlage/images/}{../Input-Slides/}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\definecolor{testfarbe}{RGB}{190, 30, 45}
+\definecolor{formelfarbe}{RGB}{0, 122, 61}
+\definecolor{beispielfarbe}{RGB}{0, 84, 147}
+\definecolor{ergaenzungfarbe}{RGB}{110, 110, 110}
+\definecolor{nachfragenfarbe}{RGB}{204, 85, 0}
+
+\tcbset{
+    msbox/.style={enhanced, breakable, boxrule=0.6pt, arc=1.5mm,
+        left=2mm, right=2mm, top=1mm, bottom=1mm,
+        fonttitle=\bfseries\small, before skip=0.6em, after skip=0.6em}
+}
+\newtcolorbox{testhinweisbox}{msbox, colback=testfarbe!7, colframe=testfarbe, title={Testhinweis}}
+\newtcolorbox{formelbox}[1]{msbox, colback=formelfarbe!5, colframe=formelfarbe, title={Formel: #1}}
+\newtcolorbox{beispiel}[1][Beispiel]{msbox, colback=beispielfarbe!4, colframe=beispielfarbe, title={#1}}
+\newtcolorbox{aufgabe}[1]{msbox, colback=white, colframe=beispielfarbe, colbacklower=beispielfarbe!4,
+    title={Aufgabe: #1}, segmentation style={dashed}}
+\newtcolorbox{schwerpunkte}{msbox, colback=ergaenzungfarbe!5, colframe=ergaenzungfarbe, title={Schwerpunkte der Einheit}}
+
+\makeatletter
+\newcommand{\testhinweis}[2][]{%
+    \begin{testhinweisbox}#2\end{testhinweisbox}%
+    \addcontentsline{thw}{hinweiseintrag}{\ifx\relax#1\relax #2\else #1\fi}}
+\newcommand{\nachfragen}[1]{%
+    \textcolor{nachfragenfarbe}{\textbf{[Nachfragen:]} #1}%
+    \addcontentsline{nfr}{hinweiseintrag}{#1}}
+\newcommand{\l@hinweiseintrag}[2]{%
+    \par\noindent\hangindent=1.2em\makebox[1.2em][l]{\textbullet}#1\nobreak\dotfill\nobreak\,S.\,#2\par}
+\newcommand{\testhinweisliste}{{\setlength{\parskip}{2pt}\@starttoc{thw}}}
+\newcommand{\nachfragenliste}{{\setlength{\parskip}{2pt}\@starttoc{nfr}}}
+\makeatother
+
+\newcommand{\ergaenzung}[1]{\textcolor{ergaenzungfarbe}{\textbf{Ergänzung:} \textit{#1}}}
+\newcommand{\unklar}[1]{\textcolor{nachfragenfarbe}{[unklar: \textit{#1}]}}
+\newcommand{\nurfolie}{\textcolor{ergaenzungfarbe}{\footnotesize[nur Folie, Gewichtung unbekannt]}}
+\newcommand{\siehetest}{\textcolor{testfarbe}{\footnotesize\textbf{[Testhinweis: Kapitel~\ref{sec:testhinweise}]}}}
+\newcommand{\richtig}{\textcolor{formelfarbe}{\textbf{RICHTIG}}}
+\newcommand{\teilweise}{\textcolor{nachfragenfarbe}{\textbf{TEILWEISE}}}
+\newcommand{\falsch}{\textcolor{testfarbe}{\textbf{FALSCH}}}
+
+\newenvironment{groessen}{\par\smallskip\small mit\par\begin{tabular}{@{\hspace{1em}}l@{\quad}l@{\quad}l@{}}}{\end{tabular}\par}
+\newcommand{\groesse}[3]{$#1$ & #2 & \ifx\relax#3\relax --\else\unit{#3}\fi \\}
+
+\newlist{checkliste}{itemize}{1}
+\setlist[checkliste]{label=$\square$, itemsep=1pt}
+
+% KSN: Tabellen, Netzwerkskizzen, Konsole ----------------------------
+\usepackage{multirow}
+\usetikzlibrary{arrows.meta, calc, positioning, fit, backgrounds, shapes.symbols}
+
+\tikzset{
+  geraet/.style = {draw, thick, rounded corners=2pt, align=center, font=\footnotesize,
+      minimum height=8mm, minimum width=14mm},
+  pc/.style     = {geraet, fill=blue!6},
+  server/.style = {geraet, fill=gray!12},
+  switch/.style = {geraet, fill=green!10, minimum width=20mm},
+  router/.style = {draw, thick, circle, fill=orange!15, align=center, font=\footnotesize, minimum size=11mm},
+  wolke/.style  = {draw, thick, cloud, cloud puffs=11, aspect=2, fill=gray!5, align=center, font=\footnotesize},
+  link/.style   = {thick},
+  funk/.style   = {thick, dashed},
+  netz/.style   = {draw, dashed, rounded corners=3pt, inner sep=3mm, gray},
+  adr/.style    = {font=\scriptsize\ttfamily, text=black!70},
+}
+
+\lstdefinelanguage{klartext}{}
+\lstdefinestyle{konsole}{
+    style=codestyle,
+    language=klartext,
+    numbers=none,
+    backgroundcolor=\color{black!5}
+}
+
+\hypersetup
+{
+pdftitle = {Lernzusammenfassung\_KSN\_Geilevideossos},
+pdfsubject = {Lernzusammenfassung Kommunikationssysteme und -netze},
+pdfauthor = {Geilevideossos},
+colorlinks = {true}
+}
+
+%keine Einrückungen nach neuen Absätzen
+\setlength\parindent{0pt}
+
+\begin{document}
+
+\sloppy
+
+\begin{center}
+        \begin{minipage}{0.1\textwidth} % Linker Bereich für das Bild
+            \makebox[\textwidth][l]{\includegraphics[width=1.4\textwidth]{schul_logo.png}}
+        \end{minipage}%
+        \hfill
+        \begin{minipage}{0.9\textwidth} % Rechter Bereich für den Titeltext
+            \centering
+            \textbf{\normalsize Höhere Technische Lehranstalt \\
+            \normalsize Höhere Abteilung für Elektronik}
+        \end{minipage}
+\end{center}
+
+\begin{center}
+\text{} \\[1em]
+\textbf{\Huge Lernzusammenfassung} \\[1.5em]
+            \textbf{\large Kommunikationssysteme und -netze (KSN)} \\[0.5em]
+            \normalsize Informationstheorie: Nachricht, Information, Redundanz, Kanalcodierung (ARQ, FEC), \\ Quellcodierung, Entropie, Huffman; Klirrfaktor, Pegel in dB; Grundlagen Signale und Übertragungssysteme \\[0.5em]
+\end{center}
+
+\text{}
+
+\textbf{Informationen:}
+
+\begin{itemize}
+\item Fach: Kommunikationssysteme und -netze (KSN)
+\item Klasse: 4A
+\item Lehrperson: Lehrperson
+\item Stand: 04.11.2026
+\item Enthält: Mitschrift 1 bis 4 (01.10.2026 bis 22.10.2026) und die Folien zur Leistungsbeurteilung (15.09.2026)
+\item Ziel: \textbf{1. Test am 10.12.2026}
+\item Grundlage: Transkripte von Einheit 3 und 4. Einheit 1 und 2 haben keine Aufnahme; deren Inhalt stammt aus den Folien und ist mit \nurfolie{} markiert.
+\end{itemize}
+
+\vspace{1cm}
+
+\begin{tcolorbox}[msbox, colback=white, colframe=beispielfarbe, title={Kennzeichnung und Lernweg}]
+    \small
+    \begin{itemize}
+        \item Rote Box \glqq Testhinweis\grqq: das hat die Lehrperson betont oder zum Test gesagt. Alle Testhinweise stehen gesammelt in Kapitel~\ref{sec:testhinweise}, in Kapitel~2 verweist \siehetest{} darauf.
+        \item \ergaenzung{grau-kursiv}: stammt nicht aus dem Unterricht.
+        \item \textcolor{nachfragenfarbe}{\textbf{[Nachfragen:]} orange}: Unterricht und Folien widersprechen sich oder etwas ist offen.
+        \item \unklar{orange-kursiv}: im Transkript nicht verständlich, nicht erfunden.
+        \item \nurfolie: stammt nur von den Folien einer Einheit ohne Aufnahme; ob und wie lange es besprochen wurde, ist unbekannt.
+        \item Arbeitsblätter: meine Antworten sind mit \richtig, \teilweise{} oder \falsch{} bewertet.
+        \item Reihenfolge: Was im Unterricht betont und lange erklärt wurde, steht vorne und ausführlich.
+        \item Lernweg: Kapitel 0 (was wichtig ist) $\rightarrow$ Kapitel 1 (großes Bild) $\rightarrow$ Kapitel 2 (Details) $\rightarrow$ Kapitel 4 (üben) $\rightarrow$ Kapitel 3 zum Schluss.
+    \end{itemize}
+\end{tcolorbox}
+
+\newpage
+\tableofcontents
+\newpage
+
+\setcounter{section}{-1}
+
+%=====================================================================
+\section{Testhinweise}
+\label{sec:testhinweise}
+
+\subsection{Was die Lehrperson zum Test gesagt hat}
+
+\begin{itemize}
+    \item \textbf{Termin:} \textbf{1. Test am 10.12.2026} (festgelegt in Einheit~3; zuerst war \glqq Mitte bis Ende November\grqq{} überlegt).
+    \item \textbf{Stoff:} nicht genau abgegrenzt. \ergaenzung{Vermutlich alles bis zum Test, also mindestens Mitschrift 1 bis 4.}
+    \item \textbf{Schwerpunkt:} Begriffe und Abläufe verstehen und erklären können; Formeln nur als Grundlage. In Einheit~3 und 4 wurde mehrmals verlangt, Begriffe zu erklären, ein Beispiel parat zu haben und \textbf{technisch zu begründen}, nicht nur eine Anwendung zu nennen.
+    \item \textbf{Aufgabenformat und Hilfsmittel:} nicht angesagt.
+\end{itemize}
+
+\subsection{Kurzliste}
+\testhinweisliste
+
+\subsection{Testhinweise aus dem Unterricht}
+
+\testhinweis[Begriffe und Abläufe zählen, Formeln nur als Grundlage]{Formeln muss man außer den Grundlagen nicht auswendig können. Wichtig ist, die Begriffe und Abläufe zu verstehen und erklären zu können. (Mündlich laut Lehrperson, nicht in den Aufnahmen.)}
+
+\testhinweis[Was im Unterricht erklärt wird, muss man wissen]{\glqq Ich kann euch eins versichern: Die Dinge, die ich euch im Unterricht erzähle, solltet ihr wissen.\grqq{} Den Stoff später noch einmal zu wiederholen, ist nicht vorgesehen. (Mitschrift~3)}
+
+\testhinweis[1. Test am 10.12.2026]{Der 1. Test ist am \textbf{10.12.2026}. (Mitschrift~3)}
+
+\testhinweis[Nachricht, Information, Redundanz unterscheiden]{Ausdrücklich zum Merken und in Einheit~4 wieder abgefragt: \glqq Die Nachricht ist alles, die Information ist das bisschen, was euch wirklich weiterbringt, und Redundanz ist das ganze Drumherum, damit die Information ankommt.\grqq{} (Mitschrift~3 und 4)}
+
+\testhinweis[Wiederholungsfragen: warum dB, Ziel von Quell- und Kanalcodierung, Entropie]{Zu Beginn von Einheit~4 abgefragt: Warum rechnet und zeichnet man in dB? Ziel der Quellcodierung (Redundanz entfernen) und der Kanalcodierung (Redundanz hinzufügen)? Warum ist perfekt komprimierte Information Chaos (nicht vorhersagbar)? (Mitschrift~4)}
+
+\testhinweis[ARQ und FEC technisch begründen]{Wann ARQ, wann FEC, mit \textbf{technischer Begründung}: Störungen im Kanal, Redundanz, Rückkanal, Datendurchsatz, Paketgröße. Nicht nur eine Anwendung nennen und nicht \glqq schnell und unkompliziert\grqq{} (\glqq das ist kein Begriff\grqq). (Mitschrift~4)}
+
+\testhinweis[Speicher sind auch Übertragungssysteme]{\glqq Denkt bitte immer daran\grqq: Alles zu Kanal- und Quellcodierung gilt genauso für Speicher (RAM, Festplatte, Magnetband), das ist Übertragung über die Zeit. (Mitschrift~3 und 4)}
+
+\testhinweis[Quellcodierung und Entropie erklären können]{\glqq Wichtig, und das ist das, was ihr erklären sollt: Quellcodierung heißt, an der Quelle die Daten zu komprimieren. Und wenn es möglich ist, etwas perfekt zu komprimieren, heißt das Entropie.\grqq{} (Mitschrift~3)}
+
+\testhinweis[Informationsgehalt: je seltener, desto mehr Information]{Mehrfach erklärt: Der Informationsgehalt hängt von der Auftretenswahrscheinlichkeit ab, je seltener ein Zeichen, desto mehr Information. Entropie $H$ ist der mittlere Informationsgehalt pro Zeichen. Mit dem Schule-Beispiel begründen können. (Mitschrift~4)}
+
+\testhinweis[Huffman-Code selbst erstellen und erklären können]{Ablauf mehrmals erklärt und auf Nachfrage wiederholt: ordnen, die zwei seltensten zusammenfassen, neu ordnen, Baum, links 0 und rechts 1, Code ablesen. Die Lehrperson will, \glqq dass ihr etwas lernt und es dann auch wiedergeben könnt\grqq. (Mitschrift~4)}
+
+\testhinweis[Präfixfreiheit erklären können]{Als \glqq das Entscheidende\grqq{} des Huffman-Algorithmus mehrfach betont: Kein Code darf der Anfang eines anderen sein, sonst kann der Empfänger nicht eindeutig decodieren. (Mitschrift~4)}
+
+\testhinweis[Verlustbehaftete Quellcodierung: Begriff und ein Beispiel parat]{\glqq Der Begriff sollte klar sein, und ihr solltet jederzeit ein Beispiel dafür parat haben.\grqq{} (Mitschrift~4)}
+
+\testhinweis[Klirrfaktor: Bedeutung, klein ist gut, Grenzfälle, Messung]{Lange an der Formel besprochen: oben nur die Oberwellen, unten das Gesamtsignal mit Grundwelle; $k = 0$ ideal, $k \rightarrow \qty{100}{\percent}$ Worst Case, klein ist gut; Angabe je Frequenz in \%, gemessen mit einem Sinus einer Frequenz. (Mitschrift~3)}
+
+\testhinweis[Pegel in dB im Kopf: 2 entspricht 3 dB]{\glqq Erinnert euch daran, man sollte es wissen.\grqq{} Leistungsverhältnis 2 $\rightarrow$ \qty{3}{\decibel}, 10 $\rightarrow$ \qty{10}{\decibel}; Produkt wird Summe, Quotient wird Differenz. (Mitschrift~3)}
+
+\subsection{Nachfragen, ob testrelevant}
+
+Diese Punkte stehen nur auf den Folien und wurden im Unterricht nicht besprochen (bzw. bei Einheit 1 und 2: in keiner späteren Einheit wieder aufgegriffen). Sie sind in den Mitschriften nicht ausgearbeitet.
+
+\begin{itemize}
+    \item Gewichtung des ganzen Stoffs von Einheit~1 und 2 (Signale, Sinus, Testsignale, Fourier, Bandbreite, Rauschen), weil es dazu keine Aufnahme gibt
+    \item Wirkung von Amplitude, Frequenz und Phase im Vergleichsdiagramm (Mitschrift~1, Folie 13)
+    \item Komplexe Zeigerdarstellung mit Real- und Imaginärteil (Mitschrift~1, Folie 14 bis 16)
+    \item Betrags- und Phasenspektrum des Sinus (Mitschrift~1, Folie 17)
+    \item Vollständige Rechnung des multiplikativen Mischers mit Mischerkonstante $k$ und Kosinussatz (Mitschrift~1, Folie 25)
+    \item Allgemeine Fourier-Reihe mit $a_0$, $a_n$, $b_n$ (Mitschrift~2, Signale Folie 25)
+    \item Fourier-Summen und Linienspektrum als Diagramme (Mitschrift~2, Signale Folie 27 und 28)
+    \item Video zur Fourier-Transformation (Mitschrift~2, Signale Folie 33)
+    \item Diskussion zu Bandbreiten im Alltag (Mitschrift~2, Signale Folie 34)
+    \item Spektrum Blockflötenton, elektromagnetisches Spektrum, Lichtspektrum, Duden-Definitionen (Mitschrift~2, Signale Folie 35 bis 38)
+    \item Sinus mit überlagertem Rauschen als Diagramm (Mitschrift~2, Signale Folie 45)
+    \item Kombination der Übertragungsgesetze linearer Systeme (Mitschrift~2, Übertragungssysteme Folie 10)
+    \item Kombinationsfrequenzen $\pm n f_a \pm m f_b$ (Mitschrift~2, Übertragungssysteme Folie 12)
+    \item Zählweise der Oberwellen (Mitschrift~3, Übertragungssysteme Folie 13)
+    \item Klirrfaktor eines Lautsprechers bei doppelter Amplitude (Mitschrift~3, Übertragungssysteme Folie 15)
+    \item SNR in dB, $\mathrm{SNR}[\unit{\decibel}] = S[\unit{\decibel}] - N[\unit{\decibel}]$ (Mitschrift~3, Übertragungssysteme Folie 16)
+    \item Zahlenbeispiele $25 \rightarrow \qty{14}{\decibel}$ und $2000 \rightarrow \qty{33}{\decibel}$ (Mitschrift~3, Übertragungssysteme Folie 19)
+    \item Übung \glqq 32 Buchstaben komprimieren\grqq{} (Mitschrift~4, Informationstheorie Folie 19 und 20)
+    \item ARQ-Vorteil \glqq adaptive Fehlerkontrolle\grqq{} (Mitschrift~4, Informationstheorie Folie 12)
+    \item Lernvideo zur Huffman-Codierung (Mitschrift~4, Informationstheorie Folie 26)
+    \item Decodieren der Sequenz \texttt{1101000011011010001} (Mitschrift~4, Informationstheorie Folie 48 und 49)
+\end{itemize}
+
+\subsection{Leistungsbeurteilung}
+
+\textit{Quelle: Folien \texttt{Leistungsbeurteilung\_\allowbreak{}20260915\_\allowbreak{}Allgemeines.pdf} vom 15.09.2026 (keine Mitschrift)}
+
+\begin{itemize}
+    \item \textbf{Mitarbeit:} über das ganze Jahr, ein wesentlicher Faktor der Gesamtnote (Stundenwiederholung, Mitarbeit, Aufgaben, Abgabegespräch, Hausübungen; bewertet nach Funktionalität, Dokumentation, Form, Abgabefristen).
+    \item \textbf{Schriftliche Tests:} 2 im Wintersemester, 2 im Sommersemester. Bei Vortäuschen unbeurteilter Test; bei Verhinderung oder Vortäuschen mündliche Prüfung über den Teststoff möglich.
+    \item \textbf{Schriftliche Abgaben:} laut Aufgabenstellung, bewertet nach Korrektheit und Abgabefrist.
+    \item \textbf{Mündliche Prüfung:} max. 15 Minuten, 1 pro Semester auf Schüler- oder Lehrerwunsch, mindestens 2 unabhängige Fragen, zählt zusätzlich.
+    \item \textbf{Kompetenzorientiert:} Jede Kompetenz muss positiv bewiesen werden, \textbf{eine einzige negative Kompetenz ergibt eine negative Gesamtnote}. Stand der Kompetenzen in Moodle.
+\end{itemize}
+
+\subsection{Offene Fragen an die Lehrperson}
+\nachfragenliste
+\noindent\textit{Keine offenen Fragen.}
+
+%=====================================================================
+\section{Struktur: das große Bild}
+
+\subsection{Überblick}
+
+Der Schwerpunkt der aufgenommenen Einheiten ist die \textbf{Informationstheorie}: Eine Nachricht besteht aus Information und Redundanz. Die \textbf{Quellcodierung} entfernt Redundanz (verlustfrei bis zur Entropie, z.\,B. mit Huffman, oder verlustbehaftet), die \textbf{Kryptographie} schützt gegen Mitlesen, die \textbf{Kanalcodierung} fügt gezielt Redundanz hinzu, damit Fehler erkannt (ARQ) oder korrigiert (FEC) werden. Alles gilt auch für Speicher.
+
+Davor ging es um \textbf{Übertragungssysteme}: Lineare Systeme behalten die Frequenzen, nichtlineare erzeugen neue; das stört z.\,B. als Klirren (\textbf{Klirrfaktor}). Verstärkungen rechnet man als \textbf{Pegel in dB}. Die Grundlagen zu Signalen, Sinus, Mischen, Fourier, Bandbreite und Rauschen stammen aus Einheit~1 und 2 ohne Aufnahme.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[k/.style={draw, thick, rounded corners=2pt, align=center, font=\footnotesize, minimum height=10mm, text width=22mm},
+                    pf/.style={-{Stealth}, thick}]
+    \node[k, fill=yellow!20] (nir) {Nachricht =\\Information + Redundanz\\\scriptsize M3, M4};
+    \node[k, fill=yellow!20, below left=8mm and 4mm of nir] (qc) {Quellcodierung\\Redundanz $-$\\\scriptsize M3, M4};
+    \node[k, fill=yellow!20, below=8mm of nir] (kr) {Kryptographie\\\scriptsize M3};
+    \node[k, fill=yellow!20, below right=8mm and 4mm of nir] (kc) {Kanalcodierung\\Redundanz $+$\\\scriptsize M3, M4};
+    \node[k, fill=yellow!10, below=8mm of qc] (huf) {Entropie, Huffman,\\verlustfrei/-behaftet\\\scriptsize M3, M4};
+    \node[k, fill=yellow!10, below=8mm of kc] (arq) {ARQ, FEC,\\hybrid\\\scriptsize M4};
+    \node[k, fill=orange!12, right=5mm of kc] (db) {Pegel in dB\\\scriptsize M3, M4};
+    \node[k, fill=orange!12, above=8mm of db] (kl) {Klirrfaktor,\\nichtlinear\\\scriptsize M2, M3};
+    \node[k, fill=gray!10, left=5mm of qc] (sig) {Signale, Sinus,\\Mischen, Fourier,\\Rauschen\\\scriptsize M1, M2 (nur Folie)};
+    \draw[pf] (nir) -- (qc); \draw[pf] (nir) -- (kr); \draw[pf] (nir) -- (kc);
+    \draw[pf] (qc) -- (huf); \draw[pf] (kc) -- (arq);
+    \draw[pf] (kl) -- (db);
+\end{tikzpicture}
+\caption{Wie die Themen zusammenhängen (eigene Darstellung; M1 bis M4 = Mitschrift). Gelb: Schwerpunkt Informationstheorie.}
+\label{fig:landkarte}
+\end{figure}
+
+\subsection{Zusammenhänge}
+
+\begin{itemize}
+    \item Nachricht = Information + Redundanz. Quellcodierung nimmt Redundanz weg, Kanalcodierung fügt gezielt welche hinzu.
+    \item Perfekt komprimiert = Entropie: nicht weiter komprimierbar, das nächste Bit ist nicht vorhersagbar.
+    \item Je seltener ein Zeichen, desto mehr Information trägt es; Huffman gibt seltenen Zeichen lange und häufigen kurze Codes, präfixfrei.
+    \item ARQ braucht einen Rückkanal und passt zu störarmen Kanälen; FEC braucht keinen Rückkanal und passt zu gestörten Kanälen, langen Laufzeiten und vielen Empfängern.
+    \item Übertragung kann auch über die Zeit gehen: Speichern ist Übertragen.
+    \item Lineare Systeme behalten die Frequenzen (wie additives Mischen), nichtlineare erzeugen neue (Oberwellen, multiplikatives Mischen); Oberwellen misst man mit dem Klirrfaktor.
+    \item Pegel in dB machen aus Multiplizieren ein Addieren; Verstärkerketten werden einfach addiert.
+\end{itemize}
+
+\subsection{Lösungsschemata}
+
+\textbf{Schema A: Huffman-Code erstellen}
+\begin{enumerate}
+    \item Häufigkeiten zählen, Liste aufsteigend ordnen (seltenstes links).
+    \item Die zwei seltensten zu einem Symbol mit der Summe der Häufigkeiten zusammenfassen.
+    \item Neu ordnen, wiederholen, bis nur ein Knoten übrig ist.
+    \item Im Baum jedem linken Ast 0, jedem rechten Ast 1 geben.
+    \item Code jedes Zeichens vom obersten Knoten bis zum Zeichen ablesen.
+    \item Kontrolle: häufige Zeichen kurz, seltene lang; kein Code ist Anfang eines anderen.
+\end{enumerate}
+
+\textbf{Schema B: Ist ein Code eindeutig decodierbar?}
+\begin{enumerate}
+    \item Alle Codes gleich lang (Blockcode)? Dann ja.
+    \item Sonst jeden Code prüfen: Ist er der Anfang (Präfix) eines anderen Codes? Wenn ja, nicht eindeutig.
+    \item Probe: eine Bitfolge auf zwei verschiedene Arten zerlegen, z.\,B. \texttt{00110} als E C oder A D.
+\end{enumerate}
+
+\textbf{Schema C: ARQ oder FEC wählen (technisch begründen)}
+\begin{enumerate}
+    \item Gibt es einen Rückkanal? Nein (Simplex, Rundfunk, Satellitenfernsehen, viele Empfänger) $\rightarrow$ FEC.
+    \item Ist die Laufzeit lang (Satellit, Raumsonde)? $\rightarrow$ FEC, Nachfragen dauert zu lange.
+    \item Wie gestört ist der Kanal? Kaum Störungen $\rightarrow$ ARQ (geringe Redundanz). Mehr bzw. bekannte Störungen $\rightarrow$ FEC (konstanter Durchsatz).
+    \item Paketgröße bedenken: Große Pakete neu zu senden dauert lange.
+    \item In der Praxis meist hybrid.
+\end{enumerate}
+
+\textbf{Schema D: Nachricht, Information und Redundanz an einem Beispiel erklären}
+\begin{enumerate}
+    \item Nachricht: alles, was geschickt wird.
+    \item Information: der Teil, der beim Empfänger einen Wissenszuwachs bewirkt.
+    \item Redundanz: der Rest, der die Information absichert (Wiederholung, Prüfbit, Grammatik).
+\end{enumerate}
+
+\textbf{Schema E: Pegel im Kopf}
+\begin{enumerate}
+    \item Leistungsverhältnis in Faktoren 2 und 10 zerlegen.
+    \item $2 \rightarrow \qty{3}{\decibel}$, $10 \rightarrow \qty{10}{\decibel}$; Produkt $\rightarrow$ Summe, Quotient $\rightarrow$ Differenz, Verhältnis 1 $\rightarrow$ \qty{0}{\decibel}.
+    \item Kontrolle: Verhältnis kleiner 1 ergibt negativen Pegel.
+\end{enumerate}
+
+%=====================================================================
+\section{Themen im Detail}
+
+\subsection{Nachricht, Information, Redundanz und Codierklassen}
+
+\textit{Quelle: Mitschrift 3 vom 15.10.2026, Wiederholung in Mitschrift 4 vom 22.10.2026} \siehetest
+
+\begin{itemize}
+    \item \textbf{Nachricht:} alles, was ein Sender verschickt (die Menge aller verschickten Symbole); beim Sprechen auch Gestik und Mimik.
+    \item \textbf{Information:} wird vom Sender zum Empfänger übertragen und bewirkt dort einen \textbf{Wissenszuwachs}; technisch codiert, digital meist mit 0 und 1, gemessen in Bit.
+    \item \textbf{Redundanz:} das Zusätzliche, das die Information absichert, damit sie sicher ankommt; Nachricht minus Information.
+    \item \textbf{Flüsse:} Nachrichtenfluss = Nachrichtenmenge pro Zeit, Informationsfluss = Informationsmenge pro Zeit, Transinformationsfluss = erfolgreich übertragene Information pro Zeit.
+\end{itemize}
+
+\begin{formelbox}{Grundgleichung}
+    \[
+        \text{Nachricht} = \text{Information} + \text{Redundanz}
+    \]
+\end{formelbox}
+
+\textbf{Redundanz im Flugzeug:} ähnliche, aber nicht genau die gleiche Bedeutung; dort Ausfallsicherheit. Auch nachrichtentechnisch erhöht Redundanz die Sicherheit.
+
+\textbf{Übertragung über die Zeit:} Daten speichern und ein Jahr später lesen ist mathematisch dasselbe wie übertragen. Sicher speichern: Bitfehler erkennen und korrigieren, redundant auf mehreren weltweit verteilten Servern speichern, redundante Sensoren (Tauch-Sicherheitssystem mit drei Sauerstoffsensoren: zwei gleiche Werte gelten, Warnung beim dritten). \siehetest
+
+\begin{table}[H]
+\centering
+\small
+\caption{Die drei Klassen von Codierverfahren}
+\begin{tabularx}{\textwidth}{l X l}
+\toprule
+\textbf{Klasse} & \textbf{Ziel} & \textbf{Redundanz} \\
+\midrule
+Quellencodierung & an der Quelle komprimieren, nur das Relevante übertragen bzw. speichern & wird \textbf{entfernt} \\
+Kanalcodierung & sicherstellen, dass die Übermittlung funktioniert; Fehler erkennen bzw. korrigieren & wird \textbf{hinzugefügt} \\
+Kryptographie & nur der Empfänger soll die Information lesen können (gleicher Schlüssel oder Public/Private Key) & -- \\
+\bottomrule
+\end{tabularx}
+\label{tab:codierklassen}
+\end{table}
+
+\begin{itemize}
+    \item Quellencodierung hat nichts mit der Herkunft (z.\,B. IP-Adresse) zu tun.
+    \item Kanalcodierung heißt nicht nur \glqq an den richtigen Empfänger\grqq: Ein Radiosender will viele Empfänger und codiert trotzdem. Das Protokoll (z.\,B. bei I$^2$C) ist ein Teil davon, der Kern ist die zusätzliche Redundanz.
+    \item In der Sprache: Grammatik ist Kanalcodierung (man merkt, wenn etwas nicht zusammenpasst), eine fremde Sprache wirkt wie Kryptographie.
+\end{itemize}
+
+\subsection{Kanalcodierung: ARQ und FEC}
+
+\textit{Quelle: Mitschrift 4 vom 22.10.2026} \siehetest
+
+\begin{itemize}
+    \item \textbf{ARQ} (Automatic Repeat Request): Daten durch einen \textbf{fehlererkennenden} Code geschützt (Parity-Bit, CRC). Erkennt der \textbf{Empfänger} einen Fehler, fordert er die Wiederholung an. Im Unterricht: Wer etwas nicht verstanden hat, fragt nach.
+    \item \textbf{FEC} (Forward Error Correction): \textbf{fehlerkorrigierende} Codes mit erhöhter Redundanz in der gesamten Übertragung; der Empfänger korrigiert selbst (z.\,B. Hamming-Code). Ein Parity-Bit allein erkennt nur und ist \textbf{keine} FEC.
+    \item \textbf{Hybride Verfahren:} Kombination aus beiden, in der Praxis der Normalfall. Welche Methode passt, richtet sich nach dem System.
+\end{itemize}
+
+\textbf{ARQ technisch begründet:} ideal bei einem \textbf{sehr störfreien Kanal}. Hat eine von \num{100000} Nachrichten einen Fehler, wird nur diese wiederholt, die Redundanz bleibt gering. Kippt dagegen jedes fünfte Bit, muss ein 8-Bit-Paket sehr oft wiederholt werden, bis es einmal durchkommt; der Durchsatz bricht ein, die Redundanz steigt massiv. Es hängt auch von der Paketlänge ab. Extremfall: eine \qty{50}{GB}-Datei über eine sehr schlechte Verbindung kommt womöglich nie fehlerfrei an.
+
+\textbf{FEC technisch begründet:} \textbf{kein Rückkanal nötig} (Simplex), z.\,B. Satellitenfernsehen: keine Sendeanlage auf jedem Dach, keine Flut an Wiederholungsanfragen von Millionen Empfängern. Weit entfernte Satelliten können nicht nachfragen, weil es zu lange dauert. \textbf{Konstanter Durchsatz}, weil jede Information ein festes Paket Redundanz mitbekommt (\glqq friss oder stirb\grqq). Nachteile: Redundanz auch ohne Störungen, und wird die erwartete Störung überschritten, bleiben Restfehler. Beispiel aus dem Unterricht: \qty{64}{bit}-Paket mit nur \qty{40}{bit} Information, 4 umgefallene Bits sind korrigierbar; es gibt ein Maß an Fehlern, das man korrigieren, und ein Maß, das man sicher erkennen kann.
+
+\begin{table}[H]
+\centering
+\small
+\caption{ARQ und FEC im Vergleich}
+\begin{tabularx}{\textwidth}{l X X}
+\toprule
+ & \textbf{ARQ} & \textbf{FEC} \\
+\midrule
+Code & fehlererkennend (Parity, CRC) & fehlerkorrigierend (z.\,B. Hamming) \\
+bei einem Fehler & Empfänger fordert Wiederholung an & Empfänger korrigiert selbst \\
+Rückkanal & nötig & nicht nötig (Simplex) \\
+Vorteile & geringe Redundanz bei wenigen Fehlern & kein Rückkanal, konstanter Datendurchsatz \\
+Nachteile & bei schlechtem Kanal sinkt der Durchsatz erheblich & mehr Daten auch ohne Störung; Restfehler bei zu vielen Störungen \\
+geeignet für & Kanäle mit wenig Störungen & Kanäle mit mehr bzw. bekannten Störungen \\
+Beispiele & Nachfragen im Unterricht, störarmer Kanal & Satellit, Satellitenfernsehen, Mondecho (über \qty{90}{\percent} Redundanz) \\
+\bottomrule
+\end{tabularx}
+\label{tab:arqfec}
+\end{table}
+
+\textbf{Ideen aus der Übung im Kopf:} Nachricht doppelt senden (7953 und 7853: man sieht den Fehler, weiß aber nicht, welche Kopie stimmt; mit Parity pro Kopie schon); zehnmal senden und Mehrheit nehmen (sehr ineffizient); über verschiedene Medien senden (Kanalredundanz); Handshake (Empfänger schickt zurück, Sender prüft).
+
+\subsection{Quellcodierung, Entropie und Informationsgehalt}
+
+\textit{Quelle: Mitschrift 3 vom 15.10.2026 und Mitschrift 4 vom 22.10.2026} \siehetest
+
+\begin{itemize}
+    \item \textbf{Ziel der Quellcodierung:} die Nachricht an der Quelle mit \textbf{minimaler Datenmenge} speichern bzw. übertragen; die Redundanz entfernen, sodass nur Information bleibt.
+    \item \textbf{Entropie} ist erreicht, wenn \textbf{perfekt komprimiert} ist (ohne Datenverlust). Dann ist die Information \glqq reines Chaos\grqq: nicht weiter verdichtbar und nicht vorhersagbar.
+    \item Komprimieren heißt, nach \textbf{Mustern} zu suchen. Ohne erkennbares Muster kann man nicht komprimieren.
+    \item Das Verfahren macht man einmal aus, beide Seiten kennen es. Ein laufend geändertes \glqq Wörterbuch\grqq{} müsste man mitschicken.
+    \item \textbf{Entropie $H$:} Maß für den mittleren Informationsgehalt, der durchschnittliche Informationsgehalt eines Zeichens.
+    \item \textbf{Informationsgehalt $I$:} hängt von der Auftretenswahrscheinlichkeit $p(i)$ ab. \textbf{Je seltener ein Zeichen, desto mehr Information.} Die Formel kommt laut Lehrperson später.
+\end{itemize}
+
+\begin{beispiel}[Beispiele aus dem Unterricht]
+    \textbf{4 zufällige Symbole} ohne Muster: 2 Bit je Symbol, das ist Entropie, nicht weiter komprimierbar. \textbf{5 Symbole}: \glqq 2 komma irgendwas\grqq{} Bit nötig. \\[2pt]
+    \textbf{65 Zeichen}: 6 Bit reichen für 64, also 7 Bit; 63 Codes bleiben ungenutzt, das ist Redundanz. Im Binärsystem erreicht man Entropie mit gleich langen Codes nur bei $2^n$ Symbolen. \\[2pt]
+    \textbf{Schule}: 2000 Lernende, davon 30 Schülerinnen (Beispielzahlen). \glqq Es ist eine Schülerin\grqq{} schränkt auf eine aus 30 ein, \glqq ein Schüler\grqq{} nur auf einen aus 1970. Man kann viel besser erraten, wer es ist, also steckt mehr Information darin.
+\end{beispiel}
+
+\subsection{Huffman-Codierung, Präfixfreiheit, Blockcode}
+\label{sec:lzhuffman}
+
+\textit{Quelle: Mitschrift 4 vom 22.10.2026} \siehetest
+
+\textbf{Ablauf:} Zeichen mit Häufigkeit auflisten $\rightarrow$ aufsteigend ordnen $\rightarrow$ die zwei seltensten zusammenfassen (Summe) $\rightarrow$ neu ordnen, wiederholen bis ein Knoten übrig ist $\rightarrow$ links 0, rechts 1 $\rightarrow$ Code vom obersten Knoten her ablesen. Das Code-Wörterbuch erstellt man \textbf{einmalig}, Sender und Empfänger kennen es.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    level distance=11mm,
+    level 1/.style={sibling distance=46mm},
+    level 2/.style={sibling distance=22mm},
+    level 3/.style={sibling distance=16mm},
+    level 4/.style={sibling distance=13mm},
+    kn/.style={draw, rounded corners=2pt, font=\scriptsize, fill=gray!10},
+    bl/.style={draw, rounded corners=2pt, font=\scriptsize\bfseries, fill=blue!10},
+    edge from parent/.style={draw, thick},
+    lab/.style={font=\scriptsize\bfseries, text=red!70!black}]
+\node[kn] {20}
+    child {node[kn] {CDFA 8}
+        child {node[bl] {C 3: 00} edge from parent node[lab, left] {0}}
+        child {node[kn] {DFA 5}
+            child {node[bl] {D 2: 010} edge from parent node[lab, left] {0}}
+            child {node[kn] {FA 3}
+                child {node[bl] {F 1: 0110} edge from parent node[lab, left] {0}}
+                child {node[bl] {A 2: 0111} edge from parent node[lab, right] {1}}
+                edge from parent node[lab, right] {1}}
+            edge from parent node[lab, right] {1}}
+        edge from parent node[lab, left] {0}}
+    child {node[kn] {BE 12}
+        child {node[bl] {B 5: 10} edge from parent node[lab, left] {0}}
+        child {node[bl] {E 7: 11} edge from parent node[lab, right] {1}}
+        edge from parent node[lab, right] {1}};
+\end{tikzpicture}
+\caption{Huffman-Baum zum Beispiel A 2x, B 5x, C 3x, D 2x, E 7x, F 1x (nach Folie 40)}
+\label{fig:lzhuffman}
+\end{figure}
+
+\begin{itemize}
+    \item Seltene Zeichen (F) bekommen lange, häufige (E, B, C) kurze Codes. D und F zusammenzufassen wäre nicht optimiert; gleich häufige Zeichen darf man vertauschen (andere Codes, gleich gut). Links 0 und rechts 1 ist so definiert.
+    \item \textbf{Präfixfrei:} Kein Code ist der Anfang eines anderen. Gibt es \texttt{00}, darf es kein \texttt{001} geben. Nur so liest der Empfänger Bit für Bit eindeutig: AFFE = \texttt{0111\,0110\,0110\,11}; nach \texttt{0111} ist das A fertig, das nächste Bit gehört zum nächsten Zeichen. Wer mehr Symbole will, muss einen kurzen Code \glqq opfern\grqq{} (aus \texttt{01} wurden \texttt{010}, \texttt{0110}, \texttt{0111}).
+    \item Gegenbeispiel: A = \texttt{00}, E = \texttt{001} haben das gleiche Präfix; \texttt{00110\ldots} kann E C oder A D heißen $\rightarrow$ nicht eindeutig.
+    \item \textbf{Optimal} nur für die Häufigkeiten, mit denen der Baum gebaut wurde; für ein einzelnes Wort wie AFFE wohl nicht, statistisch aber gut. Bei z.\,B. 5 Symbolen erreicht auch Huffman die Entropie nicht ganz.
+    \item \textbf{Blockcode} (Fixlängencode): Sind die Häufigkeiten unbekannt, bekommt jedes Zeichen gleich viele Bit (6 Zeichen $\rightarrow$ 3 Bit). Dort darf \texttt{000} neben \texttt{001} stehen, weil alle gleich lang sind. Die meisten gebräuchlichen Codes sind Blockcodes.
+\end{itemize}
+
+\subsection{Verlustbehaftete und verlustfreie Quellcodierung}
+
+\textit{Quelle: Mitschrift 3 vom 15.10.2026 und Mitschrift 4 vom 22.10.2026} \siehetest
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X X}
+\toprule
+ & \textbf{verlustbehaftet (lossy)} & \textbf{verlustfrei (lossless)} \\
+\midrule
+Prinzip & unwichtige Information wird entfernt; der Sender entscheidet, was reicht & nur Redundanz wird entfernt, ohne Informationsverlust wiederherstellbar \\
+Verfahren und Beispiele & JPEG (ähnliche Pixel zusammenfassen, weniger Bits für Farbe), MP3, MP4, 4K $\rightarrow$ Full HD, Streaming mit heruntergedrehter Qualität & Huffman, LZW (ZIP), Run-Length Encoding (\glqq \num{750000} mal Farbwert 34\grqq), PNG \\
+\bottomrule
+\end{tabularx}
+\label{tab:verlust}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{Wann verlustbehaftet?} Wenn nicht alles wichtig ist (Gaming, Streaming: Hauptsache Bild und Ton bleiben synchron und laufen weiter).
+    \item Information ist teilweise \textbf{diskutierbar}: \glqq Die Wand ist weiß\grqq{} oder eine nanometergenaue Vermessung.
+    \item \textbf{Jede Digitalisierung verliert etwas}, in der Amplitudenauflösung und in der zeitlichen Auflösung. Ob es stört, hängt vom Empfänger ab: für den Menschen vielleicht nicht hörbar, für Tiere oder ein technisches System vielleicht schon.
+    \item Verschiedene Schwarztöne zu einem Schwarz zusammenfassen ist \textbf{verlustbehaftet}.
+    \item RAW speichert nahezu 1 zu 1, was der Sensor erfasst.
+\end{itemize}
+
+\subsection{Klirrfaktor und nichtlineare Systeme}
+
+\textit{Quelle: Mitschrift 3 vom 15.10.2026} \siehetest
+
+Nichtlineare Systeme erzeugen Frequenzen, die im Eingangssignal nicht vorkommen, z.\,B. Oberwellen (ganzzahlige Vielfache der Grundfrequenz). Beispiel: Die Kennlinie eines Transistors ist keine Gerade. Im Audiobereich klingt das als \textbf{Klirren} und ist unerwünscht. Der Klirrfaktor zeigt, wie gut ein Verstärker ein Signal verstärkt, ohne den Frequenzanteil zu verändern.
+
+\begin{formelbox}{Klirrfaktor}
+    \[
+        k = \sqrt{\frac{U_{2\omega}^2 + U_{3\omega}^2 + U_{4\omega}^2 + \ldots}{U_{\omega}^2 + U_{2\omega}^2 + U_{3\omega}^2 + U_{4\omega}^2 + \ldots}}
+    \]
+    \begin{groessen}
+        \groesse{k}{Klirrfaktor, Angabe in \%}{}
+        \groesse{U_{\omega}}{Effektivwert der Grundwelle}{\volt}
+        \groesse{U_{2\omega},\ U_{3\omega},\ \ldots}{Effektivwerte der Oberwellen}{\volt}
+    \end{groessen}
+\end{formelbox}
+
+\begin{itemize}
+    \item Oben nur die Oberwellen, unten das Gesamtsignal beginnend mit der Grundwelle.
+    \item \textbf{Klein ist gut:} keine Oberwellen $\rightarrow$ $k = 0$ (ideal); Oberwellen viel größer als die Grundwelle $\rightarrow$ $k \rightarrow 1 = \qty{100}{\percent}$ (Worst Case).
+    \item Angabe \textbf{je Frequenz}; gemessen mit einem Sinus einer Frequenz, man schaut, welche Oberwellen dazukommen.
+\end{itemize}
+
+\subsection{Pegel in dB}
+
+\textit{Quelle: Mitschrift 3 vom 15.10.2026, Wiederholung in Mitschrift 4; Aufgabe 2} \siehetest
+
+\begin{formelbox}{Pegel und Rechenregeln}
+    \[
+        L = 10\cdot\lg v\ \unit{\decibel} \qquad v = 10^{L/10}
+    \]
+    \[
+        v_1\cdot v_2 \leftrightarrow L_1 + L_2 \qquad v_1/v_2 \leftrightarrow L_1 - L_2 \qquad v_1^{\,b} \leftrightarrow b\cdot L_1
+    \]
+    \begin{groessen}
+        \groesse{L}{Pegel}{\decibel}
+        \groesse{v}{Leistungsverhältnis $P_a/P_e$}{}
+        \groesse{b}{Exponent bzw. Faktor}{}
+    \end{groessen}
+\end{formelbox}
+
+\begin{itemize}
+    \item Mit Pegeln addiert man statt zu multiplizieren: \qty{10}{\decibel} + \qty{10}{\decibel} = \qty{20}{\decibel} ist Faktor 100, nicht 20.
+    \item Merkwerte (Leistung): $2 \rightarrow \qty{3}{\decibel}$, $4 \rightarrow \qty{6}{\decibel}$, $8 \rightarrow \qty{9}{\decibel}$, $10 \rightarrow \qty{10}{\decibel}$, $1/4 \rightarrow \qty{-6}{\decibel}$. \glqq Wer sich die 3 gemerkt hat, dem reicht es.\grqq
+    \item Leistung und Spannung nicht verwechseln: Die \qty{6}{\decibel} für \glqq doppelt\grqq{} gelten für Spannungen. \ergaenzung{$L = 20\lg(U_2/U_1)$, weil $P \sim U^2$.}
+    \item Warum dB: kleinere Zahlen, Verstärkerketten einfach addieren, logarithmische Darstellung (Bode-Diagramm, Potenzfunktion wird zur Geraden), \qty{50}{\decibel} wäre als Verhältnis schon $10^5$.
+    \item Aufgabe 2 in Excel: beide Arten rechnen und die Differenz bilden; mit Formeln statt abgetippten Werten, sonst \glqq kommt man nicht genau auf 3\grqq{} ($10\lg 2 = 3{,}0103$).
+\end{itemize}
+
+\subsection{Übertragungssysteme: zeitinvariant und linear}
+
+\textit{Quelle: Mitschrift 2 vom 08.10.2026 (Wiederholung in Mitschrift 3)}
+
+\begin{itemize}
+    \item \textbf{Zeitinvariant:} Eigenschaften ändern sich nicht mit der Zeit; dasselbe Eingangssignal später angelegt ergibt dasselbe Ausgangssignal, um dieselbe Zeit verschoben. Beispiele: ideales Widerstandsnetzwerk, analoge und digitale Filter, Integratoren.
+    \item \textbf{Zeitvariant:} Eigenschaften ändern sich über die Zeit. Beispiele: Störungen, sich ändernde Distanz, Reflexionen, Abschattung, aktive bzw. adaptive Filter.
+    \item \textbf{Linear:} Verstärkung und Überlagerung bleiben erhalten; das Ausgangssignal enthält \textbf{die gleichen Frequenzen} wie das Eingangssignal.
+    \item \textbf{Nichtlinear:} am Ausgang treten \textbf{andere Frequenzen} auf (Oberfrequenzen $f_n = n\cdot f$); Beispiel Transistorkennlinie, multiplikatives Mischen.
+\end{itemize}
+
+\subsection{Modelle und Systemgrenzen}
+
+\textit{Quelle: Mitschrift 3 vom 15.10.2026}
+
+Jedes Modell vereinfacht (z.\,B. Leitungen mit \qty{0}{\ohm}, ideale Widerstände, keine Temperatur- und Feldeinflüsse). Man muss Umgebungsbedingungen und Systemgrenzen kennen und entscheiden, was man vernachlässigt. Diese Entscheidung aus Erfahrung treffen zu können, macht einen Experten aus.
+
+\subsection{Signale, Sinus und Mischen}
+
+\textit{Quelle: Mitschrift 1 vom 01.10.2026 (keine Aufnahme), Mischen wiederholt in Mitschrift 3} \nurfolie
+
+\begin{itemize}
+    \item Nachrichtenübertragung: Quelle $\rightarrow$ Kanalcodierung $\rightarrow$ Modulation $\rightarrow$ Verstärkung $\rightarrow$ Kanal $\rightarrow$ Filterung $\rightarrow$ Demodulation $\rightarrow$ Kanaldecodierung $\rightarrow$ Senke.
+    \item Signalarten: wert- und zeitkontinuierlich, wertkontinuierlich und zeitdiskret, wertdiskret und zeitkontinuierlich, wert- und zeitdiskret. Digitalisierung macht ein Signal wert- und zeitdiskret und verliert dabei immer etwas (Mitschrift~4).
+    \item Sinus: $s(t) = \hat{s}\sin(\omega t + \varphi_0)$ mit $f = 1/T$ und $\omega = 2\pi f$; wert- und zeitkontinuierlich. Zeiger nur bei gleicher Frequenz addieren.
+    \item Testsignale: Rechteck, Dirac-Impuls, Einheitssprung.
+    \item \textbf{Mischen} (in Mitschrift~3 wiederholt): additiv bleiben die Frequenzen gleich; multiplikativ entstehen neue Frequenzen $f_i + f_{LO}$ und $|f_i - f_{LO}|$, die Eingangsfrequenzen verschwinden.
+\end{itemize}
+
+\subsection{Fourier, Bandbreite und Rauschen}
+
+\textit{Quelle: Mitschrift 2 vom 08.10.2026 (keine Aufnahme)} \nurfolie
+
+\begin{itemize}
+    \item Jedes periodische Signal lässt sich in eine Summe von Sinus- und Kosinusschwingungen zerlegen (Fourier-Analyse), daraus ergibt sich das Spektrum. Rechteck: Gleichanteil plus ungerade Vielfache mit Amplitude $1/n$.
+    \item Die $n$-te Harmonische ist die $(n-1)$-te Oberschwingung; die Grundschwingung ist die 1. Harmonische.
+    \item Bandbreite $B = f_{OG} - f_{UG}$ in \unit{\hertz}.
+    \item Rauschen entsteht zufällig (z.\,B. thermisch), weißes Rauschen (AWGN) hat konstante spektrale Rauschleistung; $N = z\,k\,T\,B$; $\mathrm{SNR} = S/N$.
+\end{itemize}
+
+%=====================================================================
+\section{Zum Auswendiglernen}
+
+\subsection{Formeln}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Formeln mit Einheiten (nur Formeln, die im Unterricht verwendet wurden)}
+\begin{tabularx}{\textwidth}{>{$}l<{$} X l l}
+\toprule
+\textbf{Formel} & \textbf{Bedeutung} & \textbf{Einheiten} & \textbf{Mitschrift} \\
+\midrule
+\text{Nachricht} = \text{Information} + \text{Redundanz} & Grundgleichung & -- & M3 \\
+n\ \text{Bit} \rightarrow 2^n\ \text{Symbole} & so viele Symbole lassen sich mit $n$ Bit codieren & bit & M3, M4 \\
+k = \sqrt{\frac{U_{2\omega}^2 + U_{3\omega}^2 + \ldots}{U_\omega^2 + U_{2\omega}^2 + \ldots}} & Klirrfaktor & \%, $U$ in \unit{\volt} & M3 \\
+L = 10\lg v & Pegel eines Leistungsverhältnisses & \unit{\decibel} & M3 \\
+v = 10^{L/10} & Verhältnis aus dem Pegel & -- & M3 \\
+v_1 v_2 \leftrightarrow L_1 + L_2 & Produkt wird Summe & \unit{\decibel} & M3 \\
+v_1 / v_2 \leftrightarrow L_1 - L_2 & Quotient wird Differenz & \unit{\decibel} & M3 \\
+v_1^{\,b} \leftrightarrow b\, L_1 & Exponent wird Faktor (Aufgabe 2) & \unit{\decibel} & M3 \\
+2 \rightarrow \qty{3}{\decibel},\ 10 \rightarrow \qty{10}{\decibel} & Merkwerte für Leistungsverhältnisse & \unit{\decibel} & M3 \\
+s(t) = A\sin(2\pi f t) & Sinussignal in Aufgabe 1 & \unit{\volt}, \unit{\hertz}, \unit{\second} & M1 \\
+s_1 + s_2,\ \ s_1\cdot s_2 & additiv und multiplikativ mischen (Aufgabe 1) & \unit{\volt}, \unit{\volt\squared} & M1 \\
+\sin t + \tfrac{1}{3}\sin 3t + \tfrac{1}{5}\sin 5t + \ldots & Fouriersynthese des Rechtecks (Übung) & -- & M2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Begriffe}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}l X}
+\toprule
+\textbf{Begriff} & \textbf{Bedeutung} \\
+\midrule
+Nachricht & alles, was ein Sender verschickt (Menge aller verschickten Symbole) \\
+Information & Teil der Nachricht, der beim Empfänger einen Wissenszuwachs bewirkt \\
+Redundanz & Nachricht minus Information; sichert die Übertragung ab \\
+Transinformationsfluss & erfolgreich (fehlerfrei) übertragene Information pro Zeit \\
+Quellencodierung & an der Quelle komprimieren, Redundanz entfernen \\
+Kanalcodierung & Redundanz hinzufügen, damit die Übermittlung funktioniert \\
+Kryptographie & Schutz gegen Mitlesen, nur mit Schlüssel lesbar \\
+ARQ & Empfänger erkennt Fehler und fordert Wiederholung an \\
+FEC & Empfänger korrigiert Fehler selbst mit fehlerkorrigierendem Code \\
+hybrides Verfahren & Kombination aus ARQ und FEC \\
+Simplex & Übertragung nur in eine Richtung, kein Rückkanal \\
+Entropie $H$ & mittlerer Informationsgehalt pro Zeichen; perfekt komprimiert, nicht vorhersagbar \\
+Informationsgehalt $I$ & hängt von der Auftretenswahrscheinlichkeit ab; je seltener, desto größer \\
+verlustfrei & nur Redundanz entfernt, ohne Verlust wiederherstellbar \\
+verlustbehaftet & unwichtige Information entfernt, geringere Qualität \\
+Huffman-Code & variabler, präfixfreier Code: häufige Zeichen kurz, seltene lang \\
+präfixfrei & kein Codewort ist der Anfang eines anderen \\
+Blockcode & alle Codewörter gleich lang (Fixlängencode) \\
+Klirrfaktor & Effektivwert aller Oberwellen zum Effektivwert des Gesamtsignals, in \% \\
+Oberwelle & ganzzahliges Vielfaches der Grundfrequenz \\
+Pegel & logarithmisches Maß eines Verhältnisses in \unit{\decibel} \\
+zeitinvariant & System ändert seine Eigenschaften nicht mit der Zeit \\
+linear / nichtlinear & gleiche Frequenzen am Ausgang / zusätzliche Frequenzen am Ausgang \\
+Frequenzumsetzung & Signal durch multiplikatives Mischen in ein anderes Frequenzband verschieben \\
+wert-/zeitdiskret & nur bestimmte Werte / nur zu bestimmten Zeitpunkten \nurfolie \\
+Bandbreite & $B = f_{OG} - f_{UG}$ \nurfolie \\
+Harmonische & $n$-faches der Grundfrequenz, Grundschwingung = 1. Harmonische \nurfolie \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Abkürzungen}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}l X}
+\toprule
+\textbf{Kürzel} & \textbf{Bedeutung} \\
+\midrule
+ARQ & Automatic Repeat Request \\
+FEC & Forward Error Correction \\
+CRC & Cyclic Redundancy Check (Prüfsumme) \\
+LZW & Lempel-Ziv-Welch \\
+RLE & Run-Length Encoding \\
+dB & Dezibel \\
+lg & Zehnerlogarithmus $\log_{10}$ \\
+SNR & Signal to Noise Ratio \\
+AWGN & Additive White Gaussian Noise, weißes Rauschen \\
+LO & Local Oscillator \ergaenzung{auf der Folie nicht ausgeschrieben} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%=====================================================================
+\section{Üben}
+
+\subsection{Aufgabe 1 \glqq Sinus mischen\grqq{} vom 01.10.2026 -- Musterlösung mit Check meiner Antworten}
+\label{sec:a1}
+
+\textbf{Angabe (Mitschrift 1, Folie 24):} Zwei Sinussignale mit unterschiedlicher Frequenz im Zeitbereich darstellen, additiv oder multiplikativ gemischt; die 2 Eingangssignale und das gemischte Signal darstellen. Excel, Abgabe in Moodle.
+\textbf{Meine Abgabe:} \texttt{4A\_\allowbreak{}Geilevideossos\_\allowbreak{}Sinus\_\allowbreak{}Mischen\_\allowbreak{}1.xlsx}, $A_1 = A_2 = \qty{1}{\volt}$, $f_1 = \qty{1}{\hertz}$, $f_2 = \qty{50}{\hertz}$, $\Delta t = \qty{1}{\milli\second}$, 1001 Werte, vier Diagramme.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l L{2.8cm} >{\raggedright\arraybackslash}X L{3.2cm}}
+\toprule
+\textbf{Nr.} & \textbf{Aufgabe} & \textbf{Musterlösung mit Begründung} & \textbf{Meine Antwort} \\
+\midrule
+1a & Zwei Sinussignale & $s = A\sin(2\pi f t)$ mit \texttt{SIN(2*PI()*f*t)}, weil Excel im Bogenmaß rechnet; $f_1 \neq f_2$ verlangt. & \richtig \\
+1b & Zeitachse & $\Delta t = T_D/N = \qty{1}{\milli\second}$, also 20 Werte pro Periode von $s_2$ (\qty{20}{\milli\second}); fein genug für eine saubere Kurve. & \richtig \\
+1c & Mischen & $s_1 + s_2$ und $s_1\cdot s_2$, beide gerechnet (verlangt war eins von beiden). & \richtig \\
+1d & Diagramme & Beide Eingangssignale und Mischsignale mit Titel und Achsentiteln. Produkt zweier Spannungen hat \unit{\volt\squared}, nicht \unit{\volt}. & \teilweise: Multiplikativ-Spalte und $y$-Achse mit \glqq (V)\grqq{} beschriftet \\
+1e & Erklärung additiv & Schnelles Signal sitzt auf dem langsamen, Maximum $\pm(A_1 + A_2) = \pm\qty{2}{\volt}$; im Spektrum nur \qty{1}{\hertz} und \qty{50}{\hertz}. & \richtig{} (Spektrum nicht erwähnt) \\
+1f & Erklärung multiplikativ & Hüllkurve $\pm s_1$, null wo $s_1$ null ist: richtig. Es fehlt der wichtigste Punkt (in Einheit~3 wiederholt): Multiplikativ entstehen neue Frequenzen, $f_U = \qty{49}{\hertz}$ und $f_O = \qty{51}{\hertz}$, die Eingangsfrequenzen verschwinden. & \teilweise: Frequenzumsetzung fehlt; \glqq ähnlich wie AM\grqq{} stimmt nur für die Hüllkurve \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Übung \glqq Rechteck-Fourier\grqq{} vom 08.10.2026 -- Musterlösung}
+\label{sec:fourierueb}
+
+\textbf{Angabe (Mitschrift 2, Signale Folie 32):} Rechtecksignal durch Fouriersynthese in Excel darstellen, Abgabe in Moodle. Spalten $t$ (Schritt 0,1) und \glqq G+2.+4.+6.+8.\grqq.
+
+\textbf{Musterlösung:} $s(t) = \sin t + \frac{1}{3}\sin 3t + \frac{1}{5}\sin 5t + \frac{1}{7}\sin 7t + \frac{1}{9}\sin 9t$ (Grundschwingung plus 2., 4., 6., 8. Oberschwingung), Excel: \texttt{=SIN(A2)+SIN(3*A2)/3+SIN(5*A2)/5+SIN(7*A2)/7+SIN(9*A2)/9}. Kontrolle mit der Folie: $s(0{,}1) = 0{,}473$, $s(1{,}5) = 0{,}823$.
+
+\textbf{Check meiner Abgabe:} Datei liegt noch nicht in \texttt{Input-Aufgaben/}; wird ergänzt, sobald sie da ist.
+
+\subsection{Aufgabe 2 \glqq zwei Arten dB zu rechnen\grqq{} vom 15.10.2026 -- Musterlösung mit Check meiner Antworten}
+\label{sec:a2}
+
+\textbf{Angabe (Mitschrift 3, Übertragungssysteme Folie 18):} Zeigt (z.\,B. in Excel) an mehreren Zahlenbeispielen, dass das Leistungsverhältnis eines Exponenten gleich dem Faktor der Pegeldifferenz ist: $v = v_1^{\,b} \Leftrightarrow L = b\cdot L_1$.
+\textbf{Meine Abgabe:} \texttt{kos\_\allowbreak{}zwei\_\allowbreak{}arten\_\allowbreak{}db\_\allowbreak{}zu\_\allowbreak{}rechnen\_\allowbreak{}2.xlsx}, Blatt \texttt{Tabelle1}, zwei Tabellen mit je 8 Beispielen, Herleitung für beide Richtungen.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l L{2.8cm} >{\raggedright\arraybackslash}X L{3.2cm}}
+\toprule
+\textbf{Nr.} & \textbf{Aufgabe} & \textbf{Musterlösung mit Begründung} & \textbf{Meine Antwort} \\
+\midrule
+2a & Herleitung $v = v_1^{\,b} \Rightarrow L = bL_1$ & $L = 10\lg(v_1^{\,b}) = b\cdot 10\lg v_1 = bL_1$ mit $\lg(x^b) = b\lg x$. Gilt nur für $v_1 > 0$. & \richtig{} (Voraussetzung $v_1 > 0$ nicht hingeschrieben) \\
+2b & Zahlenprobe Hinrichtung & z.\,B. $v_1 = 2$, $b = 3$: $v = 8$, $L = \qty{9.031}{\decibel} = 3\cdot\qty{3.010}{\decibel}$. Auch $b = 0{,}5$, $b = -1$ und $v_1 = 0{,}5$ geprüft, Differenz überall 0. & \richtig \\
+2c & Herleitung Rückrichtung & $v = 10^{bL_1/10} = (10^{L_1/10})^b = v_1^{\,b}$ mit $10^{bx} = (10^x)^b$. & \richtig \\
+2d & Zahlenprobe Rückrichtung & z.\,B. $L_1 = \qty{3}{\decibel}$, $b = 2$: $L = \qty{6}{\decibel}$, $v = 10^{0{,}6} = 3{,}981 = 1{,}995^2$. Prüfspalte mit relativer Toleranz, sinnvoll, weil $v$ groß werden kann. & \richtig \\
+2e & Aufgabe erfüllt (\glqq zwei Arten\grqq) & Beide Wege gezeigt (direkt mit $L = 10\lg v$ und über $L = b\cdot L_1$), beide liefern denselben Wert, mit Formeln statt abgetippten Werten, so wie im Unterricht verlangt. & \richtig \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Übung \glqq 32 Buchstaben komprimieren\grqq{} -- Musterlösung}
+\label{sec:ueb32}
+
+\textbf{Angabe (Informationstheorie Folie 19 und 20, im Unterricht nicht zu hören):} Musterdatensatz aus 32 Buchstaben erstellen und mit einem Code oder Pseudocode komprimieren. Welcher Code ist der beste?
+
+\textbf{Musterlösung:} Datensatz \texttt{AAAAAAAAAAAABBBBBBBBCCCCCCDDDDEE} (A 12, B 8, C 6, D 4, E 2). Blockcode mit 3 Bit: \qty{96}{bit}. Run-Length Encoding (\texttt{12A 8B 6C 4D 2E}, je 4 + 3 Bit): \qty{35}{bit}, aber nur gut, wenn gleiche Zeichen nebeneinander stehen. Huffman (A = \texttt{0}, B = \texttt{10}, C = \texttt{111}, D = \texttt{1101}, E = \texttt{1100}): \qty{70}{bit}, funktioniert auch bei gemischter Reihenfolge. Der beste Code hängt vom Datensatz ab; die Codetabelle muss vereinbart oder mitgeschickt werden.
+
+\textbf{Check meiner Abgabe:} Datei liegt noch nicht in \texttt{Input-Aufgaben/}.
+
+\subsection{Zusatzübungen im Testformat}
+
+\textit{Nur zu Stoff, der im Unterricht besprochen wurde. Lösungen in Abschnitt~\ref{sec:loesungen}. Erst selbst probieren.}
+
+\begin{aufgabe}{Ü1 -- Nachricht, Information, Redundanz}
+    Du sagst am Telefon: \glqq Hallo, ich bin's. Der Test ist am 10. Dezember, ich wiederhole, am 10. Dezember. Hast du das?\grqq{} Dein Freund wusste den Termin noch nicht.
+    \begin{enumerate}[label=\alph*)]
+        \item Was ist hier Nachricht, was Information, was Redundanz?
+        \item Wozu dient die Redundanz? Ist sie hier Quellen- oder Kanalcodierung?
+        \item Wäre es Information, wenn dein Freund den Termin schon gekannt hätte?
+    \end{enumerate}
+\end{aufgabe}
+
+\begin{aufgabe}{Ü2 -- Welche Codierklasse?}
+    Ordne Quellencodierung, Kanalcodierung oder Kryptographie zu und sag, was mit der Redundanz passiert: a) ZIP-Datei erstellen, b) Parity-Bit anhängen, c) Nachricht mit einem Schlüssel verschlüsseln, den nur der Empfänger hat, d) beim Zuhören in einer lauten Klasse merken, dass ein Satz grammatikalisch nicht passt, e) ein Foto als JPEG speichern.
+\end{aufgabe}
+
+\begin{aufgabe}{Ü3 -- ARQ oder FEC? Technisch begründen}
+    \begin{enumerate}[label=\alph*)]
+        \item Daten von einer Raumsonde weit hinter dem Mond.
+        \item Kabelgebundenes Firmennetz mit sehr seltenen Bitfehlern.
+        \item Digitales Satellitenfernsehen für Millionen Haushalte.
+        \item Ein Schüler meldet sich: \glqq Können Sie das bitte noch einmal erklären?\grqq{} Welches Verfahren ist das?
+        \item Warum ist \glqq schnell und unkompliziert\grqq{} keine gute Begründung für ARQ?
+    \end{enumerate}
+\end{aufgabe}
+
+\begin{aufgabe}{Ü4 -- Grenzen von ARQ und FEC}
+    \begin{enumerate}[label=\alph*)]
+        \item Ein Kanal überträgt 8-Bit-Pakete mit ARQ, statistisch kippt jedes fünfte Bit. Was passiert mit Durchsatz und Redundanz?
+        \item Ein FEC-System ist für eine bestimmte Störung ausgelegt. Was passiert, wenn die Störung deutlich stärker wird, und warum hilft dann kein Nachfragen?
+        \item Warum ist ein einzelnes Parity-Bit keine Forward Error Correction?
+    \end{enumerate}
+\end{aufgabe}
+
+\begin{aufgabe}{Ü5 -- Speichern ist Übertragen}
+    Du speicherst Fotos auf einer Festplatte und willst sie in fünf Jahren noch lesen können.
+    \begin{enumerate}[label=\alph*)]
+        \item Was entspricht hier Quelle, Kanal und Senke?
+        \item Warum hilft ARQ in fünf Jahren nicht mehr? Was macht man stattdessen?
+        \item Nenne zwei Arten, die Daten redundant zu sichern.
+    \end{enumerate}
+\end{aufgabe}
+
+\begin{aufgabe}{Ü6 -- Bits und Entropie}
+    \begin{enumerate}[label=\alph*)]
+        \item Wie viele Bit braucht man mit gleich langen Codes für 4, 16, 17 und 65 gleich häufige, zufällige Symbole? Wie viele Codes bleiben jeweils ungenutzt?
+        \item Bei welchen davon erreicht man mit gleich langen Codes die Entropie? Warum?
+        \item Warum kann man perfekt komprimierte Daten nicht weiter komprimieren?
+    \end{enumerate}
+\end{aufgabe}
+
+\begin{aufgabe}{Ü7 -- Informationsgehalt}
+    In einer Klasse sind 30 Lernende, davon 3 Schülerinnen. Jemand sagt dir nur: \glqq Die Person, die gerade hereinkommt, ist eine Schülerin.\grqq{} Ein anderes Mal: \glqq Es ist ein Schüler.\grqq{} Welche Aussage hat mehr Information? Begründe wie im Unterricht.
+\end{aufgabe}
+
+\begin{aufgabe}{Ü8 -- Huffman}
+    In einem Text kommen vor: K 10x, L 4x, M 3x, N 2x, O 1x.
+    \begin{enumerate}[label=\alph*)]
+        \item Erstelle den Huffman-Code (links 0, rechts 1) mit allen Zwischenschritten.
+        \item Wie viele Bit braucht der Text mit Huffman, wie viele mit einem Blockcode?
+        \item Ist der Code präfixfrei? Codiere \glqq KLO\grqq{} und decodiere die Bitfolge Bit für Bit.
+    \end{enumerate}
+\end{aufgabe}
+
+\begin{aufgabe}{Ü9 -- Eindeutig decodierbar?}
+    Code: P = \texttt{0}, Q = \texttt{01}, R = \texttt{11}.
+    \begin{enumerate}[label=\alph*)]
+        \item Ist der Code präfixfrei? Begründe.
+        \item Zeige an der Bitfolge \texttt{011}, warum man beim Empfangen Probleme bekommt.
+        \item Wie müsste man den Code ändern, damit er präfixfrei ist?
+    \end{enumerate}
+\end{aufgabe}
+
+\begin{aufgabe}{Ü10 -- Verlustfrei oder verlustbehaftet?}
+    Ordne zu und nenne für verlustbehaftet zusätzlich ein eigenes Beispiel: PNG, JPEG, ZIP, MP3, Video von 4K auf Full HD verkleinern, Run-Length Encoding, alle dunklen Grautöne zu Schwarz machen, Streaming mit heruntergedrehter Qualität.
+\end{aufgabe}
+
+\begin{aufgabe}{Ü11 -- Klirrfaktor}
+    \begin{enumerate}[label=\alph*)]
+        \item Was steht im Zähler, was im Nenner der Klirrfaktor-Formel?
+        \item Verstärker X hat $k = \qty{0.1}{\percent}$, Verstärker Y $k = \qty{10}{\percent}$. Welcher ist besser? Warum?
+        \item Welchen Klirrfaktor hat ein System ohne Oberwellen? Gegen welchen Wert geht er, wenn die Oberwellen viel größer sind als die Grundwelle?
+        \item Wie misst man den Klirrfaktor, und warum gibt man ihn je Frequenz an?
+    \end{enumerate}
+\end{aufgabe}
+
+\begin{aufgabe}{Ü12 -- Pegel im Kopf}
+    \begin{enumerate}[label=\alph*)]
+        \item Rechne ohne Taschenrechner in dB um (Leistungsverhältnisse): 2, 4, 8, 16, 1/2, 1/4, 10, 100, 20.
+        \item Drei Verstärker mit \qty{10}{\decibel}, \qty{3}{\decibel} und \qty{-6}{\decibel} hintereinander: Gesamtpegel und Gesamtfaktor?
+        \item Jemand sagt: \glqq Doppelt sind \qty{6}{\decibel}.\grqq{} Wann stimmt das, wann nicht?
+        \item Zeige mit $v_1 = 2$ und $b = 4$, dass beide Arten aus Aufgabe 2 dasselbe ergeben.
+    \end{enumerate}
+\end{aufgabe}
+
+\begin{aufgabe}{Ü13 -- Übertragungssysteme und Mischen}
+    \begin{enumerate}[label=\alph*)]
+        \item Ordne zu (zeitinvariant oder zeitvariant): ideales Widerstandsnetzwerk, Funkverbindung zu einem fahrenden Auto, digitales Filter, adaptives Filter.
+        \item Ein Verstärker wird übersteuert, am Ausgang erscheinen \qty{2}{\kilo\hertz} und \qty{3}{\kilo\hertz}, obwohl nur \qty{1}{\kilo\hertz} hineingeht. Linear oder nichtlinear? Woran erkennt man es?
+        \item \qty{1}{\kilo\hertz} und \qty{10}{\kilo\hertz} werden einmal additiv und einmal multiplikativ gemischt. Welche Frequenzen sind jeweils im Ergebnis?
+    \end{enumerate}
+\end{aufgabe}
+
+\subsection{Stolperfallen-Checkliste}
+
+\begin{checkliste}
+    \item Quellencodierung entfernt Redundanz, Kanalcodierung fügt Redundanz hinzu; nicht umgekehrt. Quellencodierung hat nichts mit der Herkunftsadresse zu tun.
+    \item Information ist nur, was beim Empfänger einen Wissenszuwachs bewirkt; Bekanntes ist keine Information.
+    \item ARQ: der \textbf{Empfänger} fragt nach (braucht Rückkanal). FEC: der Empfänger korrigiert selbst. Ein Parity-Bit allein ist keine FEC.
+    \item Bei ARQ/FEC technisch begründen (Störungen, Rückkanal, Durchsatz, Redundanz), nicht nur eine Anwendung nennen.
+    \item Seltenes Zeichen = \textbf{mehr} Information und \textbf{längerer} Huffman-Code.
+    \item Huffman: nach jedem Zusammenfassen neu ordnen; immer die zwei \textbf{seltensten} zusammenfassen; links 0, rechts 1.
+    \item Variable Codes müssen präfixfrei sein; Blockcodes sind es automatisch.
+    \item Huffman ist nur für die angenommenen Häufigkeiten optimal.
+    \item Verlustbehaftet: immer ein Beispiel parat haben (JPEG, MP3, MP4, Streaming).
+    \item Verschiedene Grautöne zu Schwarz zusammenfassen ist verlustbehaftet, nicht verlustfrei.
+    \item Klirrfaktor: klein ist gut; im Nenner steht auch die Grundwelle, im Zähler nicht.
+    \item \qty{10}{\decibel} + \qty{10}{\decibel} = \qty{20}{\decibel} ist Faktor 100, nicht 20.
+    \item Leistung 2 $\rightarrow$ \qty{3}{\decibel}, Spannung 2 $\rightarrow$ \qty{6}{\decibel}.
+    \item In Excel mit Formeln rechnen, nicht mit abgetippten gerundeten Werten.
+    \item Linear heißt: gleiche Frequenzen am Ausgang. Nichtlinear: neue Frequenzen.
+    \item Speicher sind auch Übertragungssysteme.
+\end{checkliste}
+
+\subsection{Lösungen}
+\label{sec:loesungen}
+
+\textbf{Ü1:}
+a) Nachricht: alles Gesagte (\glqq Hallo, ich bin's \ldots{} Hast du das?\grqq). Information: der Termin 10. Dezember, weil er beim Freund einen Wissenszuwachs bewirkt. Redundanz: Begrüßung, Wiederholung, Rückfrage. \\
+b) Die Wiederholung und die Rückfrage sichern ab, dass die Information ankommt: Kanalcodierung (Redundanz hinzufügen); die Rückfrage ist sogar wie ein Handshake. \\
+c) Nein, ohne Wissenszuwachs ist es keine Information, nur Nachricht.
+
+\textbf{Ü2:}
+a) Quellencodierung (verlustfrei, Redundanz entfernt). b) Kanalcodierung (Redundanz hinzugefügt, Fehler erkennen). c) Kryptographie. d) Kanalcodierung (die Grammatik ist Redundanz, mit der man Fehler bemerkt). e) Quellencodierung, verlustbehaftet.
+
+\textbf{Ü3:}
+a) FEC: sehr lange Laufzeit, eine Wiederholungsanfrage käme viel zu spät; der Empfänger muss selbst korrigieren. \\
+b) ARQ: sehr störfreier Kanal, fast nie Wiederholungen, also geringe Redundanz; Rückkanal ist vorhanden. \\
+c) FEC: kein Rückkanal von jedem Haushalt zum Satelliten, Millionen Empfänger würden unzählige Anfragen schicken; FEC liefert allen einen konstanten Durchsatz. \\
+d) ARQ: Der Empfänger merkt, dass er etwas nicht verstanden hat, und fordert eine Wiederholung an. \\
+e) Weil es kein technischer Begriff ist. Technisch: ARQ hat geringe Redundanz, solange der Kanal kaum gestört ist; das ist der Grund.
+
+\textbf{Ü4:}
+a) Fast jedes Paket ist fehlerhaft und muss oft wiederholt werden; der Durchsatz bricht ein, die Redundanz (Wiederholungen) steigt massiv. Besser FEC oder kleinere Pakete mit mehr Redundanz. \\
+b) Es bleiben Restfehler, die der Code nicht mehr korrigieren kann. Bei Übertragung in nur eine Richtung gibt es keinen Rückkanal zum Nachfragen. \\
+c) Es zeigt nur, \textbf{dass} ein Fehler da ist, nicht \textbf{wo}; korrigieren kann man damit nicht.
+
+\textbf{Ü5:}
+a) Quelle: die Fotos beim Speichern; Kanal: die Festplatte über die Zeit; Senke: du beim Lesen in fünf Jahren. \\
+b) Den ursprünglichen Sender gibt es beim Lesen nicht mehr, man kann nicht \glqq nachfragen\grqq. Man speichert mit fehlerkorrigierenden Codes (FEC). \\
+c) z.\,B. auf mehreren Festplatten bzw. Servern an verschiedenen Orten speichern; so speichern, dass einzelne Bitfehler erkannt und korrigiert werden.
+
+\textbf{Ü6:}
+a) 4 Symbole: 2 Bit, 0 ungenutzt. 16: 4 Bit, 0 ungenutzt. 17: 5 Bit ($2^5 = 32$), 15 ungenutzt. 65: 7 Bit ($2^7 = 128$), 63 ungenutzt. \\
+b) Bei 4 und 16, weil das Zweierpotenzen $2^n$ sind; bei 17 und 65 ist ein Teil Redundanz. \\
+c) Perfekt komprimiert gibt es kein Muster mehr, das nächste Bit ist nicht vorhersagbar; ohne Muster kann man nicht komprimieren.
+
+\textbf{Ü7:}
+\glqq Schülerin\grqq{} hat mehr Information: Sie schränkt auf eine von 3 Personen ein, \glqq Schüler\grqq{} nur auf einen von 27. Man kann viel besser erraten, wer es ist. Je seltener eine Aussage bzw. ein Zeichen, desto größer der Informationsgehalt.
+
+\textbf{Ü8:}
+a) Ordnen: O 1, N 2, M 3, L 4, K 10. O + N = ON 3; neu ordnen: M 3, ON 3, L 4, K 10; M + ON = MON 6; neu ordnen: L 4, MON 6, K 10; L + MON = LMON 10; K 10, LMON 10 $\rightarrow$ Wurzel 20. Mit links 0 und rechts 1 (K links): K = \texttt{0}, L = \texttt{10}, M = \texttt{110}, O = \texttt{1110}, N = \texttt{1111}. Bei Gleichstand ist die Reihenfolge egal; man bekommt andere, aber gleich gute Codes. \\
+b) Huffman: $10\cdot 1 + 4\cdot 2 + 3\cdot 3 + 2\cdot 4 + 1\cdot 4 = \qty{39}{bit}$. Blockcode: 5 Zeichen brauchen 3 Bit, $20\cdot 3 = \qty{60}{bit}$. \\
+c) Ja, kein Code ist Anfang eines anderen. KLO = \texttt{0\,10\,1110} = \texttt{0101110}. Decodieren: \texttt{0} = K fertig; \texttt{1}, \texttt{10} = L fertig; \texttt{1}, \texttt{11}, \texttt{111}, \texttt{1110} = O fertig.
+
+\textbf{Ü9:}
+a) Nein: \texttt{0} (P) ist der Anfang von \texttt{01} (Q). \\
+b) \texttt{011} kann P R (\texttt{0|11}) sein; nach \texttt{01} weiß man aber nicht, ob schon ein Q fertig ist (\texttt{01|1\ldots}). Man kann nicht Bit für Bit eindeutig entscheiden. \\
+c) z.\,B. P = \texttt{0}, Q = \texttt{10}, R = \texttt{11}.
+
+\textbf{Ü10:}
+Verlustfrei: PNG, ZIP, Run-Length Encoding. Verlustbehaftet: JPEG, MP3, 4K auf Full HD, Grautöne zu Schwarz, Streaming mit heruntergedrehter Qualität. Eigenes Beispiel z.\,B.: Sprachnachricht in schlechter Qualität verschicken.
+
+\textbf{Ü11:}
+a) Zähler: Summe der Quadrate der Effektivwerte nur der Oberwellen. Nenner: Gesamtsignal, also Grundwelle plus alle Oberwellen. \\
+b) X, weil klein gut ist: weniger Oberwellen, das Signal wird weniger verändert. \\
+c) Ohne Oberwellen $k = 0$ (ideal); bei sehr großen Oberwellen geht $k$ gegen 1, also \qty{100}{\percent} (Worst Case). \\
+d) Einen Sinus mit einer Frequenz hineinschicken und messen, welche Oberwellen am Ausgang zusätzlich auftreten. Weil der Wert von der Frequenz abhängt, gibt man ihn je Frequenz an.
+
+\textbf{Ü12:}
+a) $2 \rightarrow \qty{3}{\decibel}$, $4 \rightarrow \qty{6}{\decibel}$, $8 \rightarrow \qty{9}{\decibel}$, $16 \rightarrow \qty{12}{\decibel}$, $1/2 \rightarrow \qty{-3}{\decibel}$, $1/4 \rightarrow \qty{-6}{\decibel}$, $10 \rightarrow \qty{10}{\decibel}$, $100 \rightarrow \qty{20}{\decibel}$, $20 = 2\cdot 10 \rightarrow \qty{13}{\decibel}$. \\
+b) $10 + 3 - 6 = \qty{7}{\decibel}$; Faktor $10\cdot 2 / 4 = 5$. \\
+c) Für Spannungen (bei gleichem Widerstand) stimmt es; für Leistungen sind \glqq doppelt\grqq{} \qty{3}{\decibel}. \\
+d) Art 1: $v = 2^4 = 16$, $L = 10\lg 16 = \qty{12.04}{\decibel}$. Art 2: $L = 4\cdot 10\lg 2 = 4\cdot\qty{3.01}{\decibel} = \qty{12.04}{\decibel}$. Gleich.
+
+\textbf{Ü13:}
+a) Ideales Widerstandsnetzwerk: zeitinvariant; Funkverbindung zum fahrenden Auto: zeitvariant (Distanz, Reflexion, Abschattung ändern sich); digitales Filter: zeitinvariant; adaptives Filter: zeitvariant. \\
+b) Nichtlinear: Am Ausgang treten Frequenzen auf, die am Eingang nicht vorkommen (Oberwellen \qty{2}{\kilo\hertz} und \qty{3}{\kilo\hertz}); das klingt als Klirren. \\
+c) Additiv: \qty{1}{\kilo\hertz} und \qty{10}{\kilo\hertz}, keine neuen Frequenzen. Multiplikativ: \qty{9}{\kilo\hertz} und \qty{11}{\kilo\hertz}, die Eingangsfrequenzen sind nicht mehr enthalten.
+
+%=====================================================================
+\section{Update-Verlauf}
+
+\begin{itemize}
+    \item \textbf{15.09.2026} (Stunde 0, keine Mitschrift): neu: Kapitel 0 mit Leistungsbeurteilung. Quelle: \texttt{Leistungsbeurteilung\_\allowbreak{}20260915\_\allowbreak{}Allgemeines.pdf}.
+    \item \textbf{01.10.2026} (Mitschrift 1): neu: Signale, Sinus, Mischen; Aufgabe 1 \glqq Sinus mischen\grqq{} geprüft.
+    \item \textbf{15.10.2026} (Stunde 3): neu: Pegel in dB, Aufgabe 2 geprüft.
+    \item \textbf{21.10.2026}: Lernzusammenfassung erstellt, Zusatzübungen und Stolperfallen-Checkliste.
+    \item \textbf{22.10.2026}: gegen Folien und Excel-Dateien geprüft; Testhinweis \glqq Begriffe und Abläufe zählen\grqq.
+    \item \textbf{03.11.2026}: Mitschrift 2, 3 und 4 eingearbeitet, Testtermin 10.12.2026.
+    \item \textbf{04.11.2026}: \textbf{Neuaufbau, Gewichtung nach Unterricht statt Folien.} Alle Mitschriften neu geschrieben: Inhalt und Umfang nach dem Transkript, keine Zeitstempel, Überschriften nach Thema. Folieninhalt, der nicht besprochen wurde, steht nur noch als Liste \glqq Nachfragen, ob testrelevant\grqq{} in Kapitel 0. Einheit 1 und 2 ohne Aufnahme sind mit \nurfolie{} markiert. Kapitel 2 nach Gewichtung neu geordnet (Informationstheorie zuerst), Kapitel 3 nur mit Formeln aus dem Unterricht, neue Zusatzübungen nur zu besprochenem Stoff, alle Testhinweise gesammelt in Kapitel 0. Alte Fassung in \texttt{\_backup\_2026-11-04/}.
+\end{itemize}
+
+\end{document}

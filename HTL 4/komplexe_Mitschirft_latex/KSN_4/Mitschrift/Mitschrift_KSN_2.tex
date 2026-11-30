@@ -1,0 +1,433 @@
+\documentclass[10pt]{article}
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{fullpage}
+\usepackage[a4paper,top=20mm]{geometry}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{changepage}
+\usepackage{adjustbox}
+
+\usepackage[colorinlistoftodos,prependcaption,textsize=tiny]{todonotes}
+\usepackage{circuitikz}
+\usepackage{subcaption}
+
+\newcommand{\unsure}[1]{\todo[linecolor=red,backgroundcolor=red!25,bordercolor=red]{#1}}
+\newcommand{\change}[1]{\todo[linecolor=blue,backgroundcolor=blue!25,bordercolor=blue]{#1}}
+\newcommand{\info}[1]{\todo[linecolor=green,backgroundcolor=green!25,bordercolor=green]{#1}}
+
+\usepackage{listings}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    language=C++
+}
+
+\lstset{
+    style=codestyle,
+    literate={ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+             {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1
+             {ß}{{\ss}}1
+}
+
+%selbst --------------------------------------------------------------
+
+% Times New Roman für Text und Mathematik
+\usepackage{mathptmx} % Times für Text und Mathematik (robust, in TeX Live enthalten)
+
+%------
+\usepackage{xcolor}
+%------
+\usepackage{gensymb}
+%------
+\usepackage{graphicx} % Für \resizebox
+%------
+\usepackage{float}
+\usepackage{tikz}
+%------
+\usepackage{fancyhdr} % Für benutzerdefinierte Kopf- und Fußzeilen
+\usepackage{lastpage} % Für die Gesamtseitenanzahl
+
+\pagestyle{fancy}
+\fancyhf{} % Alle Standard-Kopf- und Fußzeilen löschen
+
+% Kopfzeile
+\renewcommand{\headrulewidth}{0.5pt} % Stärke der Linie
+\setlength{\headheight}{12pt}
+\lhead{Geilevideossos} % Text links
+\chead{KSN -- Mitschrift 2} % Text in der Mitte
+\rhead{08.10.2026} % Text rechts
+\setlength{\headsep}{0.8cm} % Abstand zwischen Kopfzeile und Textkörper
+
+% Fußzeile
+\fancyfoot[C]{Seite \thepage{} von \pageref{LastPage}} % Seitenzahl und Gesamtzahl anzeigen
+\renewcommand{\footrulewidth}{0.5pt} % Dicke der Linie in der Fußzeile
+\setlength{\footskip}{0.7cm}  % Abstand zwischen Textkörper und Fußzeile
+
+%------
+\usepackage{siunitx}
+%------
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+%------
+\usepackage{enumitem}
+%------
+\renewcommand{\thefootnote}{\textcolor{orange}{\arabic{footnote}}} % Ändert die Farbe der Fußnotenzahl
+%------
+% Für Farbkästen in Angabe
+\usepackage{colortbl}
+\usepackage{placeins}
+
+\definecolor{lightblue}{RGB}{204, 239, 255}
+\definecolor{lightred}{RGB}{255, 102, 102}
+\definecolor{beispielgelb}{RGB}{255, 244, 204}
+%----------------------------------------------------------------
+\usepackage{xurl}
+%----------------------------------------------------------------
+
+% Befehl für klar markierte Beispiel-/Platzhalterwerte
+\newcommand{\bsp}[1]{\textcolor{red!70!black}{\textit{#1}}}
+
+% Mitschrift und Lernzusammenfassung (gleich in KSN und KSN) -------
+\usepackage{amssymb}
+\usepackage{tabularx}
+\usepackage[most]{tcolorbox}
+\sisetup{locale = DE, per-mode = symbol}
+\pgfplotsset{/pgf/number format/.cd, use comma, 1000 sep={}}
+\graphicspath{{images/}{../Vorlage/images/}{../Input-Slides/}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\definecolor{testfarbe}{RGB}{190, 30, 45}
+\definecolor{formelfarbe}{RGB}{0, 122, 61}
+\definecolor{beispielfarbe}{RGB}{0, 84, 147}
+\definecolor{ergaenzungfarbe}{RGB}{110, 110, 110}
+\definecolor{nachfragenfarbe}{RGB}{204, 85, 0}
+
+\tcbset{
+    msbox/.style={enhanced, breakable, boxrule=0.6pt, arc=1.5mm,
+        left=2mm, right=2mm, top=1mm, bottom=1mm,
+        fonttitle=\bfseries\small, before skip=0.6em, after skip=0.6em}
+}
+\newtcolorbox{testhinweisbox}{msbox, colback=testfarbe!7, colframe=testfarbe, title={Testhinweis}}
+\newtcolorbox{formelbox}[1]{msbox, colback=formelfarbe!5, colframe=formelfarbe, title={Formel: #1}}
+\newtcolorbox{beispiel}[1][Beispiel]{msbox, colback=beispielfarbe!4, colframe=beispielfarbe, title={#1}}
+\newtcolorbox{aufgabe}[1]{msbox, colback=white, colframe=beispielfarbe, colbacklower=beispielfarbe!4,
+    title={Aufgabe: #1}, segmentation style={dashed}}
+\newtcolorbox{schwerpunkte}{msbox, colback=ergaenzungfarbe!5, colframe=ergaenzungfarbe, title={Schwerpunkte der Einheit}}
+
+\makeatletter
+\newcommand{\testhinweis}[2][]{%
+    \begin{testhinweisbox}#2\end{testhinweisbox}%
+    \addcontentsline{thw}{hinweiseintrag}{\ifx\relax#1\relax #2\else #1\fi}}
+\newcommand{\nachfragen}[1]{%
+    \textcolor{nachfragenfarbe}{\textbf{[Nachfragen:]} #1}%
+    \addcontentsline{nfr}{hinweiseintrag}{#1}}
+\newcommand{\l@hinweiseintrag}[2]{%
+    \par\noindent\hangindent=1.2em\makebox[1.2em][l]{\textbullet}#1\nobreak\dotfill\nobreak\,S.\,#2\par}
+\newcommand{\testhinweisliste}{{\setlength{\parskip}{2pt}\@starttoc{thw}}}
+\newcommand{\nachfragenliste}{{\setlength{\parskip}{2pt}\@starttoc{nfr}}}
+\makeatother
+
+\newcommand{\ergaenzung}[1]{\textcolor{ergaenzungfarbe}{\textbf{Ergänzung:} \textit{#1}}}
+\newcommand{\unklar}[1]{\textcolor{nachfragenfarbe}{[unklar: \textit{#1}]}}
+\newcommand{\nurfolie}{\textcolor{ergaenzungfarbe}{\footnotesize[nur Folie, Gewichtung unbekannt]}}
+\newcommand{\richtig}{\textcolor{formelfarbe}{\textbf{RICHTIG}}}
+\newcommand{\teilweise}{\textcolor{nachfragenfarbe}{\textbf{TEILWEISE}}}
+\newcommand{\falsch}{\textcolor{testfarbe}{\textbf{FALSCH}}}
+
+\newenvironment{groessen}{\par\smallskip\small mit\par\begin{tabular}{@{\hspace{1em}}l@{\quad}l@{\quad}l@{}}}{\end{tabular}\par}
+\newcommand{\groesse}[3]{$#1$ & #2 & \ifx\relax#3\relax --\else\unit{#3}\fi \\}
+
+\newlist{checkliste}{itemize}{1}
+\setlist[checkliste]{label=$\square$, itemsep=1pt}
+
+% KSN: Tabellen, Netzwerkskizzen, Konsole ----------------------------
+\usepackage{multirow}
+\usetikzlibrary{arrows.meta, calc, positioning, fit, backgrounds, shapes.symbols}
+
+\tikzset{
+  geraet/.style = {draw, thick, rounded corners=2pt, align=center, font=\footnotesize,
+      minimum height=8mm, minimum width=14mm},
+  pc/.style     = {geraet, fill=blue!6},
+  server/.style = {geraet, fill=gray!12},
+  switch/.style = {geraet, fill=green!10, minimum width=20mm},
+  router/.style = {draw, thick, circle, fill=orange!15, align=center, font=\footnotesize, minimum size=11mm},
+  wolke/.style  = {draw, thick, cloud, cloud puffs=11, aspect=2, fill=gray!5, align=center, font=\footnotesize},
+  link/.style   = {thick},
+  funk/.style   = {thick, dashed},
+  netz/.style   = {draw, dashed, rounded corners=3pt, inner sep=3mm, gray},
+  adr/.style    = {font=\scriptsize\ttfamily, text=black!70},
+}
+
+\lstdefinelanguage{klartext}{}
+\lstdefinestyle{konsole}{
+    style=codestyle,
+    language=klartext,
+    numbers=none,
+    backgroundcolor=\color{black!5}
+}
+
+\hypersetup
+{
+pdftitle = {Mitschrift\_KSN\_2\_Geilevideossos},
+pdfsubject = {Mitschrift Kommunikationssysteme und -netze},
+pdfauthor = {Geilevideossos},
+colorlinks = {true}
+}
+
+%keine Einrückungen nach neuen Absätzen
+\setlength\parindent{0pt}
+
+\begin{document}
+
+\sloppy
+
+\begin{center}
+        \begin{minipage}{0.1\textwidth} % Linker Bereich für das Bild
+            \makebox[\textwidth][l]{\includegraphics[width=1.4\textwidth]{schul_logo.png}}
+        \end{minipage}%
+        \hfill
+        \begin{minipage}{0.9\textwidth} % Rechter Bereich für den Titeltext
+            \centering
+            \textbf{\normalsize Höhere Technische Lehranstalt \\
+            \normalsize Höhere Abteilung für Elektronik}
+        \end{minipage}
+\end{center}
+
+\begin{center}
+\textbf{\Huge Mitschrift KSN 2} \\[1em]
+            \textbf{\large Übertragungssysteme, Fourier-Analyse, Bandbreite und Rauschen} \\[0.5em]
+\end{center}
+
+\textbf{Informationen:}
+
+\begin{itemize}
+\item Fach: Kommunikationssysteme und -netze (KSN)
+\item Klasse: 4A
+\item Mitschrift Nr.: 2
+\item Datum: 08.10.2026
+\item Thema: zeitinvariante und lineare Übertragungssysteme, Fourier-Analyse, Harmonische und Oberschwingungen, Übung \glqq Rechteck-Fourier\grqq, Bandbreite, Rauschen und SNR
+\item Lehrperson: Lehrperson
+\item Aufnahme: \textbf{keine Aufnahme.} Quellen sind die Wiederholung am Anfang von Einheit~3 (Aufnahme \texttt{ksn\_3}) und die Folien, die zwischen Einheit~1 und Einheit~3 liegen. Was in der Wiederholung vorkam, steht ohne Markierung. Alles, was nur von den Folien stammt, ist mit \nurfolie{} markiert.
+\item Quellen: \texttt{Input-Slides/\allowbreak{}KSN1\_\allowbreak{}4\_\allowbreak{}Übertragungssysteme.pdf} (Folie 1 bis 12) und \texttt{Input-Slides/\allowbreak{}KSN1\_\allowbreak{}4\_\allowbreak{}Signale.pdf} (Folie 25 bis 46; Folie 1 bis 24 sind dieselben wie in Mitschrift~1), Transkript \texttt{Traskkripte/\allowbreak{}ksn\_3.txt} (Wiederholung)
+\end{itemize}
+
+\begin{schwerpunkte}
+\begin{itemize}
+    \item Gewichtung im Unterricht unbekannt (keine Aufnahme).
+    \item In der Wiederholung (Einheit~3) abgefragt: zeitinvariant und zeitvariant, linear und nichtlinear mit Beispielen.
+    \item Übung \glqq Rechteck-Fourier\grqq{} in Excel (Abgabe in Moodle).
+\end{itemize}
+\end{schwerpunkte}
+
+\subsection*{Testhinweise dieser Einheit}
+Ohne Aufnahme sind keine Testhinweise bekannt.
+
+%=====================================================================
+\section{Zeitinvariante und zeitvariante Übertragungssysteme}
+
+\begin{itemize}
+    \item \textbf{Zeitinvariant:} Das System verändert seine Eigenschaften nicht mit der Zeit. Lege ich etwas an, kommt etwas heraus; mache ich es zu einem anderen Zeitpunkt, kommt um dieselbe Zeit verschoben das Gleiche heraus: aus $s_e(t-\tau)$ wird $s_a(t-\tau)$.
+    \item \textbf{Zeitvariant:} Das System ändert seine Eigenschaften über die Zeit.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Beispiele aus der Wiederholung und von den Folien (Übertragungssysteme, Folie 5 und 6)}
+\begin{tabularx}{\textwidth}{X X}
+\toprule
+\textbf{zeitinvariant} & \textbf{zeitvariant} \\
+\midrule
+ideales elektrisches Widerstandsnetzwerk & Störungen \\
+analoge Filter (z.\,B. RC-Tiefpass), digitale Filter & Kanal ändert sich: Distanz, Reflexionen, Abschattung \\
+Integratoren & dynamische, aktive bzw. adaptive Filter \\
+Verzögerungsglieder, Kanäle mit konstanten Eigenschaften \nurfolie & Rauschkanäle mit wechselndem Pegel \nurfolie \\
+\bottomrule
+\end{tabularx}
+\label{tab:zeitvariant}
+\end{table}
+
+In der Wiederholung zum Widerstandsnetzwerk: Sind Kapazitäten drin, die sich aufgeladen haben können, hängt das Ergebnis auch davon ab, was vorher passiert ist. \ergaenzung{Ein geladener Kondensator ist ein Anfangszustand; das System bleibt zeitinvariant, solange sich seine Bauteile nicht mit der Zeit ändern.}
+
+%=====================================================================
+\section{Lineare und nichtlineare Übertragungssysteme}
+
+\subsection{Linear}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[sys/.style={draw, thick, minimum width=16mm, minimum height=7mm}, pf/.style={-{Stealth}, thick}]
+    \matrix[row sep=3mm, column sep=10mm] {
+        \node (e1) {$s_{e,1}(t)$}; & \node[sys] (s1) {System}; & \node (a1) {$s_{a,1}(t)$}; \\
+        \node (e2) {$a\cdot s_{e,1}(t)$}; & \node[sys] (s2) {System}; & \node (a2) {$a\cdot s_{a,1}(t)$}; \\
+        \node (e3) {$a\cdot s_{e,1}(t) + b\cdot s_{e,2}(t)$}; & \node[sys] (s3) {System}; & \node (a3) {$a\cdot s_{a,1}(t) + b\cdot s_{a,2}(t)$}; \\
+    };
+    \foreach \i in {1,...,3} {\draw[pf] (e\i) -- (s\i); \draw[pf] (s\i) -- (a\i);}
+\end{tikzpicture}
+\caption{Lineares System: Ein Faktor am Eingang kommt als derselbe Faktor am Ausgang an, eine Überlagerung am Eingang als dieselbe Überlagerung am Ausgang (nachgezeichnet nach Übertragungssysteme, Folie 8 bis 11)}
+\label{fig:linear}
+\end{figure}
+
+\begin{itemize}
+    \item Legt man zwei Signale einzeln an, kommen zwei entsprechende Ausgangssignale heraus. Addiert man sie vor dem System, kommt dasselbe heraus, wie wenn man sie einzeln überträgt und am Ausgang addiert.
+    \item \textbf{Das Ausgangssignal enthält die gleichen Frequenzen wie das Eingangssignal.} In der Wiederholung: Additives Mischen in einem linearen Übertragungssystem liefert am Ausgang wieder die gleichen Frequenzen.
+    \item Das Prinzip ist aus der 1. Klasse bekannt (Gleichspannungsnetzwerke). \unklar{die Erklärung zu linear und zum Bezug auf die 1. Klasse ist im Transkript nur bruchstückhaft}
+\end{itemize}
+
+\subsection{Nichtlinear}
+
+\begin{itemize}
+    \item Nichtlinear heißt: \textbf{Das Ausgangssignal hat auf einmal andere Frequenzen}, die im Eingangssignal nicht vorkommen.
+    \item Zusätzliche Frequenzen sind z.\,B. ganzzahlige Vielfache der Eingangsfrequenz, die \textbf{Oberfrequenzen} $f_n = n\cdot f$ ($n = 1, 2, 3, \ldots$; $f$ in \unit{\hertz}).
+    \item Beispiel aus der Wiederholung: Die Übertragungskennlinie eines \textbf{Transistors} ist keine Gerade, der Transistor ist damit nichtlinear.
+    \item Weitere Beispiele aus der Wiederholung, wo sich Frequenzen verändern: multiplikatives Mischen, Frequenzmodulation. Die Fourier-Reihe ist dagegen keine Übertragungsstrecke.
+\end{itemize}
+
+Klirrfaktor und Oberwellen folgen in Mitschrift~3.
+
+%=====================================================================
+\section{Fourier-Analyse}
+
+\nurfolie{} \textbf{Jedes periodische Signal lässt sich in eine (theoretisch unendliche) Summe von Sinus- und Kosinusschwingungen zerlegen.} Diese Zerlegung heißt Fourier-Analyse, sie liefert das \textbf{Spektrum} des Signals.
+
+\begin{formelbox}{Fourier-Reihe des Rechtecksignals (Signale, Folie 29)}
+    \[
+        s(t) = \frac{\hat{s}}{2} + \frac{2\hat{s}}{\pi}\left(\sin\omega_0 t + \frac{1}{3}\sin 3\omega_0 t + \frac{1}{5}\sin 5\omega_0 t + \ldots\right)
+    \]
+    \begin{groessen}
+        \groesse{\hat{s}}{Höhe des Rechtecks}{\volt}
+        \groesse{\hat{s}/2}{Gleichanteil}{\volt}
+        \groesse{\omega_0}{Kreisfrequenz der Grundschwingung}{\radian\per\second}
+    \end{groessen}
+    \smallskip
+    \footnotesize Die Kosinusanteile sind null. Den Gleichanteil gibt es, weil das Rechteck nicht symmetrisch zur Nulllinie ist (Folie 31).
+\end{formelbox}
+
+In Einheit~3 wurde die Fourier-Analyse als bekannt vorausgesetzt, z.\,B. ein Tiefpass in der Fourier-Analyse betrachtet, bei dem nur die ersten Frequenzanteile übrig bleiben und Überschwingungen sichtbar werden. \unklar{der genaue Zusammenhang ist im Transkript nicht verständlich}
+
+\subsection{Harmonische und Oberschwingung}
+
+\nurfolie{} Die Zählweise ist unterschiedlich: Die Grundschwingung ist die \textbf{1. Harmonische}. \textbf{Die $n$-te Harmonische ist die $(n-1)$-te Oberschwingung} (Folie 30).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l c c c c}
+\toprule
+\textbf{Frequenz} & $f = \qty{50}{\hertz}$ & $2f = \qty{100}{\hertz}$ & $3f = \qty{150}{\hertz}$ & $4f = \qty{200}{\hertz}$ \\
+\midrule
+Harmonische & 1. & 2. & 3. & 4. \\
+Oberschwingung & Grundschwingung & 1. & 2. & 3. \\
+\bottomrule
+\end{tabular}
+\label{tab:harmonische}
+\end{table}
+
+\ergaenzung{Auf Folie 31, 39 und 40 heißt $3f$ \glqq 2. Harmonische\grqq{} und $9f$ \glqq 8. Harmonische\grqq. Nach der Tabelle von Folie 30 ist dort die Oberschwingung gemeint.}
+
+\subsection{Übung \glqq Rechteck-Fourier\grqq}
+
+\begin{aufgabe}{Rechteck-Fourier}
+    Darstellung eines Rechtecksignals durch Fouriersynthese in MS Excel, Abgabe in Moodle (Signale, Folie 32). Die Folie zeigt die Spalten $t$ und \glqq G+2.+4.+6.+8.\grqq.
+    \tcblower
+    Meine Abgabe liegt noch nicht in \texttt{Input-Aufgaben/}. Musterlösung: Lernzusammenfassung, Kapitel~4.
+\end{aufgabe}
+
+\nurfolie{} Die Werte der Folie ergeben sich aus Grundschwingung plus 2., 4., 6. und 8. Oberschwingung, ohne Vorfaktor und ohne Gleichanteil:
+\[
+    s(t) = \sin t + \tfrac{1}{3}\sin 3t + \tfrac{1}{5}\sin 5t + \tfrac{1}{7}\sin 7t + \tfrac{1}{9}\sin 9t
+\]
+Excel (Zeit in Spalte A): \texttt{=SIN(A2)+SIN(3*A2)/3+SIN(5*A2)/5+SIN(7*A2)/7+SIN(9*A2)/9}. Kontrolle: $s(0{,}1) = 0{,}473$ wie auf der Folie.
+
+%=====================================================================
+\section{Bandbreite}
+
+\nurfolie
+
+\begin{formelbox}{Bandbreite (Signale, Folie 34)}
+    \[
+        B = f_{OG} - f_{UG}
+    \]
+    \begin{groessen}
+        \groesse{B}{Bandbreite}{\hertz}
+        \groesse{f_{OG}}{obere Grenzfrequenz}{\hertz}
+        \groesse{f_{UG}}{untere Grenzfrequenz}{\hertz}
+    \end{groessen}
+\end{formelbox}
+
+\begin{beispiel}[Bandbreite des Fourier-Beispiels (Rechnung auf Folie 40)]
+    Grundfrequenz bei $T_0 = 2\pi\,\unit{\second}$: $f_0 = 1/T_0 = \qty{0.16}{\hertz}$. Höchste Teilschwingung $9 f_0 = \qty{1.43}{\hertz}$. \\
+    $B = \qty{1.43}{\hertz} - \qty{0.16}{\hertz} = \qty{1.27}{\hertz}$
+\end{beispiel}
+
+\textbf{Achtung (Folie 41):} Nur beim additiven Mischen darf man die Spektren der Eingangssignale einfach addieren (\qty{2}{\hertz} und \qty{5}{\hertz} additiv ergeben ein Spektrum mit genau \qty{2}{\hertz} und \qty{5}{\hertz}). Beim multiplikativen Mischen nicht $\rightarrow$ analoge Modulationsverfahren.
+
+%=====================================================================
+\section{Rauschen und SNR}
+
+\nurfolie
+
+\begin{itemize}
+    \item Rauschen entsteht zufällig, z.\,B. durch die thermische Bewegung von Elektronen in Bauelementen. Die Rauschamplituden sind über das gesamte Spektrum verteilt.
+    \item \textbf{AWGN} (Additive White Gaussian Noise, weißes Rauschen): konstante spektrale Rauschleistung, wird zum Signal addiert.
+\end{itemize}
+
+\begin{formelbox}{Rauschleistung und Signal-Rausch-Verhältnis (Signale, Folie 43 und 44)}
+    \[
+        N = P_N = z\cdot k\cdot T\cdot B \qquad\qquad \mathrm{SNR} = \frac{S}{N} = \frac{P_S}{P_N}
+    \]
+    \begin{groessen}
+        \groesse{N,\ P_N}{Rauschleistung (Noise)}{\watt}
+        \groesse{z}{Empfängerrauschzahl (typisch 2 bis 20)}{}
+        \groesse{k}{Boltzmann-Konstante, $\qty{1.38e-23}{\watt\second\per\kelvin}$}{\watt\second\per\kelvin}
+        \groesse{T}{Temperatur}{\kelvin}
+        \groesse{B}{Bandbreite}{\hertz}
+        \groesse{S,\ P_S}{Nutzleistung (Signal)}{\watt}
+        \groesse{\mathrm{SNR}}{Signal to Noise Ratio}{}
+    \end{groessen}
+\end{formelbox}
+
+%=====================================================================
+\section*{Nur auf den Folien, nicht besprochen}
+
+Ohne Aufnahme ist nicht bekannt, was davon im Unterricht vorkam. Die folgenden Folieninhalte wurden in der Wiederholung nicht erwähnt und sind hier nicht ausgearbeitet:
+\begin{itemize}
+    \item Allgemeine Fourier-Reihe mit den Koeffizienten $a_0$, $a_n$, $b_n$ (Signale, Folie 25)
+    \item Fourier-Summen und Linienspektrum des Rechtecks als Diagramme (Signale, Folie 27 und 28)
+    \item Video zur Fourier-Transformation (Signale, Folie 33)
+    \item Diskussion zu Bandbreiten im Alltag, \glqq think -- pair -- share\grqq{} (Signale, Folie 34)
+    \item Spektrum eines Blockflötentons, elektromagnetisches Spektrum, Lichtspektrum, Duden-Definitionen (Signale, Folie 35 bis 38)
+    \item Sinus mit überlagertem Rauschen als Diagramm (Signale, Folie 45)
+    \item Kombination der Übertragungsgesetze linearer Systeme (Übertragungssysteme, Folie 10)
+    \item Kombinationsfrequenzen $f = \pm n f_a \pm m f_b$ in nichtlinearen Systemen (Übertragungssysteme, Folie 12)
+\end{itemize}
+
+\section*{Offene Fragen}
+\nachfragenliste
+\noindent\textit{Keine offenen Fragen.}
+
+\end{document}

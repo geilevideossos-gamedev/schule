@@ -1,0 +1,473 @@
+\documentclass[10pt]{article}
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{fullpage}
+\usepackage[a4paper,top=20mm]{geometry}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{changepage}
+\usepackage{adjustbox}
+
+\usepackage[colorinlistoftodos,prependcaption,textsize=tiny]{todonotes}
+\usepackage{circuitikz}
+\usepackage{subcaption}
+
+\newcommand{\unsure}[1]{\todo[linecolor=red,backgroundcolor=red!25,bordercolor=red]{#1}}
+\newcommand{\change}[1]{\todo[linecolor=blue,backgroundcolor=blue!25,bordercolor=blue]{#1}}
+\newcommand{\info}[1]{\todo[linecolor=green,backgroundcolor=green!25,bordercolor=green]{#1}}
+
+\usepackage{listings}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    language=C++
+}
+
+\lstset{
+    style=codestyle,
+    literate={ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+             {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1
+             {ß}{{\ss}}1
+}
+
+%selbst --------------------------------------------------------------
+
+% Times New Roman für Text und Mathematik
+\usepackage{mathptmx} % Times für Text und Mathematik (robust, in TeX Live enthalten)
+
+%------
+\usepackage{xcolor}
+%------
+\usepackage{gensymb}
+%------
+\usepackage{graphicx} % Für \resizebox
+%------
+\usepackage{float}
+\usepackage{tikz}
+%------
+\usepackage{fancyhdr} % Für benutzerdefinierte Kopf- und Fußzeilen
+\usepackage{lastpage} % Für die Gesamtseitenanzahl
+
+\pagestyle{fancy}
+\fancyhf{} % Alle Standard-Kopf- und Fußzeilen löschen
+
+% Kopfzeile
+\renewcommand{\headrulewidth}{0.5pt} % Stärke der Linie
+\setlength{\headheight}{12pt}
+\lhead{Geilevideossos} % Text links
+\chead{KSN -- Lernzusammenfassung} % Text in der Mitte
+\rhead{Stand «TT.MM.JJJJ»} % Text rechts
+\setlength{\headsep}{0.8cm} % Abstand zwischen Kopfzeile und Textkörper
+
+% Fußzeile
+\fancyfoot[C]{Seite \thepage{} von \pageref{LastPage}} % Seitenzahl und Gesamtzahl anzeigen
+\renewcommand{\footrulewidth}{0.5pt} % Dicke der Linie in der Fußzeile
+\setlength{\footskip}{0.7cm}  % Abstand zwischen Textkörper und Fußzeile
+
+%------
+\usepackage{siunitx}
+%------
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+%------
+\usepackage{enumitem}
+%------
+\renewcommand{\thefootnote}{\textcolor{orange}{\arabic{footnote}}} % Ändert die Farbe der Fußnotenzahl
+%------
+% Für Farbkästen in Angabe
+\usepackage{colortbl}
+\usepackage{placeins}
+
+\definecolor{lightblue}{RGB}{204, 239, 255}
+\definecolor{lightred}{RGB}{255, 102, 102}
+\definecolor{beispielgelb}{RGB}{255, 244, 204}
+%----------------------------------------------------------------
+\usepackage{xurl}
+%----------------------------------------------------------------
+
+% Befehl für klar markierte Beispiel-/Platzhalterwerte
+\newcommand{\bsp}[1]{\textcolor{red!70!black}{\textit{#1}}}
+
+% Mitschrift und Lernzusammenfassung (gleich in KSN und KSN) -------
+\usepackage{amssymb}
+\usepackage{tabularx}
+\usepackage[most]{tcolorbox}
+\sisetup{locale = DE, per-mode = symbol}
+\pgfplotsset{/pgf/number format/.cd, use comma, 1000 sep={}}
+\graphicspath{{images/}{../Vorlage/images/}{../Input-Slides/}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\definecolor{testfarbe}{RGB}{190, 30, 45}
+\definecolor{formelfarbe}{RGB}{0, 122, 61}
+\definecolor{beispielfarbe}{RGB}{0, 84, 147}
+\definecolor{ergaenzungfarbe}{RGB}{110, 110, 110}
+\definecolor{nachfragenfarbe}{RGB}{204, 85, 0}
+
+\tcbset{
+    msbox/.style={enhanced, breakable, boxrule=0.6pt, arc=1.5mm,
+        left=2mm, right=2mm, top=1mm, bottom=1mm,
+        fonttitle=\bfseries\small, before skip=0.6em, after skip=0.6em}
+}
+\newtcolorbox{testhinweisbox}{msbox, colback=testfarbe!7, colframe=testfarbe, title={Testhinweis}}
+\newtcolorbox{formelbox}[1]{msbox, colback=formelfarbe!5, colframe=formelfarbe, title={Formel: #1}}
+\newtcolorbox{beispiel}[1][Beispiel]{msbox, colback=beispielfarbe!4, colframe=beispielfarbe, title={#1}}
+\newtcolorbox{aufgabe}[1]{msbox, colback=white, colframe=beispielfarbe, colbacklower=beispielfarbe!4,
+    title={Aufgabe: #1}, segmentation style={dashed}}
+\newtcolorbox{schwerpunkte}{msbox, colback=ergaenzungfarbe!5, colframe=ergaenzungfarbe, title={Schwerpunkte der Einheit}}
+
+\makeatletter
+\newcommand{\testhinweis}[2][]{%
+    \begin{testhinweisbox}#2\end{testhinweisbox}%
+    \addcontentsline{thw}{hinweiseintrag}{\ifx\relax#1\relax #2\else #1\fi}}
+\newcommand{\nachfragen}[1]{%
+    \textcolor{nachfragenfarbe}{\textbf{[Nachfragen:]} #1}%
+    \addcontentsline{nfr}{hinweiseintrag}{#1}}
+\newcommand{\l@hinweiseintrag}[2]{%
+    \par\noindent\hangindent=1.2em\makebox[1.2em][l]{\textbullet}#1\nobreak\dotfill\nobreak\,S.\,#2\par}
+\newcommand{\testhinweisliste}{{\setlength{\parskip}{2pt}\@starttoc{thw}}}
+\newcommand{\nachfragenliste}{{\setlength{\parskip}{2pt}\@starttoc{nfr}}}
+\makeatother
+
+\newcommand{\ergaenzung}[1]{\textcolor{ergaenzungfarbe}{\textbf{Ergänzung:} \textit{#1}}}
+\newcommand{\unklar}[1]{\textcolor{nachfragenfarbe}{[unklar: \textit{#1}]}}
+\newcommand{\nurfolie}{\textcolor{ergaenzungfarbe}{\footnotesize[nur Folie, Gewichtung unbekannt]}}
+\newcommand{\richtig}{\textcolor{formelfarbe}{\textbf{RICHTIG}}}
+\newcommand{\teilweise}{\textcolor{nachfragenfarbe}{\textbf{TEILWEISE}}}
+\newcommand{\falsch}{\textcolor{testfarbe}{\textbf{FALSCH}}}
+
+\newenvironment{groessen}{\par\smallskip\small mit\par\begin{tabular}{@{\hspace{1em}}l@{\quad}l@{\quad}l@{}}}{\end{tabular}\par}
+\newcommand{\groesse}[3]{$#1$ & #2 & \ifx\relax#3\relax --\else\unit{#3}\fi \\}
+
+\newlist{checkliste}{itemize}{1}
+\setlist[checkliste]{label=$\square$, itemsep=1pt}
+
+% KSN: Tabellen, Netzwerkskizzen, Konsole ----------------------------
+\usepackage{multirow}
+\usetikzlibrary{arrows.meta, calc, positioning, fit, backgrounds, shapes.symbols}
+
+\tikzset{
+  geraet/.style = {draw, thick, rounded corners=2pt, align=center, font=\footnotesize,
+      minimum height=8mm, minimum width=14mm},
+  pc/.style     = {geraet, fill=blue!6},
+  server/.style = {geraet, fill=gray!12},
+  switch/.style = {geraet, fill=green!10, minimum width=20mm},
+  router/.style = {draw, thick, circle, fill=orange!15, align=center, font=\footnotesize, minimum size=11mm},
+  wolke/.style  = {draw, thick, cloud, cloud puffs=11, aspect=2, fill=gray!5, align=center, font=\footnotesize},
+  link/.style   = {thick},
+  funk/.style   = {thick, dashed},
+  netz/.style   = {draw, dashed, rounded corners=3pt, inner sep=3mm, gray},
+  adr/.style    = {font=\scriptsize\ttfamily, text=black!70},
+}
+
+\lstdefinelanguage{klartext}{}
+\lstdefinestyle{konsole}{
+    style=codestyle,
+    language=klartext,
+    numbers=none,
+    backgroundcolor=\color{black!5}
+}
+
+\hypersetup
+{
+pdftitle = {Lernzusammenfassung\_KSN\_Geilevideossos},
+pdfsubject = {Lernzusammenfassung Kommunikationssysteme und -netze},
+pdfauthor = {Geilevideossos},
+colorlinks = {true}
+}
+
+%keine Einrückungen nach neuen Absätzen
+\setlength\parindent{0pt}
+
+\begin{document}
+
+\begin{center}
+        \begin{minipage}{0.1\textwidth} % Linker Bereich für das Bild
+            \makebox[\textwidth][l]{\includegraphics[width=1.4\textwidth]{schul_logo.png}}
+        \end{minipage}%
+        \hfill
+        \begin{minipage}{0.9\textwidth} % Rechter Bereich für den Titeltext
+            \centering
+            \textbf{\normalsize Höhere Technische Lehranstalt \\
+            \normalsize Höhere Abteilung für Elektronik}
+        \end{minipage}
+\end{center}
+
+\begin{center}
+\text{} \\[1em]
+\textbf{\Huge Lernzusammenfassung} \\[1.5em]
+            \textbf{\large Kommunikationssysteme und -netze (KSN)} \\[0.5em]
+            \normalsize «Stoffgebiet, z.\,B. Schichtenmodelle, Ethernet, IP-Adressierung» \\[0.5em]
+\end{center}
+
+\text{}
+
+\textbf{Informationen:}
+
+\begin{itemize}
+\item Fach: Kommunikationssysteme und -netze (KSN)
+\item Klasse: 4A
+\item Lehrperson: «Titel Nachname Vorname»
+\item Stand: «TT.MM.JJJJ»
+\item Enthält: Mitschrift «1» bis «N» («TT.MM.» bis «TT.MM.»)
+\item Ziel: «1. Test am TT.MM.JJJJ»
+\end{itemize}
+
+\vspace{1cm}
+
+\begin{tcolorbox}[msbox, colback=white, colframe=beispielfarbe, title={Kennzeichnung und Lernweg}]
+    \small
+    \begin{itemize}
+        \item Rote Box \glqq Testhinweis\grqq: das hat die Lehrperson zum Test gesagt.
+        \item \ergaenzung{grau-kursiv}: stammt nicht aus dem Unterricht.
+        \item \textcolor{nachfragenfarbe}{\textbf{[Nachfragen:]} orange}: Unterricht und Fachliteratur widersprechen sich oder etwas ist offen. Alle Fragen stehen gesammelt in Kapitel~\ref{sec:testhinweise}.
+        \item \unklar{orange-kursiv}: im Transkript nicht verständlich, nicht erfunden.
+        \item \nurfolie: stammt nur von den Folien einer Einheit ohne Aufnahme; ob und wie lange es besprochen wurde, ist unbekannt.
+        \item Arbeitsblätter: meine Antworten sind mit \richtig, \teilweise{} oder \falsch{} bewertet.
+        \item Lernweg: Kapitel 1 (großes Bild) $\rightarrow$ Kapitel 2 (Details) $\rightarrow$ Kapitel 4 (üben) $\rightarrow$ Kapitel 3 ganz zum Schluss auswendig lernen.
+    \end{itemize}
+\end{tcolorbox}
+
+\newpage
+\tableofcontents
+\newpage
+
+\setcounter{section}{-1}
+
+\section{Testhinweise}
+\label{sec:testhinweise}
+
+\subsection{Was die Lehrperson zum Test gesagt hat}
+
+\begin{itemize}
+    \item \textbf{Termin und Stoff:} «Datum, Stoffumfang, erlaubte Hilfsmittel (Taschenrechner, Formelsammlung)»
+    \item \textbf{Aufgabenformat:} «z.\,B. Schichten zuordnen, Subnetz berechnen, Netzwerk skizzieren»
+    \item \textbf{Antwortstil:} «z.\,B. Fachbegriffe verwenden, Rechenweg zeigen, Adressen in die Skizze schreiben»
+\end{itemize}
+
+\subsection{Testhinweise in dieser Zusammenfassung}
+\testhinweisliste
+
+\subsection{Nachfragen, ob testrelevant}
+% Alle Punkte aus "Nur auf den Folien, nicht besprochen" der Mitschriften, eine Zeile pro Punkt.
+\begin{itemize}
+    \item «Thema» (Mitschrift «N», Folie «N»)
+\end{itemize}
+
+\subsection{Offene Fragen an die Lehrperson}
+\nachfragenliste
+
+\section{Struktur: das große Bild}
+
+\subsection{Überblick}
+
+«Wie die Themen zusammenhängen, in zwei bis drei Sätzen.»
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=8mm and 12mm]
+    \node[switch] (sw) {Switch};
+    \node[pc, below left=of sw] (pc1) {PC 1};
+    \node[pc, below right=of sw] (pc2) {PC 2};
+    \node[router, right=18mm of sw] (r) {R1};
+    \node[wolke, right=14mm of r] (inet) {Internet};
+    \node[adr, below=0mm of pc1] {«192.168.1.10/24»};
+    \node[adr, below=0mm of pc2] {«192.168.1.11/24»};
+    \node[adr, above=0mm of r] {«192.168.1.1»};
+    \draw[link] (pc1) |- (sw);
+    \draw[link] (pc2) |- (sw);
+    \draw[link] (sw) -- (r);
+    \draw[link] (r) -- (inet);
+    \begin{scope}[on background layer]
+        \node[netz, fit=(sw)(pc1)(pc2), inner ysep=6mm,
+            label={[adr]above left:«LAN 192.168.1.0/24»}] {};
+    \end{scope}
+\end{tikzpicture}
+\caption{«Netz als Landkarte: welche Geräte auf welcher Schicht arbeiten»}
+\label{fig:landkarte}
+\end{figure}
+
+\subsection{Zusammenhänge}
+
+\begin{itemize}
+    \item «Zusammenhang, z.\,B. Switch arbeitet auf Schicht 2 mit MAC-Adressen, Router auf Schicht 3 mit IP-Adressen»
+    \item «Zusammenhang»
+\end{itemize}
+
+\subsection{Lösungsschemata}
+
+\textbf{«Schema: Subnetz zu einer IP-Adresse bestimmen»}
+\begin{enumerate}
+    \item «Präfixlänge in die Subnetzmaske umrechnen»
+    \item «Netzadresse: IP-Adresse UND Subnetzmaske»
+    \item «Broadcast-Adresse und Anzahl nutzbarer Hosts $2^{32-n}-2$ angeben»
+\end{enumerate}
+
+% Reihenfolge und Umfang wie in den Mitschriften: was die Lehrperson betont oder lange erklärt hat, steht vorne und ausführlich.
+\section{Themen im Detail}
+
+\subsection{«Thema»}
+
+\textit{Quelle: Mitschrift «N» vom «TT.MM.JJJJ»}
+
+«Inhalt in eigenen Worten.» \ergaenzung{«Erklärung aus der Fachliteratur, nicht aus dem Unterricht»}
+
+«Aussage aus dem Unterricht.» \nachfragen{«Unterricht sagt X, Fachliteratur sagt Y»}
+
+\testhinweis{«Hinweis der Lehrperson zu diesem Thema.»}
+
+\begin{formelbox}{«Übertragungszeit»}
+    \[
+        t = \frac{L}{R}
+    \]
+    \begin{groessen}
+        \groesse{t}{Übertragungszeit}{\second}
+        \groesse{L}{Datenmenge}{\bit}
+        \groesse{R}{Datenrate}{\bit\per\second}
+    \end{groessen}
+\end{formelbox}
+
+\begin{beispiel}[Beispiel: «Titel»]
+    «Angabe:» $L = \qty{12000}{\bit}$, $R = \qty{100}{\mega\bit\per\second}$ \\
+    «Lösung:» $t = L / R = \qty{12000}{\bit} / \qty{100}{\mega\bit\per\second} = \qty{120}{\micro\second}$
+\end{beispiel}
+
+\begin{table}[H]
+\centering
+\caption{«OSI-Modell und TCP/IP-Modell»}
+\begin{tabularx}{\textwidth}{c l l X l}
+\toprule
+\textbf{Nr.} & \textbf{OSI-Schicht} & \textbf{TCP/IP} & \textbf{Protokolle} & \textbf{PDU} \\
+\midrule
+7 & Anwendung    & \multirow{3}{*}{Anwendung} & «HTTP, DNS» & \multirow{3}{*}{Daten} \\
+6 & Darstellung  &                            & «TLS»       & \\
+5 & Sitzung      &                            & «»          & \\
+\midrule
+4 & Transport    & Transport                  & «TCP, UDP»  & Segment \\
+3 & Vermittlung  & Internet                   & «IP, ICMP»  & Paket \\
+\midrule
+2 & Sicherung    & \multirow{2}{*}{Netzzugang} & «Ethernet, WLAN» & Frame \\
+1 & Bitübertragung &                           & «»          & Bit \\
+\bottomrule
+\end{tabularx}
+\label{tab:schichten}
+\end{table}
+
+\section{Zum Auswendiglernen}
+
+\subsection{Formeln}
+
+\begin{table}[H]
+\centering
+\caption{Formeln mit Einheiten (nur Formeln, die im Unterricht verwendet wurden)}
+\begin{tabularx}{\textwidth}{>{$}l<{$} X l l}
+\toprule
+\textbf{Formel} & \textbf{Bedeutung} & \textbf{Einheiten} & \textbf{Quelle} \\
+\midrule
+t = L / R & Übertragungszeit & \unit{\second}, \unit{\bit}, \unit{\bit\per\second} & Unterricht \\
+N_\text{Hosts} = 2^{32-n} - 2 & nutzbare Hosts im IPv4-Subnetz & -- & «Ergänzung» \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Begriffe}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{>{\bfseries}l X}
+\toprule
+\textbf{Begriff} & \textbf{Bedeutung} \\
+\midrule
+Protokoll & «Regeln, nach denen zwei Kommunikationspartner Daten austauschen» \\
+«Begriff» & «Bedeutung» \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Abkürzungen}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{>{\bfseries}l X}
+\toprule
+\textbf{Kürzel} & \textbf{Bedeutung} \\
+\midrule
+OSI & Open Systems Interconnection \\
+«Kürzel» & «Bedeutung» \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Üben}
+
+\subsection{«Arbeitsblatt / Input-PDF» vom «TT.MM.» -- Musterlösung mit Check meiner Antworten}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l L{3.2cm} X L{3.2cm}}
+\toprule
+\textbf{Nr.} & \textbf{Aufgabe} & \textbf{Musterlösung mit Begründung} & \textbf{Meine Antwort} \\
+\midrule
+1 & «Aufgabe» & «Lösung, weil …» & \richtig \\
+2 & «Aufgabe» & «Lösung, weil …» & \teilweise: «was fehlt» \\
+3 & «Aufgabe» & «Lösung, weil …» & \falsch: «meine Antwort» \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Zusatzübungen im Testformat}
+
+\textit{Lösungen in Abschnitt~\ref{sec:loesungen}. Erst selbst probieren.}
+
+\begin{aufgabe}{Ü1 -- «Titel»}
+    «Aufgabenstellung im Stil des Tests.»
+\end{aufgabe}
+
+\begin{aufgabe}{Ü2 -- «Titel»}
+    «Aufgabenstellung im Stil des Tests.»
+\end{aufgabe}
+
+\subsection{Stolperfallen-Checkliste}
+
+\begin{checkliste}
+    \item «Bit und Byte verwechselt: \qty{1}{\byte} = \qty{8}{\bit}»
+    \item «Netz- und Broadcast-Adresse sind keine nutzbaren Hostadressen»
+\end{checkliste}
+
+\subsection{Lösungen}
+\label{sec:loesungen}
+
+\textbf{Ü1:} «Lösung mit Rechenweg und Einheiten»
+
+\textbf{Ü2:} «Lösung mit Rechenweg und Einheiten»
+
+\section{Update-Verlauf}
+
+\begin{itemize}
+    \item \textbf{«TT.MM.JJJJ»} (Mitschrift «N»): «neu: …», «ergänzt: …», «korrigiert: …»
+\end{itemize}
+
+\end{document}

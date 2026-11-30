@@ -1,0 +1,17 @@
+VS Code Aufnahme
+
+aufgabenstellung:
+
+2 LPC1768 
+
+Brord 1: in signal.bin  ist signal gen board dipsla out put text (testen)
+
+verbbundne v1 = an analog out erbunden mit (p18)  ud an Board 2 = (p17) in
+
+b1: periodisch signal , kann mit pot 2  zwischen 50hz und 500hz eingestlelt werden (p20) , 0 -3.3V volelr werte bereich /7relevant ?
+
+b2: auf borad 2 mein code (auer feherl auf borad 1) , üblegen von methde  mit der ich frequenz ermitteln kann 
+ möglichkeite umsetzen schreiben in reeadme.txt und weclhe abtastrate und warum (shen abtast teorem 500hz *2), welche fehler kann auf tretten auch da rein 
+ frequenz von b1 soll ermittel werden an b2 udn auf das display anzeigt werdn  bei b2 und  der wert am dispaly jedehalbesekunde updaten //graph? (nein kein grahp)
+
+ gedanken hier: (habs einfach aufs blat geschriben)

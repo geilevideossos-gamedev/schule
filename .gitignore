@@ -1,0 +1,13 @@
+Mitschreibprogramm/
+HTL 4/komplexe_Mitschirft_latex/Protokolle/
+Sound_recordings/
+*.mp3
+.pio/
+.vs/
+bin/
+obj/
+out/
+build/
+node_modules/
+__pycache__/
+.venv/

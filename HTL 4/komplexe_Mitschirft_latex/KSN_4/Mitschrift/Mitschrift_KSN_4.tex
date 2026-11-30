@@ -1,0 +1,565 @@
+\documentclass[10pt]{article}
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{fullpage}
+\usepackage[a4paper,top=20mm]{geometry}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{changepage}
+\usepackage{adjustbox}
+
+\usepackage[colorinlistoftodos,prependcaption,textsize=tiny]{todonotes}
+\usepackage{circuitikz}
+\usepackage{subcaption}
+
+\newcommand{\unsure}[1]{\todo[linecolor=red,backgroundcolor=red!25,bordercolor=red]{#1}}
+\newcommand{\change}[1]{\todo[linecolor=blue,backgroundcolor=blue!25,bordercolor=blue]{#1}}
+\newcommand{\info}[1]{\todo[linecolor=green,backgroundcolor=green!25,bordercolor=green]{#1}}
+
+\usepackage{listings}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    language=C++
+}
+
+\lstset{
+    style=codestyle,
+    literate={ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+             {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1
+             {ß}{{\ss}}1
+}
+
+%selbst --------------------------------------------------------------
+
+% Times New Roman für Text und Mathematik
+\usepackage{mathptmx} % Times für Text und Mathematik (robust, in TeX Live enthalten)
+
+%------
+\usepackage{xcolor}
+%------
+\usepackage{gensymb}
+%------
+\usepackage{graphicx} % Für \resizebox
+%------
+\usepackage{float}
+\usepackage{tikz}
+%------
+\usepackage{fancyhdr} % Für benutzerdefinierte Kopf- und Fußzeilen
+\usepackage{lastpage} % Für die Gesamtseitenanzahl
+
+\pagestyle{fancy}
+\fancyhf{} % Alle Standard-Kopf- und Fußzeilen löschen
+
+% Kopfzeile
+\renewcommand{\headrulewidth}{0.5pt} % Stärke der Linie
+\setlength{\headheight}{12pt}
+\lhead{Geilevideossos} % Text links
+\chead{KSN -- Mitschrift 4} % Text in der Mitte
+\rhead{22.10.2026} % Text rechts
+\setlength{\headsep}{0.8cm} % Abstand zwischen Kopfzeile und Textkörper
+
+% Fußzeile
+\fancyfoot[C]{Seite \thepage{} von \pageref{LastPage}} % Seitenzahl und Gesamtzahl anzeigen
+\renewcommand{\footrulewidth}{0.5pt} % Dicke der Linie in der Fußzeile
+\setlength{\footskip}{0.7cm}  % Abstand zwischen Textkörper und Fußzeile
+
+%------
+\usepackage{siunitx}
+%------
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+%------
+\usepackage{enumitem}
+%------
+\renewcommand{\thefootnote}{\textcolor{orange}{\arabic{footnote}}} % Ändert die Farbe der Fußnotenzahl
+%------
+% Für Farbkästen in Angabe
+\usepackage{colortbl}
+\usepackage{placeins}
+
+\definecolor{lightblue}{RGB}{204, 239, 255}
+\definecolor{lightred}{RGB}{255, 102, 102}
+\definecolor{beispielgelb}{RGB}{255, 244, 204}
+%----------------------------------------------------------------
+\usepackage{xurl}
+%----------------------------------------------------------------
+
+% Befehl für klar markierte Beispiel-/Platzhalterwerte
+\newcommand{\bsp}[1]{\textcolor{red!70!black}{\textit{#1}}}
+
+% Mitschrift und Lernzusammenfassung (gleich in KSN und KSN) -------
+\usepackage{amssymb}
+\usepackage{tabularx}
+\usepackage[most]{tcolorbox}
+\sisetup{locale = DE, per-mode = symbol}
+\pgfplotsset{/pgf/number format/.cd, use comma, 1000 sep={}}
+\graphicspath{{images/}{../Vorlage/images/}{../Input-Slides/}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\definecolor{testfarbe}{RGB}{190, 30, 45}
+\definecolor{formelfarbe}{RGB}{0, 122, 61}
+\definecolor{beispielfarbe}{RGB}{0, 84, 147}
+\definecolor{ergaenzungfarbe}{RGB}{110, 110, 110}
+\definecolor{nachfragenfarbe}{RGB}{204, 85, 0}
+
+\tcbset{
+    msbox/.style={enhanced, breakable, boxrule=0.6pt, arc=1.5mm,
+        left=2mm, right=2mm, top=1mm, bottom=1mm,
+        fonttitle=\bfseries\small, before skip=0.6em, after skip=0.6em}
+}
+\newtcolorbox{testhinweisbox}{msbox, colback=testfarbe!7, colframe=testfarbe, title={Testhinweis}}
+\newtcolorbox{formelbox}[1]{msbox, colback=formelfarbe!5, colframe=formelfarbe, title={Formel: #1}}
+\newtcolorbox{beispiel}[1][Beispiel]{msbox, colback=beispielfarbe!4, colframe=beispielfarbe, title={#1}}
+\newtcolorbox{aufgabe}[1]{msbox, colback=white, colframe=beispielfarbe, colbacklower=beispielfarbe!4,
+    title={Aufgabe: #1}, segmentation style={dashed}}
+\newtcolorbox{schwerpunkte}{msbox, colback=ergaenzungfarbe!5, colframe=ergaenzungfarbe, title={Schwerpunkte der Einheit}}
+
+\makeatletter
+\newcommand{\testhinweis}[2][]{%
+    \begin{testhinweisbox}#2\end{testhinweisbox}%
+    \addcontentsline{thw}{hinweiseintrag}{\ifx\relax#1\relax #2\else #1\fi}}
+\newcommand{\nachfragen}[1]{%
+    \textcolor{nachfragenfarbe}{\textbf{[Nachfragen:]} #1}%
+    \addcontentsline{nfr}{hinweiseintrag}{#1}}
+\newcommand{\l@hinweiseintrag}[2]{%
+    \par\noindent\hangindent=1.2em\makebox[1.2em][l]{\textbullet}#1\nobreak\dotfill\nobreak\,S.\,#2\par}
+\newcommand{\testhinweisliste}{{\setlength{\parskip}{2pt}\@starttoc{thw}}}
+\newcommand{\nachfragenliste}{{\setlength{\parskip}{2pt}\@starttoc{nfr}}}
+\makeatother
+
+\newcommand{\ergaenzung}[1]{\textcolor{ergaenzungfarbe}{\textbf{Ergänzung:} \textit{#1}}}
+\newcommand{\unklar}[1]{\textcolor{nachfragenfarbe}{[unklar: \textit{#1}]}}
+\newcommand{\nurfolie}{\textcolor{ergaenzungfarbe}{\footnotesize[nur Folie, Gewichtung unbekannt]}}
+\newcommand{\richtig}{\textcolor{formelfarbe}{\textbf{RICHTIG}}}
+\newcommand{\teilweise}{\textcolor{nachfragenfarbe}{\textbf{TEILWEISE}}}
+\newcommand{\falsch}{\textcolor{testfarbe}{\textbf{FALSCH}}}
+
+\newenvironment{groessen}{\par\smallskip\small mit\par\begin{tabular}{@{\hspace{1em}}l@{\quad}l@{\quad}l@{}}}{\end{tabular}\par}
+\newcommand{\groesse}[3]{$#1$ & #2 & \ifx\relax#3\relax --\else\unit{#3}\fi \\}
+
+\newlist{checkliste}{itemize}{1}
+\setlist[checkliste]{label=$\square$, itemsep=1pt}
+
+% KSN: Tabellen, Netzwerkskizzen, Konsole ----------------------------
+\usepackage{multirow}
+\usetikzlibrary{arrows.meta, calc, positioning, fit, backgrounds, shapes.symbols}
+
+\tikzset{
+  geraet/.style = {draw, thick, rounded corners=2pt, align=center, font=\footnotesize,
+      minimum height=8mm, minimum width=14mm},
+  pc/.style     = {geraet, fill=blue!6},
+  server/.style = {geraet, fill=gray!12},
+  switch/.style = {geraet, fill=green!10, minimum width=20mm},
+  router/.style = {draw, thick, circle, fill=orange!15, align=center, font=\footnotesize, minimum size=11mm},
+  wolke/.style  = {draw, thick, cloud, cloud puffs=11, aspect=2, fill=gray!5, align=center, font=\footnotesize},
+  link/.style   = {thick},
+  funk/.style   = {thick, dashed},
+  netz/.style   = {draw, dashed, rounded corners=3pt, inner sep=3mm, gray},
+  adr/.style    = {font=\scriptsize\ttfamily, text=black!70},
+}
+
+\lstdefinelanguage{klartext}{}
+\lstdefinestyle{konsole}{
+    style=codestyle,
+    language=klartext,
+    numbers=none,
+    backgroundcolor=\color{black!5}
+}
+
+\hypersetup
+{
+pdftitle = {Mitschrift\_KSN\_4\_Geilevideossos},
+pdfsubject = {Mitschrift Kommunikationssysteme und -netze},
+pdfauthor = {Geilevideossos},
+colorlinks = {true}
+}
+
+%keine Einrückungen nach neuen Absätzen
+\setlength\parindent{0pt}
+
+\begin{document}
+
+\sloppy
+
+\begin{center}
+        \begin{minipage}{0.1\textwidth} % Linker Bereich für das Bild
+            \makebox[\textwidth][l]{\includegraphics[width=1.4\textwidth]{schul_logo.png}}
+        \end{minipage}%
+        \hfill
+        \begin{minipage}{0.9\textwidth} % Rechter Bereich für den Titeltext
+            \centering
+            \textbf{\normalsize Höhere Technische Lehranstalt \\
+            \normalsize Höhere Abteilung für Elektronik}
+        \end{minipage}
+\end{center}
+
+\begin{center}
+\textbf{\Huge Mitschrift KSN 4} \\[1em]
+            \textbf{\large Kanalcodierung (ARQ, FEC), Quellcodierung, Entropie und Huffman-Codierung} \\[0.5em]
+\end{center}
+
+\textbf{Informationen:}
+
+\begin{itemize}
+\item Fach: Kommunikationssysteme und -netze (KSN)
+\item Klasse: 4A
+\item Mitschrift Nr.: 4
+\item Datum: 22.10.2026 (2 Unterrichtsstunden)
+\item Thema: Wiederholung dB und Codierklassen, Kanalcodierung mit ARQ und FEC, verlustfreie und verlustbehaftete Quellcodierung, Entropie und Informationsgehalt, Huffman-Codierung, Präfixfreiheit, Blockcode
+\item Lehrperson: Lehrperson
+\item Aufnahme: ja
+\item Quellen: Transkript \texttt{Traskkripte/\allowbreak{}ksn\_4.txt} (im Kopf steht 20.10.2026, richtig ist der 22.10.2026), Folien \texttt{KSN\_\allowbreak{}4\_\allowbreak{}Informationstheorie\_\allowbreak{}20261022.pdf}. Gespräche in der Klasse und Erkennungsfehler der Spracherkennung sind weggelassen.
+\end{itemize}
+
+\begin{schwerpunkte}
+\begin{itemize}
+    \item \textbf{Huffman-Codierung:} größter Teil der Einheit, Ablauf mehrmals erklärt, Präfixfreiheit als \glqq das Entscheidende\grqq.
+    \item \textbf{ARQ und FEC:} lange diskutiert, ausdrücklich mit technischer Begründung, wann man was einsetzt.
+    \item \textbf{Informationsgehalt und Entropie:} je seltener, desto mehr Information (Beispiel Schülerinnen an der Schule).
+    \item \textbf{Verlustbehaftete Quellcodierung:} Begriff und \glqq jederzeit ein Beispiel parat\grqq.
+    \item Kürzer: Wiederholung zu dB und Codierklassen, verlustfreie Verfahren, Blockcode.
+\end{itemize}
+\end{schwerpunkte}
+
+\subsection*{Testhinweise dieser Einheit}
+\testhinweisliste
+
+%=====================================================================
+\section{Wiederholung zu Beginn}
+
+\subsection{Warum Pegel in dB?}
+
+\begin{itemize}
+    \item Verstärkungen und Verhältnisse von Leistungen oder Spannungen lassen sich in dB \textbf{besser rechnen} und \textbf{besser darstellen}.
+    \item Logarithmische Darstellung, Klassiker: das \textbf{Bode-Diagramm}. Ausreißer erkennt man besser, und eine Potenzfunktion wird in doppelt logarithmischer Darstellung zu einer Geraden.
+    \item Kleinere Zahlen: Statt zu potenzieren, rechnet man im dB-Bereich linear.
+    \item Mehrere Verstärker hintereinander: Verstärkungen in dB einfach addieren, Dämpfungen subtrahieren.
+\end{itemize}
+
+\subsection{Codierklassen, Nachricht und Entropie}
+
+\begin{itemize}
+    \item \textbf{Ziel der Quellcodierung:} die gesamte Redundanz entfernen, sodass nur mehr Information in der Nachricht ist.
+    \item \textbf{Ziel der Kanalcodierung:} Antwort aus der Klasse \glqq damit der richtige Empfänger es bekommt\grqq. Das kann eine Anforderung sein, muss aber nicht: Ein Radiosender will, dass möglichst viele empfangen, und trotzdem findet Kanalcodierung statt. Wie übertragen wird (z.\,B. das Protokoll bei I$^2$C), ist ein Teil davon. \textbf{Im Kern fügt die Kanalcodierung wieder Redundanz hinzu, damit die Übermittlung sicher funktioniert.}
+    \item Nachricht ist alles, was man schickt, Information ist, was beim Empfänger einen Wissenszuwachs bewirkt, der Rest ist Redundanz. Transinformationsfluss ist die erfolgreiche Übertragung von Information pro Zeit.
+    \item \textbf{Entropie und Chaos:} Information und Chaos widersprechen sich nicht, perfekt komprimierte Information ist reines Chaos. Man kann sie nicht weiter verdichten und \textbf{nicht vorhersehen}: Egal wie die letzten \num{700000} Zeichen aussahen, man kann nichts darüber sagen, wie das nächste Bit aussieht.
+\end{itemize}
+
+\begin{beispiel}[Entropie im Binärsystem: 65 Zeichen]
+    Mit Bits kann man 2, 4, 8, 16, 32, 64 unterschiedliche Symbole codieren. Text mit \textbf{65 unterschiedlichen Zeichen} braucht ein zusätzliches Bit für das 65. Zeichen: 7 statt 6 Bit. Damit könnte man noch 63 weitere Symbole codieren, die man nicht verwendet. Man ist von der Entropie entfernt und hat Redundanz. \\
+    Solange man im Binärsystem ist (mit gleich langen Codes), erreicht man Entropie nur bei $2^n$ unterschiedlichen Symbolen.
+\end{beispiel}
+
+\testhinweis[Wiederholungsfragen: Warum dB, Ziel von Quell- und Kanalcodierung, Entropie]{Zu Stundenbeginn abgefragt: Warum rechnet und zeichnet man in dB? Was ist das Ziel der Quellcodierung (Redundanz entfernen) und der Kanalcodierung (Redundanz hinzufügen)? Warum ist perfekt komprimierte Information Chaos (nicht vorhersagbar)?}
+
+%=====================================================================
+\section{Kanalcodierung: Daten sicher übertragen}
+
+\subsection{Kanalcodierung in der Sprache}
+
+Die Konzepte der technischen Nachrichtenübertragung, die man auf Bit-Ebene umsetzt, findet man auch in der normalen Sprache:
+\begin{itemize}
+    \item \textbf{Kryptographie:} Wer eine Sprache nicht beherrscht, kann zuhören und das Gespräch trotzdem nicht entschlüsseln, weil Codewörter und Grammatik unbekannt sind.
+    \item \textbf{Grammatik als Kanalcodierung:} Weil ihr die Grammatik kennt, könnt ihr das Gesagte plausibilisieren. Wird es hinten in der Klasse zu laut und passt etwas nicht mehr zusammen, merkt man das. Das ist schon ein gewisses Maß an Kanalcodierung.
+\end{itemize}
+
+Technische Verfahren der Kanalcodierung: \textbf{ARQ} (Automatic Repeat Request), \textbf{FEC} (Forward Error Correction) und \textbf{hybride Verfahren} (Kombination aus beiden). In der Praxis sind die Systeme im Normalfall hybrid, und welche Methode man wählt, richtet sich nach dem System.
+
+\subsection{ARQ -- Automatic Repeat Request}
+
+\begin{itemize}
+    \item Das Signal ist durch einen \textbf{fehlererkennenden Code} geschützt. Erkennt der Empfänger einen Fehler, fordert er die \textbf{Wiederholung} des Datenblocks an.
+    \item Im Unterricht: Nicht der Lehrer fragt \glqq Habt ihr das verstanden?\grqq, sondern umgekehrt: \textbf{Der Empfänger stellt fest, dass er etwas nicht verstanden hat, und fragt nach.} Wer bittet, die Stunde zu wiederholen, weil er sie nicht verstanden hat, macht ARQ.
+    \item Sinnvoll, wenn der Empfänger prüfen kann, ob die Nachricht korrekt angekommen ist: im einfachsten Fall mit einem \textbf{Parity-Bit}, bei größeren Datenmengen z.\,B. mit einer CRC-Prüfsumme.
+    \item Stimmt die Parität nicht, löscht der Empfänger den Eingangspuffer und fragt neu an. Im schlimmsten Fall geht das endlos weiter (schlecht designtes System). Beispiel: Eine \qty{50}{GB} große, CRC-geschützte Installationsdatei über eine sehr schlechte Verbindung; dass irgendwo ein Bit umfällt, ist so wahrscheinlich, dass man es wohl endlos probiert.
+\end{itemize}
+
+\subsection{FEC -- Forward Error Correction}
+
+\begin{itemize}
+    \item Man überträgt \textbf{zusätzliche Information}, damit der Empfänger einen Übertragungsfehler \textbf{selbst korrigieren} kann: fehlerkorrigierende Codes mit erhöhter Redundanz in der gesamten Übertragung.
+    \item Beispiel Satellit: Ein weit entfernter Satellit kann nicht zurückfragen, weil es viel zu lange dauern würde. Die Fehler müssen beim Empfänger korrigiert werden, z.\,B. mit dem \textbf{Hamming-Code}. \unklar{die Erklärung zum Hamming-Code ist nur bruchstückhaft zu hören (Prüfbits in Zweierpotenz-Abständen)}
+    \item Ein Parity-Bit allein erkennt einen Fehler, korrigiert ihn aber nicht. \textbf{Das ist keine Forward Error Correction.}
+\end{itemize}
+
+\textbf{Übung im Kopf, ohne Rechner und Internet:} Wie würdet ihr FEC in Pseudocode umsetzen?
+\begin{itemize}
+    \item Nachricht zweimal schicken: Die Zahl 7953 soll übertragen werden, beim Empfänger kommen 7953 und 7853 an. Man sieht, \textbf{dass} ein Fehler da ist, aber nicht, welche Kopie stimmt. Mit einem Parity-Bit pro Kopie wüsste man, welche falsch ist.
+    \item Nachricht zehnmal schicken und schauen, welche Bits nicht zusammenpassen (Mehrheit): \textbf{sehr ineffizient}. Es gibt aber wirklich Systeme, deren Kanalcodierung ein extremes Vielfaches der Information an Redundanz hinzufügt. Beispiel: Seit den 1960er-Jahren wird versucht, Funkwellen an der Mondoberfläche zu reflektieren und wieder zu empfangen; darin stecken über \qty{90}{\percent} Redundanz.
+    \item Über verschiedene Medien schicken (z.\,B. Brief und Post): eher Kanalredundanz, weil es unterschiedliche Übertragungskanäle sind.
+    \item Redundante Sensoren (wie in Einheit~3): im Hobby-Tauchgerät drei Sauerstoffsensoren, in kommerziellen Systemen fünf.
+    \item Handshake: Der Empfänger schickt die Nachricht zurück, der Sender prüft sie und sendet bei Fehlern neu. Das kostet zusätzlich.
+\end{itemize}
+
+\subsection{Wann ARQ, wann FEC?}
+
+Verlangt war ausdrücklich eine \textbf{technische Begründung}, keine Anwendung: \glqq Schnell und unkompliziert ist kein Begriff.\grqq
+
+\textbf{ARQ} setzt man ein, wenn der Übertragungskanal \textbf{sehr störfrei} ist:
+\begin{itemize}
+    \item Die Nachrichten kommen eigentlich immer korrekt an. Hat eine von \num{100000} einen Fehler, merkt man das und schickt sie noch einmal. Das ist das Optimum für ARQ.
+    \item Gegenbeispiel: Pakete mit \qty{8}{bit}, aber statistisch kippt jedes fünfte Bit. Dann wird sehr oft wiederholt, bis ein einziges Paket durchkommt.
+    \item Es hängt auch davon ab, wie lang das Paket ist, das jeweils geprüft wird, und wie groß die Fehlerwahrscheinlichkeit pro Paket ist.
+    \item \textbf{Vorteil: geringe Redundanz.} Im Paket steckt vor allem Information, Redundanz kommt nur dazu, wenn sie gebraucht wird.
+    \item \textbf{Nachteil:} Bei schlechten Übertragungsbedingungen steigt die Redundanz massiv, der Datendurchsatz sinkt, und irgendwann bekommt man nicht mehr genug Daten über den Kanal.
+\end{itemize}
+
+\textbf{FEC} für Kanäle mit mehr bzw. bekannten Störungen:
+\begin{itemize}
+    \item Rechenbeispiel aus dem Unterricht: Ein Paket mit \qty{64}{bit} enthält nur \qty{40}{bit} Information, der Rest ist Redundanz zur Fehlerkorrektur. Fallen 4 Bit um, kann man die Information trotzdem korrekt herausholen. Bei fehlerkorrigierenden Codes gibt es \textbf{ein Maß an Fehlern, das man korrigieren kann, und ein Maß, das man sicher erkennen kann}.
+    \item Bei höherer Bitfehlerwahrscheinlichkeit schon beim Senden vorbeugen, damit ein einzelnes umgefallenes Bit die Information nicht wertlos macht: kleinere Datenpakete, mehr Redundanz. Ob das passt, hängt davon ab, wie oft man aktuelle Daten braucht. Beispiel: Eine hochauflösende Kamera filmt einen Berg, der langsam auseinanderbricht. Ein scharfes Bild pro Tag reicht, es ist aber ein großes Datenpaket in voller Auflösung.
+    \item \textbf{Vorteil: kein Rückkanal nötig}, FEC funktioniert auch bei \textbf{Simplex}. Beispiel Satellitenfernsehen: Sonst bräuchte jeder auf dem Hausdach eine Sendeanlage, die stark genug für den Satelliten ist. Ergänzung aus der Klasse, bestätigt: Bei Millionen Empfängern hätte jeder irgendwann einen Fehler, die Wiederholungsanfragen an den Satelliten würden unüberschaubar. Satelliten-Internet gab es historisch auch mit Download über Satellit und Upload über Kabel.
+    \item \textbf{Vorteil: konstanter Datendurchsatz.} Zu jeder Information wird ein festes Paket Redundanz dazugegeben und nach dem Motto \glqq friss oder stirb\grqq{} gesendet.
+    \item \textbf{Nachteile:} Ohne Störungen schickt man Redundanz für nichts. Und vor allem bei Übertragung in nur eine Richtung: Wird die erwartete Störung überschritten, bleiben \textbf{Restfehler}. FEC passt also, wenn man weiß, dass es Störungen gibt, und abschätzen kann, dass sie nicht deutlich höher werden als beim Systemdesign angenommen.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small
+\caption{ARQ und FEC im Vergleich}
+\begin{tabularx}{\textwidth}{l X X}
+\toprule
+ & \textbf{ARQ} & \textbf{FEC} \\
+\midrule
+Code & fehler\textbf{erkennend} (Parity, CRC) & fehler\textbf{korrigierend} (z.\,B. Hamming) \\
+bei einem Fehler & Empfänger fordert Wiederholung an & Empfänger korrigiert selbst \\
+Rückkanal & nötig & nicht nötig (Simplex) \\
+Redundanz & gering, nur bei Bedarf mehr & immer gleich hoch \\
+Datendurchsatz & sinkt bei vielen Fehlern stark & konstant \\
+geeignet für & Kanäle mit wenig Störungen & Kanäle mit mehr bzw. bekannten Störungen \\
+Beispiele & Nachfragen im Unterricht, störarmer Kanal & Satellit, Satellitenfernsehen, Mondecho \\
+\bottomrule
+\end{tabularx}
+\label{tab:arqfec}
+\end{table}
+
+\testhinweis[ARQ und FEC technisch begründen]{Wann ARQ, wann FEC, mit technischer Begründung (Störungen im Kanal, Redundanz, Rückkanal, Datendurchsatz, Paketgröße), nicht nur eine Anwendung nennen und nicht \glqq schnell und unkompliziert\grqq.}
+
+\subsection{Speicher sind auch Übertragungssysteme}
+
+\glqq Denkt bitte immer daran: All diese Systeme, auch wenn sie im Unterricht als Übertragungssysteme beschrieben werden, könnten z.\,B. Speichersysteme sein.\grqq{} Viele dieser Technologien verwendet man genauso beim Speichern: kurzzeitig in RAM-Bausteinen, langfristig auf Festplatten oder Magnetbändern.
+
+\testhinweis[Speicher sind auch Übertragungssysteme]{\glqq Denkt bitte immer daran\grqq: Kanal- und Quellcodierung gelten genauso für Speicher (RAM, Festplatte, Magnetband), das ist Übertragung über die Zeit.}
+
+%=====================================================================
+\section{Quellcodierung: verlustbehaftet und verlustfrei}
+
+Quellcodierung (Source Coding) heißt: Daten effizient darstellen, um Speicherplatz bzw. Übertragungskapazität zu minimieren. Man unterscheidet \textbf{verlustfreie} und \textbf{verlustbehaftete} Quellcodierung.
+
+\subsection{Verlustbehaftet}
+
+\begin{itemize}
+    \item Typisch: Bildkompression, z.\,B. JPEG. Ähnliche Pixel werden zusammengefasst; in Farbkanälen mit wenig Streuung nimmt man weniger Bits für die Farbe.
+    \item Man akzeptiert, dass der Informationsgehalt sinkt, weil man als \textbf{Sender} der Meinung ist, dass die verbleibende Information ausreicht, um das Relevante zu übertragen.
+    \item Information ist damit auch etwas \textbf{Diskutierbares}: Wie viel ist wirklich Information, wie viel Redundanz? \glqq Ich kann sagen, die Wand ist weiß, oder ich mache eine nanometergenaue Vermessung der Unebenheiten.\grqq
+    \item Gibt es auch bei Audiokompression und ganz massiv bei Videokompression (Folie: MP3, JPG, MP4).
+\end{itemize}
+
+\testhinweis[Verlustbehaftete Quellcodierung: Begriff und ein Beispiel parat]{\glqq Der Begriff sollte klar sein, und ihr solltet jederzeit ein Beispiel dafür parat haben.\grqq{} Beispiele: JPEG, MP3, MP4, Streaming mit heruntergedrehter Qualität, 4K auf Full HD.}
+
+\textbf{Jede Digitalisierung erzeugt einen Verlust:} Der Weg aus der analogen in die digitale Welt verliert immer etwas, in der Auflösung der Amplitude (Farbwert, Stärke) und in der zeitlichen Auflösung.
+
+\subsection{Verlustfrei}
+
+Bei der verlustfreien Quellcodierung entfernt man \textbf{nur die Redundanz}; die Daten lassen sich ohne Informationsverlust wiederherstellen. Verfahren:
+\begin{itemize}
+    \item \textbf{Huffman-Codierung}: häufige Zeichen bekommen kürzere Codes (Abschnitt~\ref{sec:huffman}).
+    \item \textbf{LZW} (Lempel-Ziv-Welch): erkennt Muster und ersetzt sie durch kürzere Referenzen, z.\,B. ZIP-Dateien.
+    \item \textbf{Run-Length Encoding}: Kommt ein Datensatz besonders oft hintereinander, schreibt man ihn einmal mit der Anzahl, z.\,B. \glqq \num{750000} mal Farbwert 34\grqq.
+\end{itemize}
+
+Vorschlag aus der Klasse, verschiedene Helligkeiten von Schwarz einfach zu einem Schwarz zusammenzufassen: \textbf{Da verliert man etwas, das ist verlustbehaftet.}
+
+Frage aus der Klasse, warum PNG (verlustfrei) viel kleiner ist als RAW: Das hängt von der Kamera ab. RAW speichert nahezu 1 zu 1, was der Sensor erfasst; der Sensor ist das, was digitalisiert. \unklar{der Rest der Erklärung zu RAW und PNG ist im Transkript nicht verständlich}
+
+%=====================================================================
+\section{Entropie und Informationsgehalt}
+
+\begin{itemize}
+    \item Entfernt man verlustfrei nur die Redundanz, kommt man auf die \textbf{Entropie} mit dem Formelzeichen $H$.
+    \item Die Entropie ist ein \textbf{Maß für den mittleren Informationsgehalt}, also der \textbf{durchschnittliche Informationsgehalt eines Zeichens}.
+    \item \textbf{Je seltener ein Zeichen ist, desto mehr Information steckt darin.}
+    \item Der Informationsgehalt $I$ eines Zeichens $i$ ist ein Maß seiner \textbf{Auftretenswahrscheinlichkeit $p(i)$}. Die Formel dazu kommt laut Lehrperson später.
+\end{itemize}
+
+\begin{beispiel}[Beispiel aus dem Unterricht: Schülerinnen an der Schule]
+    Angenommen, an der Schule sind 2000 Lernende, davon 30 weiblich. Man unterscheidet nur zwischen Schülerin und Schüler. Behauptung: Die Aussage \glqq die lernende Person ist eine Schülerin\grqq{} enthält mehr Information als \glqq ist ein Schüler\grqq. \\[3pt]
+    Begründung: Bei einem Schüler weiß ich nur, dass es einer aus 1970 ist. Bei einer Schülerin ist es eine aus 30. Mit der Information \glqq Schülerin\grqq{} kann ich mit viel höherer Wahrscheinlichkeit erraten, wer es ist. \textbf{Deshalb ist mehr Information drin.}
+\end{beispiel}
+
+Die ersten Antworten aus der Klasse (\glqq weil es seltener ist\grqq, \glqq man kann es abziehen\grqq) waren der Lehrperson nicht schlüssig genug. Entscheidend ist, dass die seltene Aussage die Möglichkeiten viel stärker einschränkt. Dazu wurde eine Studie erwähnt, nach der man mit wenigen Merkmalen jeden Menschen eindeutig unterscheiden kann. \unklar{Name der Studie und die genannte Bitzahl sind im Transkript nicht sicher}
+
+\testhinweis[Informationsgehalt: je seltener, desto mehr Information]{Mehrfach erklärt: Der Informationsgehalt eines Zeichens hängt von seiner Auftretenswahrscheinlichkeit ab, je seltener, desto mehr Information. Entropie $H$ ist der mittlere Informationsgehalt pro Zeichen. Mit dem Schule-Beispiel begründen können.}
+
+%=====================================================================
+\section{Huffman-Codierung}
+\label{sec:huffman}
+
+\subsection{Idee}
+
+Man will z.\,B. eine A4-Seite Text komprimieren. Dazu braucht man eine Liste der Zeichen mit ihrer Auftretenswahrscheinlichkeit: Man zählt für jeden Buchstaben ab, wie oft er vorkommt. In der Realität gibt es Statistiken, wie oft welcher Buchstabe normalerweise verwendet wird, man könnte sie auch für einzelne Sprachen optimieren.
+
+\textbf{Problem der Codetabelle:} Die Symboltabelle braucht man zum Decodieren. Je mehr unterschiedliche Tabellen es gibt, desto mehr Speicher braucht man dafür, oder man muss die Tabelle immer mitschicken. Je mehr unterschiedliche Symbole, desto mehr Bit und desto mehr Speicher. Man versucht das in Grenzen zu halten.
+
+\subsection{Ablauf}
+
+\begin{enumerate}
+    \item Liste der Zeichen mit ihrer Auftretenswahrscheinlichkeit (Häufigkeit) erstellen.
+    \item Liste \textbf{aufsteigend} ordnen: links das seltenste, rechts das häufigste Zeichen. Bei gleicher Häufigkeit ist die Reihung egal.
+    \item Die \textbf{zwei seltensten} Zeichen zu einem Symbol \textbf{verschmelzen}; seine Häufigkeit ist die \textbf{Summe} der beiden.
+    \item Liste neu ordnen und mit Schritt 3 weitermachen, bis nur mehr ein Knoten übrig ist. So entsteht ein Baum.
+    \item An jeder Verzweigung bekommt der \textbf{linke Ast eine 0}, der \textbf{rechte Ast eine 1}.
+    \item Den Code jedes Zeichens sammelt man entlang des Weges vom obersten Knoten (wo alle Zeichen zusammengefasst sind) bis zum Zeichen.
+\end{enumerate}
+
+Wichtig ist, nach jedem Zusammenfassen neu zu ordnen. Den Weg macht man \textbf{einmalig}, um das Code-Wörterbuch zu befüllen. Danach haben Sender und Empfänger einen definierten Code: \glqq Wenn ich ein A schicken will, schicke ich \texttt{0111}, für ein C schicke ich \texttt{00}.\grqq
+
+\testhinweis[Huffman-Code selbst erstellen und erklären können]{Der Ablauf wurde mehrmals erklärt und auf Nachfrage wiederholt: ordnen, die zwei seltensten zusammenfassen, neu ordnen, Baum, links 0 und rechts 1, Code ablesen. Die Lehrperson will, \glqq dass ihr etwas lernt und es dann auch wiedergeben könnt\grqq. \unklar{der Satzanfang dazu mit Bezug auf den Test ist im Transkript nicht verständlich}}
+
+\subsection{Beispiel: A 2x, B 5x, C 3x, D 2x, E 7x, F 1x}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Schritte (Folie 28 bis 37)}
+\begin{tabularx}{\textwidth}{c X l}
+\toprule
+\textbf{Schritt} & \textbf{geordnete Liste} & \textbf{zusammengefasst} \\
+\midrule
+1 & F 1, A 2, D 2, C 3, B 5, E 7 & F + A = FA 3 \\
+2 & D 2, FA 3, C 3, B 5, E 7 & D + FA = DFA 5 \\
+3 & C 3, DFA 5, B 5, E 7 & C + DFA = CDFA 8 \\
+4 & B 5, E 7, CDFA 8 & B + E = BE 12 \\
+5 & CDFA 8, BE 12 & CDFABE 20 \\
+\bottomrule
+\end{tabularx}
+\label{tab:huffmanschritte}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    level distance=12mm,
+    level 1/.style={sibling distance=52mm},
+    level 2/.style={sibling distance=26mm},
+    level 3/.style={sibling distance=18mm},
+    level 4/.style={sibling distance=14mm},
+    kn/.style={draw, rounded corners=2pt, font=\footnotesize, fill=gray!10, minimum width=12mm},
+    bl/.style={draw, rounded corners=2pt, font=\footnotesize\bfseries, fill=blue!10, minimum width=9mm},
+    edge from parent/.style={draw, thick},
+    lab/.style={font=\scriptsize\bfseries, text=red!70!black}]
+\node[kn] {CDFABE 20}
+    child {node[kn] {CDFA 8}
+        child {node[bl] {C 3} edge from parent node[lab, left] {0}}
+        child {node[kn] {DFA 5}
+            child {node[bl] {D 2} edge from parent node[lab, left] {0}}
+            child {node[kn] {FA 3}
+                child {node[bl] {F 1} edge from parent node[lab, left] {0}}
+                child {node[bl] {A 2} edge from parent node[lab, right] {1}}
+                edge from parent node[lab, right] {1}}
+            edge from parent node[lab, right] {1}}
+        edge from parent node[lab, left] {0}}
+    child {node[kn] {BE 12}
+        child {node[bl] {B 5} edge from parent node[lab, left] {0}}
+        child {node[bl] {E 7} edge from parent node[lab, right] {1}}
+        edge from parent node[lab, right] {1}};
+\end{tikzpicture}
+\caption{Huffman-Baum zum Beispiel, links 0, rechts 1 (nachgezeichnet nach Folie 40)}
+\label{fig:huffmanbaum}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Ergebnis}
+\begin{tabular}{l c c c c c c}
+\toprule
+\textbf{Zeichen} & A & B & C & D & E & F \\
+\midrule
+Häufigkeit & 2 & 5 & 3 & 2 & 7 & 1 \\
+\textbf{Huffman-Code} & \texttt{0111} & \texttt{10} & \texttt{00} & \texttt{010} & \texttt{11} & \texttt{0110} \\
+\bottomrule
+\end{tabular}
+\label{tab:huffmancode}
+\end{table}
+
+\begin{itemize}
+    \item Das seltene F (nur 1x) bekommt einen \textbf{längeren} Code als die häufigen E, B und C. Auch D und A sind länger, weil sie seltener vorkommen.
+    \item Frage: Könnte man nicht D und F zusammenfassen? Dann ist der Code nicht optimiert.
+    \item Frage: Darf man gleich häufige Zeichen (A und D) vertauschen? Ja, dann bekommen sie andere Codes. Entscheidend ist, jedes Mal zu ordnen, zusammenzufassen und neu zu ordnen.
+    \item Frage: Warum links 0 und rechts 1? Das ist im Huffman-Algorithmus so definiert.
+\end{itemize}
+
+\subsection{Präfixfreiheit: eindeutig decodieren}
+
+Das zweite Kriterium neben \glqq selten = lang\grqq: Jeder übertragene Code muss \textbf{eindeutig} sein. Gibt es z.\,B. den Code \texttt{00}, darf es keinen anderen Code geben, der mit \texttt{00} anfängt, etwa \texttt{001}.
+
+\begin{beispiel}[Beispiel aus dem Unterricht: AFFE übertragen]
+    A = \texttt{0111}, F = \texttt{0110}, F = \texttt{0110}, E = \texttt{11} $\Rightarrow$ gesendet wird \texttt{0111\,0110\,0110\,11}. \\
+    Der Empfänger liest Bit für Bit: Gibt es ein Symbol zu \texttt{0}, \texttt{01}, \texttt{011}? Nein. Zu \texttt{0111}? Ja, das ist A. Das nächste Bit gehört schon zum nächsten Buchstaben. Deshalb darf kein anderes Symbol mit \texttt{0111} anfangen.
+\end{beispiel}
+
+\begin{itemize}
+    \item \textbf{Das Entscheidende an diesem Algorithmus:} Die Nullen und Einsen jedes Symbols unterscheiden sich immer so, dass es nicht vorkommt, dass ein Code \texttt{00} und ein anderer \texttt{001} heißt. Wer das Code-Wörterbuch korrekt erstellt hat, kann nichts mehrdeutig codieren: Jedes Zeichen wird erkannt, sobald es vollständig übertragen ist.
+    \item Mehr Symbole: Sind \texttt{00}, \texttt{10} und \texttt{11} vergeben, wurde \texttt{01} \glqq geopfert\grqq, um daraus die längeren Codes \texttt{010}, \texttt{0110} und \texttt{0111} zu bilden. Wer weitere Symbole will, muss wieder einen kurzen Code opfern.
+\end{itemize}
+
+\textbf{Gegenbeispiel (Folie 47 bis 49):} Mit A = \texttt{00}, B = \texttt{01}, C = \texttt{10}, D = \texttt{11}, E = \texttt{001}, F = \texttt{010} kann eine empfangene Folge \texttt{00110\ldots} E C heißen, A D oder E und ein noch nicht fertiges Symbol. A und E haben das \textbf{gleiche Präfix}, eindeutiges Decodieren ist nicht möglich. Man braucht diese Eindeutigkeit.
+
+\testhinweis[Präfixfreiheit erklären können]{Als \glqq das Entscheidende\grqq{} des Huffman-Algorithmus mehrfach betont: Kein Code darf der Anfang eines anderen sein, sonst kann der Empfänger nicht eindeutig decodieren. Mit einem Beispiel wie AFFE oder \texttt{00} und \texttt{001} begründen.}
+
+\subsection{Ist der Code immer optimal?}
+
+\begin{itemize}
+    \item Huffman liefert für die Auftretenswahrscheinlichkeiten, mit denen man den Baum gebaut hat, einen \textbf{optimalen Code}. Weil er binär ist, erreicht man z.\,B. bei 5 Symbolen trotzdem nicht ganz die Entropie, ist aber schon ziemlich gut.
+    \item \textbf{Nicht immer optimal}, nur wenn die Häufigkeiten im übertragenen Text den angenommenen entsprechen (Folie 45). Für das Wort AFFE wohl nicht. Statistisch gesehen ist ein Code aus allgemeinen Buchstabenhäufigkeiten aber gut optimiert.
+    \item Will man ausschließlich AFFE übertragen, braucht man gar keine Technik, die anderes übertragen kann. So wie ein Lichtsignal reicht, um zu sagen \glqq ich lebe noch\grqq; Text, Blutdruck und Puls dazu wären für diese Aussage Redundanz.
+\end{itemize}
+
+\subsection{Blockcode}
+
+Ist die Auftretenswahrscheinlichkeit nicht bekannt, ist es sinnvoller, jedem Symbol einen Code gleicher Länge zu geben, bei 6 Zeichen z.\,B. 3 Bit (\texttt{000} bis \texttt{101}). Das heißt \textbf{Block- oder Fixlängencodierung}.
+\begin{itemize}
+    \item Vorteil: Man darf \texttt{000} und \texttt{001} vergeben, obwohl beide mit \texttt{00} anfangen, weil es keinen kürzeren Code gibt. Man weiß, wie viele Bit ein Symbol hat.
+    \item Die Codes, die man sehr oft verwendet und die am naheliegendsten sind, sind Blockcodes.
+    \item Für den Huffman-Code gilt das nicht: Er ist \textbf{variabel}, häufige Symbole sind kürzer, deshalb braucht er die Präfixfreiheit.
+\end{itemize}
+
+%=====================================================================
+\section*{Nur auf den Folien, nicht besprochen}
+
+\begin{itemize}
+    \item Übung: Musterdatensatz aus 32 Buchstaben erstellen und mit eigenem Code komprimieren, Diskussion welcher Code der beste ist (Folie 19 und 20)
+    \item ARQ-Vorteil \glqq adaptive Fehlerkontrolle\grqq{} (Folie 12)
+    \item Lernvideo zur Huffman-Codierung (Folie 26)
+    \item Aufgabe, die Sequenz \texttt{1101000011011010001} mit dem nicht präfixfreien Code zu decodieren (Folie 48 und 49)
+\end{itemize}
+
+\section*{Offene Fragen}
+\nachfragenliste
+\noindent\textit{Keine offenen Fragen. Unverständliche Stellen im Transkript sind mit \unklar{\ldots} markiert.}
+
+\end{document}

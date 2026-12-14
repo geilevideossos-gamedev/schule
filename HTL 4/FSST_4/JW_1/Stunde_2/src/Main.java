@@ -30,5 +30,6 @@ public class Main {
     static public void main() {
         //Objeckt anlegen und anzeigen
         GUICocktail guiCocktail = new GUICocktail();
+        Cocktail cocktail = new Cocktail();
     }
 }

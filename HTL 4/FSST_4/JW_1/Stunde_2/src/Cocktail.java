@@ -15,6 +15,7 @@ public class Cocktail {
     private String alkoholisch;
     private String zubereitung;
     private String glas;
+    private String ersterBuchstabe;
 
     //
 
@@ -23,13 +24,15 @@ public class Cocktail {
     //
 
     public Cocktail(){
-
+        //init der Variablen
+        ersterBuchstabe = "a";
+        namesListe_befuellen();
     }
 
     private void namesListe_befuellen(){
         // Test API
         try {
-            URL url = new URL("https://www.thecocktaildb.com/api/json/v1/1/search.php?f=m");
+            URL url = new URL("https://www.thecocktaildb.com/api/json/v1/1/search.php?f=" + ersterBuchstabe);
             //öffnen einer https Verbindung
             HttpsURLConnection cocktailDB = (HttpsURLConnection) url.openConnection();
             //lese Stream öffnen
@@ -44,7 +47,7 @@ public class Cocktail {
             System.out.println(anzahlDerCocktails);
             for(int i = 0; i < anzahlDerCocktails; i++){
                 System.out.println(json.getJSONArray("drinks").getJSONObject(i).getString("strDrink"));
-                System.out.println(json.getJSONArray("drinks").getJSONObject(i).getString("strAlcolic"));
+                System.out.println(json.getJSONArray("drinks").getJSONObject(i).getString("strAlcoholic"));
             }
             //lies die Anzahl alles Cocktail -Namen aus
             System.out.println(eineZeile);

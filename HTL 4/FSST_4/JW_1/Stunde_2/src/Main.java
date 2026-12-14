@@ -7,6 +7,7 @@
  *     Ob (a) oder (d) gilt, wird durch einen RadioButton bestimmt
  * -----------------------------
  * (z) Nice to have: Bilder des Cocktails
+ * Test: https://www.thecocktaildb.com/api/json/v1/1/search.php?s=margarita
  */
 
 public class Main {

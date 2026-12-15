@@ -88,6 +88,7 @@ button.s{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .li{display:flex;align-items:center;gap:2px}.li>button:first-child{flex:1}
 .lst .gk{flex:none;width:44px;justify-content:center;color:var(--mut);font-size:18px;font-weight:800}
 .lst .gk[aria-pressed=true]{color:var(--ok)}
+.zx{margin:12px 0 0;font-size:14px}
 .dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--line)}
 .d0{background:var(--bad)}.d1{background:var(--mid)}.d2{background:var(--ok)}
 .lz{display:grid;gap:14px}
@@ -287,7 +288,7 @@ function renderCard(){
   }else if(isQ){
     const auto=draft&&res&&!res.error;
     const aid=window.ChemieVisuals&&window.ChemieVisuals.ANIM_FOR_Q[cur.id];
-    b=`${mine}${err}${fb}<p class="hint" style="margin:0">${auto?'Claude hat jeden Punkt bewertet. Stimmt was nicht? Einfach umstellen.':draft?'Bewerte selbst, was in deiner Antwort war:':'Das hätte drin sein sollen:'}</p><ul class="pts" id="pts">${cur.p.map((x,i)=>`<li class="pt s-${ps[i]}" data-i="${i}"><span class="tx">${x}</span><span class="seg" role="group" aria-label="Bewertung Punkt ${i+1}">${['richtig','falsch','fehlt'].map(k=>`<button data-s="${k}" aria-pressed="${ps[i]===k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</span></li>`).join('')}</ul>${cur.m?`<div class="memo"><b>Merkhilfe</b>${cur.m}</div>`:''}<div class="row"><button class="p" id="go">Weiter</button>${aid?`<button class="s" data-jump="${aid}">🎬 Animation dazu</button>`:''}<span class="hint" id="sc"></span></div>`;
+    b=`${mine}${err}${fb}<p class="hint" style="margin:0">${auto?'Claude hat jeden Punkt bewertet. Stimmt was nicht? Einfach umstellen.':draft?'Bewerte selbst, was in deiner Antwort war:':'Das hätte drin sein sollen:'}</p><ul class="pts" id="pts">${cur.p.map((x,i)=>`<li class="pt s-${ps[i]}" data-i="${i}"><span class="tx">${x}</span><span class="seg" role="group" aria-label="Bewertung Punkt ${i+1}">${['richtig','falsch','fehlt'].map(k=>`<button data-s="${k}" aria-pressed="${ps[i]===k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</span></li>`).join('')}</ul>${cur.m?`<div class="memo"><b>Merkhilfe</b>${cur.m}</div>`:''}${zx(cur)}<div class="row"><button class="p" id="go">Weiter</button>${aid?`<button class="s" data-jump="${aid}">🎬 Animation dazu</button>`:''}<span class="hint" id="sc"></span></div>`;
   }else{
     b=`${mine}${err}<p class="verdict ${ok?'yes':'no'}">${ok?'Richtig':draft?'Nicht ganz':'Nicht gewusst'}</p>${fb}<p class="hint" style="margin:0">Lösung</p><p class="ans">${cur.a}</p><div class="row"><button class="p" id="go">Weiter</button><button class="s" id="flip">${ok?'Zählt doch nicht':'Zählt doch als gewusst'}</button><span class="hint">Enter = weiter</span></div>`;
   }
@@ -311,6 +312,7 @@ function setGreen(id,on){
   save();
   if(on&&cur&&cur.id===id&&quizTab())next();else renderMeta();
 }
+const zx=x=>x.x&&x.x.length?`<p class="hint zx"><b>Zusatzwissen (zählt nicht):</b> ${x.x.join(' · ')}</p>`:'';
 function renderSide(){
   const L=list(),isQ=P.tab==='quiz';
   $('side').innerHTML=`<h3>${done(L)} von ${L.length} ${isQ?'Prüfungsfragen':'Schnellfragen'} sitzen</h3><p class="hint">Grau neu · Rot zuletzt falsch · Orange 1× gewusst · Grün sitzt (2× gewusst). Antippen springt zur Frage, ✓ setzt sie direkt auf Grün (nochmal tippen = zurück auf neu).</p><div class="lst">${L.map(x=>{const g=bx(x.id)>=2;return `<div class="li"><button data-id="${x.id}" class="${x===cur?'cur':''}"><span class="dot${dot(x.id)}"></span><span>${x.q}</span></button><button class="gk" data-g="${x.id}" aria-pressed="${g}" title="${g?'Zurück auf neu setzen':'Kann ich: auf Grün setzen'}" aria-label="${g?'Zurück auf neu setzen':'Auf Grün setzen'}">✓</button></div>`}).join('')}</div>`;
@@ -325,7 +327,7 @@ function openAnim(aid){
 }
 function renderLearn(){
   const map=(window.ChemieVisuals&&window.ChemieVisuals.ANIM_FOR_Q)||{};
-  $('lz').innerHTML=Object.entries(CH).filter(([k])=>P.ch==='all'||P.ch===k).map(([k,v])=>`<h2 style="--c:${v.c}">${v.f}</h2>`+Q.filter(x=>x.c===k).map(x=>`<article><h3>${x.q}</h3><ul>${x.p.map(p=>`<li>${p}</li>`).join('')}</ul>${x.m?`<div class="memo"><b>Merkhilfe</b>${x.m}</div>`:''}${map[x.id]?`<button class="anim-link" data-jump="${map[x.id]}">🎬 Animation & Erklärung ansehen</button>`:''}</article>`).join('')).join('');
+  $('lz').innerHTML=Object.entries(CH).filter(([k])=>P.ch==='all'||P.ch===k).map(([k,v])=>`<h2 style="--c:${v.c}">${v.f}</h2>`+Q.filter(x=>x.c===k).map(x=>`<article><h3>${x.q}</h3><ul>${x.p.map(p=>`<li>${p}</li>`).join('')}</ul>${x.m?`<div class="memo"><b>Merkhilfe</b>${x.m}</div>`:''}${zx(x)}${map[x.id]?`<button class="anim-link" data-jump="${map[x.id]}">🎬 Animation & Erklärung ansehen</button>`:''}</article>`).join('')).join('');
 }
 const ptSt=(x,i)=>{const a=S.ans[x.id];const c=a&&a.st&&a.st[i];return c==='r'?'richtig':c==='f'?'falsch':'fehlt'};
 const wrong=()=>[...Q,...F].filter(x=>(P.ch==='all'||x.c===P.ch)&&S.seen[x.id]!=null&&bx(x.id)===0);
@@ -340,7 +342,7 @@ function renderFehler(){
   L.map(x=>{const ch=CH[x.c],a=S.ans[x.id]||{};
     const body=x.p?`<ul class="pts">${x.p.map((p,i)=>`<li class="pt s-${ptSt(x,i)}"><span class="tx">${p}</span><span class="tag">${ptSt(x,i)}</span></li>`).join('')}</ul>`
                   :`<p class="hint" style="margin:0">Lösung</p><p class="ans">${x.a}</p>`;
-    return `<div class="card"><div class="qh" style="--c:${ch.c}"><small>${ch.f} · ${x.p?'Prüfungsfrage':'Schnellfrage'}</small><h2>${x.q}</h2></div><div class="qb"><div class="mine"><b>Deine Antwort</b><span data-a="${x.id}"></span></div><div class="fb" data-fbw="${x.id}" hidden><b>Feedback</b><span data-fb="${x.id}"></span></div>${body}${x.m?`<div class="memo"><b>Merkhilfe</b>${x.m}</div>`:''}<div class="expl" data-ex="${x.id}" hidden></div><div class="row"><button class="s" data-explain="${x.id}">Erklär's mir</button><button class="s" data-retry="${x.id}">Nochmal versuchen</button></div></div></div>`}).join('');
+    return `<div class="card"><div class="qh" style="--c:${ch.c}"><small>${ch.f} · ${x.p?'Prüfungsfrage':'Schnellfrage'}</small><h2>${x.q}</h2></div><div class="qb"><div class="mine"><b>Deine Antwort</b><span data-a="${x.id}"></span></div><div class="fb" data-fbw="${x.id}" hidden><b>Feedback</b><span data-fb="${x.id}"></span></div>${body}${x.m?`<div class="memo"><b>Merkhilfe</b>${x.m}</div>`:''}${zx(x)}<div class="expl" data-ex="${x.id}" hidden></div><div class="row"><button class="s" data-explain="${x.id}">Erklär's mir</button><button class="s" data-retry="${x.id}">Nochmal versuchen</button></div></div></div>`}).join('');
   for(const x of L){const a=S.ans[x.id]||{};el.querySelector(`[data-a="${x.id}"]`).textContent=a.a||'(wusstest du nicht)';
     if(a.fb){el.querySelector(`[data-fbw="${x.id}"]`).hidden=false;el.querySelector(`[data-fb="${x.id}"]`).textContent=a.fb}
     if(CONV[x.id])drawChat(x.id)}

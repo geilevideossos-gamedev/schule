@@ -1,0 +1,92 @@
+/* Styles für Erklärt & Animiert + Stoffnamen-Trainer */
+.ex-grid{display:grid;gap:22px}
+.anim-card{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.anim-hd{background:var(--c);color:#fff;padding:16px 22px}
+.anim-hd small{display:block;font-size:13px;opacity:.9;margin-bottom:4px}
+.anim-hd h3{margin:0;font-size:clamp(20px,2.5vw,25px);font-weight:800;line-height:1.15}
+.anim-hd p{margin:4px 0 0;opacity:.92;font-size:14px}
+.anim-bd{padding:18px 22px 22px}
+.anim-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.pill{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:36px}
+.pill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.slider-lbl{font-size:14px;display:flex;align-items:center;gap:6px}
+.anim-ctrl input[type=range]{accent-color:var(--t);min-width:160px;cursor:pointer}
+.anim-cv{display:block;border-radius:10px;background:#0f172a;border:1px solid var(--line)}
+.anim-cap{margin-top:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 14px;font-size:14px;line-height:1.5}
+.anim-cap code{background:var(--card);padding:2px 6px;border-radius:4px;font-size:13px}
+.badge{font-size:13px;background:var(--bg);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+
+/* Österreich / Stats / Measures */
+.stat-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}
+.stat-box{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.stat-box b{display:block;font-size:24px;font-weight:800;line-height:1.1}
+.stat-box span{font-size:13px;color:var(--mut)}
+.sub-h{margin:16px 0 8px;font-size:15px}
+.journey{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.j-btn{font:inherit;font-weight:600;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.j-btn.on{background:var(--k);color:#fff;border-color:var(--k)}
+.m-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.m-card{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.m-let{width:28px;height:28px;border-radius:6px;background:var(--k);color:#fff;font-weight:800;display:grid;place-items:center;flex:none}
+.m-card b{display:block;font-size:14px}
+.m-card small{display:block;font-size:13px;color:var(--mut);line-height:1.35}
+
+/* 4 Tensidarten */
+.t4-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:14px}
+.t4-card{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--tc);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column}
+.t4-chg{width:34px;height:34px;border-radius:50%;background:var(--tc);color:#fff;font-weight:800;font-size:16px;display:grid;place-items:center;margin-bottom:8px}
+.t4-card h4{margin:0 0 6px;font-size:15px}
+.t4-card p{margin:0 0 10px;font-size:13px;color:var(--mut);flex:1}
+.t4-use{font-size:12px;font-weight:700;color:var(--tc)}
+
+/* Strukturformel-Explorer */
+.struct-stage{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-align:center}
+.mol-title{margin:0 0 8px;font-size:16px}
+.mol-svg{width:100%;max-width:560px;height:auto;color:var(--ink)}
+.mol-svg text{font-family:Archivo,sans-serif;font-weight:700}
+.mol-svg .at{font-size:20px;fill:currentColor}
+.mol-svg .cl{font-size:18px;fill:#2b8a3e}
+.mol-svg .fl{font-size:18px;fill:#e67700}
+.mol-svg .ox{font-size:18px;fill:#e03131}
+.mol-svg .h{font-size:18px;fill:var(--mut)}
+.mol-svg .lb{font-size:13px;fill:var(--mut);font-weight:600}
+
+/* Stoffnamen-Trainer */
+.st-top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.st-top h2{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.1}
+.st-modes{display:flex;flex-wrap:wrap;gap:8px}
+.st-search{margin-bottom:16px;max-width:520px}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.st-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.st-card.is-ok{border-color:var(--ok);background:light-dark(#f2fbf4,#122118)}
+.st-ch{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.st-tag{font-size:12px;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:.03em}
+.st-form{font-size:14px;font-weight:700;background:var(--bg);border:1px solid var(--line);padding:3px 8px;border-radius:6px}
+.st-card h3{margin:0;font-size:17px;line-height:1.25}
+.st-parts{display:flex;flex-wrap:wrap;gap:6px}
+.st-part{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12px;line-height:1.2}
+.st-part b{display:block;color:var(--ink)}
+.st-part small{color:var(--mut)}
+.st-role{margin:0;font-size:14px;line-height:1.45;flex:1}
+.st-tip{font-size:13px;background:var(--memo);padding:8px 10px;border-radius:6px;line-height:1.4}
+.st-okbtn{font:inherit;font-size:13px;font-weight:600;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:2px}
+.st-okbtn.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+
+/* Paare-Match */
+.match-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.match-col h4{margin:0 0 8px;font-size:14px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.m-tile{display:block;width:100%;text-align:left;font:inherit;font-size:14px;font-weight:600;padding:12px 14px;margin-bottom:8px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;line-height:1.35}
+.m-tile.sel{border-color:var(--t);background:var(--fb)}
+.m-tile.done{border-color:var(--ok);background:light-dark(#ebf7ee,#11241a);opacity:.55;cursor:default}
+.m-tile.bad{border-color:var(--bad);background:light-dark(#fdecec,#2a1516)}
+
+/* Blitz-Quiz */
+.drill-opts{display:grid;gap:10px}
+.d-opt{text-align:left;font:inherit;font-size:15px;font-weight:600;padding:13px 16px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.d-opt:hover:not(:disabled){border-color:var(--ink)}
+.d-opt.ok{border-color:var(--ok);background:light-dark(#ebf7ee,#11241a)}
+.d-opt.bad{border-color:var(--bad);background:light-dark(#fdecec,#2a1516)}
+
+/* Mini-Link in Lernzettel / Quiz */
+.anim-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.anim-link:hover{border-color:var(--ink)}

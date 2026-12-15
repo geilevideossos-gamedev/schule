@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemie-Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/extra.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1216);--ink:light-dark(#14171c,#eef0f3);--mut:light-dark(#5b6270,#9aa3b2);--line:light-dark(#dfe3e8,#2c333d);--card:light-dark(#f3f4f6,#181c22);--memo:light-dark(#fff3cf,#2b2513);--fb:light-dark(#e7f0fb,#15212f);--k:#d9480f;--t:#1864ab;--h:#a61e4d;--ok:#2b8a3e;--mid:#e67700;--bad:#e03131;--hd:#14171c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--hd);color:#fff}
+header.band{padding-bottom:0}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;justify-content:space-between}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:800}
+.sub{color:#b9bfc9;margin:0 0 20px;max-width:66ch}
+.sub b{color:#fff}
+.mdl{display:flex;align-items:center;gap:4px;background:#262b33;border-radius:8px;padding:4px}
+.mdl span{color:#b9bfc9;font-size:14px;padding:0 8px}
+.mdl button{all:unset;cursor:pointer;padding:8px 14px;border-radius:6px;color:#c3c9d2;font-weight:600;min-height:28px}
+.mdl button[aria-pressed=true]{background:#fff;color:#14171c}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:640px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-rows:auto 1fr auto;aspect-ratio:1/1;padding:8px 10px;border-radius:6px;color:#fff;background:var(--c)}
+.tile .n{font-size:13px;opacity:.85}
+.tile .s{font-size:clamp(26px,5.5vw,46px);font-weight:800;line-height:1;align-self:center}
+.tile .l{font-size:13px;line-height:1.25}
+.tile .b{display:block;height:5px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:5px;overflow:hidden}
+.tile .b i{display:block;height:100%;background:#fff}
+.tile[aria-pressed=true]{outline:3px solid #fff;outline-offset:3px}
+.tile.all{color:#14171c}
+.tile.all .b{background:#d5d9df}.tile.all .b i{background:#14171c}
+nav{display:flex;gap:4px;margin-top:24px;overflow-x:auto}
+nav button{all:unset;cursor:pointer;padding:12px 14px;color:#c3c9d2;font-weight:600;border-bottom:4px solid transparent;white-space:nowrap}
+nav button[aria-selected=true]{color:#fff;border-color:#fff}
+.grid{display:grid;gap:24px;align-items:start}
+@media(min-width:960px){.grid{grid-template-columns:minmax(0,1fr) 330px}}
+.card{border-radius:10px;overflow:hidden;background:var(--card)}
+.qh{background:var(--c);color:#fff;padding:18px clamp(16px,3vw,28px) 24px}
+.qh small{display:block;font-size:14px;opacity:.92;margin-bottom:8px}
+.qh h2{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.15;font-weight:800}
+.qb{padding:20px clamp(16px,3vw,28px) 24px}
+textarea,input[type=text]{display:block;width:100%;margin-top:8px;font:inherit;font-size:16px;line-height:1.5;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:170px;resize:vertical}
+textarea:disabled,input:disabled{opacity:.7}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+button.p,button.s{font:inherit;font-weight:600;min-height:44px;padding:0 20px;border-radius:8px;cursor:pointer}
+button.p{background:var(--ink);color:var(--bg);border:0}
+button.s{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hint{color:var(--mut);font-size:14px}
+.wait{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:600}
+.wait i{width:14px;height:14px;border-radius:50%;background:var(--t);animation:pl 1s ease-in-out infinite alternate}
+@keyframes pl{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.wait i{animation:none}}
+.mine{border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin-bottom:12px;white-space:pre-wrap;background:var(--bg)}
+.mine b{display:block;font-size:14px;color:var(--mut);white-space:normal}
+.fb{background:var(--fb);border-radius:8px;padding:12px 14px;margin-bottom:12px}
+.fb b{display:block;font-size:14px}
+.fb.err{background:light-dark(#ffe3e3,#2f1416)}
+.verdict{font-size:22px;font-weight:800;margin:0 0 8px}
+.verdict.yes{color:var(--ok)}.verdict.no{color:var(--bad)}
+.pts{list-style:none;padding:0;margin:8px 0 0}
+.pt{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin-bottom:6px}
+.pt .tx{flex:1 1 260px}
+.s-richtig{border-color:var(--ok);background:light-dark(#ebf7ee,#11241a)}
+.s-falsch{border-color:var(--bad);background:light-dark(#fdecec,#2a1516)}
+.seg{display:flex;gap:2px;background:var(--card);border-radius:8px;padding:2px;flex:none}
+.seg button{font:inherit;font-size:14px;font-weight:600;border:0;background:transparent;color:var(--mut);padding:0 12px;min-height:40px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed=true]{color:#fff}
+.seg [data-s=richtig][aria-pressed=true]{background:var(--ok)}
+.seg [data-s=falsch][aria-pressed=true]{background:var(--bad)}
+.seg [data-s=fehlt][aria-pressed=true]{background:#868e96}
+.memo{background:var(--memo);border-radius:8px;padding:12px 14px;margin-top:14px}
+.memo b:first-child{display:block;font-size:14px}
+.ans{font-size:clamp(19px,2.4vw,24px);font-weight:600;line-height:1.35;margin:4px 0 0}
+.side h3{margin:0 0 4px;font-size:18px}
+.side .hint{margin:0 0 10px}
+.lst{display:grid;gap:2px;max-height:72vh;overflow:auto}
+.lst button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:6px;font-size:14px;line-height:1.3;min-height:44px}
+.lst button:hover,.lst button.cur{background:var(--card)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--line)}
+.d0{background:var(--bad)}.d1{background:var(--mid)}.d2{background:var(--ok)}
+.lz{display:grid;gap:14px}
+@media(min-width:900px){.lz{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lz h2{grid-column:1/-1;margin:18px 0 0;background:var(--c);color:#fff;padding:12px 16px;border-radius:8px;font-size:clamp(22px,3vw,28px);line-height:1.1}
+.lz h2:first-child{margin-top:0}
+.lz article{background:var(--card);border-radius:10px;padding:16px 18px}
+.lz h3{margin:0 0 8px;font-size:17px;line-height:1.3}
+.lz ul{margin:0;padding-left:20px}
+.lz li{margin-bottom:3px}
+.plan{max-width:780px}
+.plan h2{font-size:clamp(24px,3.5vw,34px);line-height:1.1;margin:0 0 8px}
+.plan h2+p{margin-top:0}
+.steps{list-style:none;padding:0;display:grid;gap:10px;margin:18px 0 32px}
+.steps li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:2px 14px;background:var(--card);padding:14px 16px;border-radius:10px}
+.steps .tm{grid-row:span 2;font-weight:800;font-size:20px;line-height:1.2}
+.tips li{margin-bottom:6px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="in">
+<div class="top">
+<h1>Chemie-Test morgen</h1>
+<div class="mdl" id="mdl"><span>Korrektur:</span><button data-m="haiku">Haiku</button><button data-m="sonnet">Sonnet</button></div>
+</div>
+<p class="sub">Antwort hinschreiben, Claude hakt ab, was drin war. Was du nicht weißt, kommt öfter dran, bis alles grün ist. <span id="sum"></span></p>
+<div class="tiles" id="tiles"></div>
+<nav role="tablist" id="tabs">
+<button role="tab" data-t="quiz">Prüfungsfragen</button>
+<button role="tab" data-t="fact">Schnellfragen</button>
+<button role="tab" data-t="explain">Erklärt & Animiert</button>
+<button role="tab" data-t="stoffe">Stoffnamen-Trainer</button>
+<button role="tab" data-t="learn">Lernzettel</button>
+<button role="tab" data-t="plan">Plan bis morgen</button>
+</nav>
+</div>
+</header>
+<main class="band">
+<div class="in">
+<section id="v-quiz" class="grid"><div id="card"><p class="hint">Lade Fragen …</p></div><aside class="side" id="side"></aside></section>
+<section id="v-explain" hidden><div class="ex-grid" id="ex"></div></section>
+<section id="v-stoffe" hidden><div id="st"></div></section>
+<section id="v-learn" hidden><div class="lz" id="lz"></div></section>
+<section id="v-plan" class="plan" hidden>
+<h2>Plan bis morgen</h2>
+<p>Rund drei Stunden heute, eine Viertelstunde morgen früh. Selbst abrufen bringt viel mehr als nur lesen, deshalb verbringst du die meiste Zeit bei den Prüfungsfragen.</p>
+<ol class="steps">
+<li><span class="tm">15 min</span><b>Lernzettel Klima</b><span>Oben die Kachel Kl wählen, laut lesen, Merkhilfen einprägen.</span></li>
+<li><span class="tm">30 min</span><b>Prüfungsfragen Klima</b><span>Antwort hinschreiben, Claude korrigiert. Bis alle 7 grün sind.</span></li>
+<li><span class="tm">45 min</span><b>Tenside: Lernzettel, dann Prüfungsfragen</b><span>Danach 10 Minuten Pause, weg vom Bildschirm.</span></li>
+<li><span class="tm">45 min</span><b>Halogen-KW: Lernzettel, dann Prüfungsfragen</b><span>Die Formeln (PVC, Teflon, Per, Tri, Freone) einmal mit der Hand abschreiben.</span></li>
+<li><span class="tm">30 min</span><b>Schnellfragen, Kachel Alle</b><span>Zahlen, Formeln, Namen, bis alles grün ist.</span></li>
+<li><span class="tm">20 min</span><b>Vor dem Schlafen: Prüfungsfragen, Kachel Alle</b><span>Nur noch die roten und orangen. Dann mindestens 7 Stunden schlafen: Im Schlaf wird das Gelernte gefestigt.</span></li>
+<li><span class="tm">15 min</span><b>Morgen früh</b><span>Schnellfragen durchklicken, Merkhilfen überfliegen. Nichts Neues mehr anfangen.</span></li>
+</ol>
+<h2>Im Test</h2>
+<ul class="tips">
+<li>Jede Antwort so aufbauen: Begriff erklären → Ursache oder Ablauf → Beispiel mit Formel → Folge.</li>
+<li>Wo „Summenformel“ oder „Reaktionsgleichung“ steht, gibt die Formel eigene Punkte. Immer hinschreiben.</li>
+<li>Lieber Stichpunkte mit allen Kernpunkten als schöne Sätze mit Lücken.</li>
+</ul>
+<div class="row"><button class="s" id="reset">Fortschritt zurücksetzen</button></div>
+</section>
+</div>
+</main>
+<div id="toast" role="status"></div>
+<script src="/visuals.js"></script>
+<script src="/stoffe.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const HD={'Content-Type':'application/json','X-Quiz':'1'};
+let CH={},Q=[],F=[],S={box:{},seen:{},due:{},t:0};
+let P={ch:'all',tab:'quiz',model:'haiku'};
+try{Object.assign(P,JSON.parse(localStorage.getItem('chemie-ui'))||{})}catch(e){}
+if(!['quiz','fact','explain','stoffe','learn','plan'].includes(P.tab))P.tab='quiz';
+const saveP=()=>{try{localStorage.setItem('chemie-ui',JSON.stringify(P))}catch(e){}};
+const save=()=>fetch('/api/state',{method:'POST',headers:HD,body:JSON.stringify(S)}).catch(()=>toast('Speichern fehlgeschlagen – läuft server.py noch?'));
+let cur=null,phase='ask',more=false,draft='',res=null,ok=false,ps=[],tt;
+const MN={haiku:'Haiku',sonnet:'Sonnet'};
+const bx=id=>S.box[id]||0;
+const dot=id=>S.seen[id]==null?'':' d'+Math.min(bx(id),2);
+const lab=id=>S.seen[id]==null?'neu':['zuletzt falsch','1× gewusst','sitzt','sitzt'][bx(id)];
+const quizTab=()=>P.tab==='quiz'||P.tab==='fact';
+const set=()=>P.tab==='fact'?F:Q;
+const list=()=>set().filter(x=>P.ch==='all'||x.c===P.ch);
+const done=L=>L.filter(x=>bx(x.id)>=2).length;
+
+function pick(){
+  const L=list();let pool=L.filter(x=>bx(x.id)<2);
+  if(!pool.length){if(!more)return null;pool=L}
+  const pr=x=>{const s=S.seen[x.id],d=S.due[x.id]||0,b=bx(x.id);
+    if(s==null)return[1,L.indexOf(x)];
+    if(d<=S.t)return b===0?[0,d]:[2+b,s];
+    return[9,d]};
+  const c=pool.length>1?pool.filter(x=>x!==cur):pool;
+  return c.map(x=>[pr(x),x]).sort((a,b)=>a[0][0]-b[0][0]||a[0][1]-b[0][1])[0][1];
+}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+function reset1(){phase='ask';draft='';res=null;ok=false;ps=[]}
+function next(){cur=pick();reset1();render();const r=$('card').getBoundingClientRect();if(r.top<0)$('card').scrollIntoView({block:'start'});const a=$('ans');if(a)a.focus({preventScroll:true})}
+function grade(good,msg){
+  const id=cur.id;S.t++;S.seen[id]=S.t;
+  if(good){S.box[id]=Math.min(bx(id)+1,3);S.due[id]=S.t+6}
+  else{S.box[id]=0;S.due[id]=S.t+3}
+  save();toast(msg);next();
+}
+async function submit(skip){
+  const el=$('ans');draft=skip?'':(el?el.value.trim():'');
+  if(!draft){res=null;ok=false;ps=cur.p?cur.p.map(()=>'fehlt'):[];phase='rev';renderCard();return}
+  phase='wait';renderCard();
+  const id=cur.id;
+  try{
+    const r=await fetch('/api/grade',{method:'POST',headers:HD,body:JSON.stringify({id,answer:draft,model:P.model})});
+    res=await r.json();
+  }catch(e){res={error:'Server nicht erreichbar'}}
+  if(!cur||cur.id!==id||phase!=='wait')return;
+  ok=!!res.correct;ps=cur.p?cur.p.map((_,i)=>res.status&&res.status[i]||'fehlt'):[];phase='rev';renderCard();
+}
+const cnt=s=>ps.filter(x=>x===s).length;
+function upd(){$('sc').textContent=cnt('richtig')+' richtig · '+cnt('falsch')+' falsch · '+cnt('fehlt')+' fehlen · ab '+Math.ceil(ps.length*.8)+' richtigen gilt sie als gewusst'}
+function goQ(){
+  const n=cnt('richtig'),len=ps.length,good=n>=Math.ceil(len*.8),nb=good?Math.min(bx(cur.id)+1,3):0;
+  grade(good,n+'/'+len+' Punkte – '+(good?(nb>=2?'sitzt!':'gut, kommt später nochmal'):'kommt in ein paar Fragen wieder'));
+}
+function renderCard(){
+  const el=$('card');
+  if(!cur){const L=list();
+    el.innerHTML=`<div class="card"><div class="qh" style="--c:var(--ok)"><small>${L.length} von ${L.length} sitzen</small><h2>Alles sitzt in diesem Bereich.</h2></div><div class="qb"><p>Nimm oben ein anderes Kapitel, oder wiederhole trotzdem, am besten vor dem Schlafen und morgen früh.</p><div class="row"><button class="p" id="more">Trotzdem weiter üben</button></div></div></div>`;
+    $('more').onclick=()=>{more=true;next()};return}
+  const ch=CH[cur.c],isQ=P.tab==='quiz',who=MN[P.model];
+  const mine=draft?'<div class="mine"><b>Deine Antwort</b><span id="mine"></span></div>':'';
+  const err=res&&res.error?`<div class="fb err"><b>Claude hat nicht geantwortet</b>${isQ?'Hak diesmal selbst ab.':'Entscheide selbst, ob es gepasst hat.'}</div>`:'';
+  const fb=res&&res.feedback?`<div class="fb"><b>${who} sagt</b><span id="fbt"></span></div>`:'';
+  let b;
+  if(phase!=='rev'){
+    const wait=phase==='wait';
+    b=isQ?`<label class="hint" for="ans">Schreib deine Antwort hin, Stichworte reichen. Claude hakt dann ab, was drin war.</label><textarea id="ans" placeholder="Stichworte …" ${wait?'disabled':''}></textarea>`
+         :`<label class="hint" for="ans">Deine Antwort, kurz:</label><input type="text" id="ans" autocomplete="off" ${wait?'disabled':''}>`;
+    b+=wait?`<div class="wait"><i></i>${who} korrigiert …</div>`
+           :`<div class="row"><button class="p" id="sub">${isQ?'Korrigieren lassen':'Prüfen'}</button><button class="s" id="skip">Weiß ich nicht</button><span class="hint">${isQ?'oder Strg + Enter':'oder Enter'}</span></div>`;
+  }else if(isQ){
+    const auto=draft&&res&&!res.error;
+    const aid=window.ChemieVisuals&&window.ChemieVisuals.ANIM_FOR_Q[cur.id];
+    b=`${mine}${err}${fb}<p class="hint" style="margin:0">${auto?'Claude hat jeden Punkt bewertet. Stimmt was nicht? Einfach umstellen.':draft?'Bewerte selbst, was in deiner Antwort war:':'Das hätte drin sein sollen:'}</p><ul class="pts" id="pts">${cur.p.map((x,i)=>`<li class="pt s-${ps[i]}" data-i="${i}"><span class="tx">${x}</span><span class="seg" role="group" aria-label="Bewertung Punkt ${i+1}">${['richtig','falsch','fehlt'].map(k=>`<button data-s="${k}" aria-pressed="${ps[i]===k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</span></li>`).join('')}</ul>${cur.m?`<div class="memo"><b>Merkhilfe</b>${cur.m}</div>`:''}<div class="row"><button class="p" id="go">Weiter</button>${aid?`<button class="s" data-jump="${aid}">🎬 Animation dazu</button>`:''}<span class="hint" id="sc"></span></div>`;
+  }else{
+    b=`${mine}${err}<p class="verdict ${ok?'yes':'no'}">${ok?'Richtig':draft?'Nicht ganz':'Nicht gewusst'}</p>${fb}<p class="hint" style="margin:0">Lösung</p><p class="ans">${cur.a}</p><div class="row"><button class="p" id="go">Weiter</button><button class="s" id="flip">${ok?'Zählt doch nicht':'Zählt doch als gewusst'}</button><span class="hint">Enter = weiter</span></div>`;
+  }
+  el.innerHTML=`<div class="card"><div class="qh" style="--c:${ch.c}"><small>${ch.f} · ${isQ?'Prüfungsfrage':'Schnellfrage'} · ${lab(cur.id)}</small><h2>${cur.q}</h2></div><div class="qb">${b}</div></div>`;
+  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+  on('sub',()=>submit(false));on('skip',()=>submit(true));
+  on('go',()=>isQ?goQ():grade(ok,ok?'Gewusst':'Kommt gleich nochmal'));
+  on('flip',()=>{ok=!ok;renderCard()});
+  const pl=$('pts');
+  if(pl)pl.onclick=e=>{const t=e.target.closest('button[data-s]');if(!t)return;const li=t.closest('.pt'),i=+li.dataset.i;ps[i]=t.dataset.s;li.className='pt s-'+ps[i];li.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===t));upd()};
+  if($('sc'))upd();
+  if($('mine'))$('mine').textContent=draft;
+  if($('fbt'))$('fbt').textContent=res.feedback;
+  const a=$('ans');
+  if(a){if(phase==='wait')a.value=draft;
+    a.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey||!isQ)){e.preventDefault();submit(false)}}}
+}
+function renderSide(){
+  const L=list(),isQ=P.tab==='quiz';
+  $('side').innerHTML=`<h3>${done(L)} von ${L.length} ${isQ?'Prüfungsfragen':'Schnellfragen'} sitzen</h3><p class="hint">Grau neu · Rot zuletzt falsch · Orange 1× gewusst · Grün sitzt (2× gewusst). Antippen springt zur Frage.</p><div class="lst">${L.map(x=>`<button data-id="${x.id}" class="${x===cur?'cur':''}"><span class="dot${dot(x.id)}"></span><span>${x.q}</span></button>`).join('')}</div>`;
+}
+function renderTiles(){
+  const items=[['all','Σ','Alle','#fff'],...Object.entries(CH).map(([k,v])=>[k,v.s,v.n,v.c])];
+  $('tiles').innerHTML=items.map(([k,s,n,c])=>{const L=set().filter(x=>k==='all'||x.c===k),d=done(L);
+    return `<button class="tile${k==='all'?' all':''}" style="--c:${c}" data-ch="${k}" aria-pressed="${P.ch===k}"><span class="n">${L.length} Fragen</span><span class="s">${s}</span><span class="l">${n}<br>${d}/${L.length} sitzen<span class="b"><i style="width:${L.length?d/L.length*100:0}%"></i></span></span></button>`}).join('');
+}
+function openAnim(aid){
+  P.tab='explain';saveP();render(aid);
+}
+function renderLearn(){
+  const map=(window.ChemieVisuals&&window.ChemieVisuals.ANIM_FOR_Q)||{};
+  $('lz').innerHTML=Object.entries(CH).filter(([k])=>P.ch==='all'||P.ch===k).map(([k,v])=>`<h2 style="--c:${v.c}">${v.f}</h2>`+Q.filter(x=>x.c===k).map(x=>`<article><h3>${x.q}</h3><ul>${x.p.map(p=>`<li>${p}</li>`).join('')}</ul>${x.m?`<div class="memo"><b>Merkhilfe</b>${x.m}</div>`:''}${map[x.id]?`<button class="anim-link" data-jump="${map[x.id]}">🎬 Animation & Erklärung ansehen</button>`:''}</article>`).join('')).join('');
+}
+function renderMeta(){
+  renderTiles();
+  $('sum').innerHTML=`<b>${done(Q)} von ${Q.length}</b> Prüfungsfragen und <b>${done(F)} von ${F.length}</b> Schnellfragen sitzen.`;
+  document.querySelectorAll('#mdl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===P.model));
+  if(quizTab())renderSide();
+}
+function render(focusAnim){
+  renderMeta();
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===P.tab));
+  $('v-quiz').hidden=!quizTab();
+  $('v-explain').hidden=P.tab!=='explain';
+  $('v-stoffe').hidden=P.tab!=='stoffe';
+  $('v-learn').hidden=P.tab!=='learn';
+  $('v-plan').hidden=P.tab!=='plan';
+  if(P.tab!=='explain'&&window.ChemieVisuals)window.ChemieVisuals.stopAll();
+  if(quizTab())renderCard();
+  if(P.tab==='explain'&&window.ChemieVisuals)window.ChemieVisuals.renderExplain($('ex'),P.ch,CH,focusAnim);
+  if(P.tab==='stoffe'&&window.ChemieStoffe)window.ChemieStoffe.renderStoffe($('st'),P.ch,CH);
+  if(P.tab==='learn')renderLearn();
+}
+document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(j)openAnim(j.dataset.jump)});
+$('tiles').onclick=e=>{const t=e.target.closest('.tile');if(!t)return;P.ch=t.dataset.ch;saveP();more=false;if(quizTab())next();else render()};
+$('tabs').onclick=e=>{const t=e.target.closest('button');if(!t)return;P.tab=t.dataset.t;saveP();more=false;if(quizTab())next();else render()};
+$('mdl').onclick=e=>{const t=e.target.closest('button');if(!t)return;P.model=t.dataset.m;saveP();renderMeta();if(phase==='wait')return;if(phase==='ask')renderCard()};
+$('side').onclick=e=>{const t=e.target.closest('button[data-id]');if(!t)return;cur=set().find(x=>x.id===t.dataset.id);reset1();render();$('card').scrollIntoView({block:'start'})};
+$('reset').onclick=e=>{const b=e.currentTarget;if(b.dataset.arm){S={box:{},seen:{},due:{},t:0};save();delete b.dataset.arm;b.textContent='Zurückgesetzt';more=false;cur=null;cur=pick();render()}else{b.dataset.arm='1';b.textContent='Wirklich alles löschen? Nochmal klicken'}};
+document.addEventListener('keydown',e=>{
+  if(!quizTab()||!cur||phase!=='rev'||e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT'&&e.target.type==='text')return;
+  if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();$('go')&&$('go').click()}
+});
+// Fortschritt aus dem Terminal-Quiz übernehmen, wenn man zurück ins Fenster kommt
+addEventListener('focus',()=>fetch('/api/state').then(r=>r.json()).then(s=>{S=Object.assign({box:{},seen:{},due:{},t:0},s);renderMeta()}).catch(()=>{}));
+Promise.all([fetch('/fragen.json').then(r=>r.json()),fetch('/api/state').then(r=>r.json())]).then(([d,s])=>{
+  CH=d.CH;Q=d.Q;F=d.F;S=Object.assign(S,s);cur=pick();render();
+}).catch(()=>{$('card').innerHTML='<p>Server nicht erreichbar. Starte ihn im Terminal mit <b>python3 server.py</b> im Ordner chemie-quiz.</p>'});
+}
+</script>
+</body>
+</html>

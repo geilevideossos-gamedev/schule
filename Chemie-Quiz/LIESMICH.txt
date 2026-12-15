@@ -1,0 +1,66 @@
+CHEMIE-QUIZ
+===========
+
+Alle Fragen aus dem Fragenkatalog (Klima, Tenside, Halogenkohlenwasserstoffe).
+Du schreibst deine Antwort hin, Claude hakt ab, welche Kernpunkte drin waren.
+Was du nicht weißt, kommt öfter dran, bis alles grün ist.
+
+Claude läuft dabei über DEINE eigene Claude-Code-CLI und deinen eigenen Account.
+
+
+1. WAS DU BRAUCHST
+------------------
+- Python 3
+    Mac/Linux: meistens schon da. Test im Terminal:  python3 --version
+    Windows:   von https://www.python.org/downloads/ installieren
+               (beim Installieren "Add Python to PATH" anhaken)
+
+- Claude Code (die CLI) mit eigenem Login
+    Anleitung: https://claude.com/claude-code
+    Danach im Terminal einmal  claude  starten und einloggen.
+    Du brauchst einen Claude-Account mit Pro/Max-Abo oder einen API-Key.
+    Ältere Version? ->  claude update
+
+  Ohne Claude geht es auch: Dann hakst du selbst ab.
+
+
+2. STARTEN
+----------
+Terminal im Ordner "chemie-quiz" öffnen, dann:
+
+  Mit Oberfläche im Browser (empfohlen):
+      python3 server.py
+  (Windows: python server.py)
+  Der Browser öffnet sich auf http://127.0.0.1:8765
+
+  Oder nur im Terminal:
+      python3 quiz.py              Menü
+      python3 quiz.py p k          Prüfungsfragen, Kapitel Klima
+      python3 quiz.py s a          Schnellfragen, alle Kapitel
+      python3 quiz.py status       Fortschritt anzeigen
+  Kapitel: a = alle, k = Klima, t = Tenside, h = Halogen-KW
+  Mit  -m sonnet  korrigiert Sonnet statt Haiku (genauer, etwas langsamer).
+
+
+3. GUT ZU WISSEN
+----------------
+- Dein Fortschritt wird in fortschritt.json gespeichert (wird beim ersten Mal angelegt).
+- Claude bewertet jeden Kernpunkt als richtig, falsch oder fehlt.
+  Nur "richtig" bringt Punkte; ab 80 % richtig gilt die Frage als gewusst.
+- Wenn Claude sich irrt: im Browser auf Richtig / Falsch / Fehlt klicken.
+  Im Terminal die Nummer tippen (schaltet weiter) oder z. B. 3r / 3f / 3x.
+- Die Antworten und Merkhilfen stehen in fragen.json.
+- Achtung: Im Katalog steht, Gelbfieber wird von der Anophelesmücke übertragen.
+  Eigentlich überträgt Anopheles nur Malaria; Gelbfieber kommt von der Aedes-Mücke.
+
+Viel Erfolg beim Test!
+
+
+4. HANDY / BROWSER-VERSION (ohne Python, ohne CLI)
+--------------------------------------------------
+index.html ist eine Web-Version als Claude-Artifact:
+  https://claude.ai/artifact/9fU6DE1omE926QpQxvjgGy
+Am Handy (Claude-App oder Browser) und am Laptop mit demselben Claude-Account öffnen.
+Claude korrigiert direkt in der Seite, der Fortschritt wird im Account gespeichert
+und zwischen den Geräten synchronisiert.
+(ui.html + server.py bleiben die lokale Version mit der Claude-CLI.)

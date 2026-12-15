@@ -1,0 +1,811 @@
+{
+ "CH": {
+  "k": {
+   "s": "Kl",
+   "n": "Klima",
+   "f": "Klima & Atmosphäre",
+   "c": "var(--k)"
+  },
+  "t": {
+   "s": "Te",
+   "n": "Tenside",
+   "f": "Tenside & Waschmittel",
+   "c": "var(--t)"
+  },
+  "h": {
+   "s": "Hk",
+   "n": "Halogen-KW",
+   "f": "Halogenkohlenwasserstoffe",
+   "c": "var(--h)"
+  }
+ },
+ "Q": [
+  {
+   "id": "k1",
+   "c": "k",
+   "q": "Welche Arten von Treibhauseffekten gibt es? Erläutern Sie diese näher.",
+   "p": [
+    "Zwei Arten: <b>natürlicher</b> und <b>anthropogener</b> (vom Menschen verursachter) Treibhauseffekt",
+    "Natürlich: kurzwellige Sonnenstrahlung kommt großteils durch die Atmosphäre und erwärmt die Erdoberfläche",
+    "Die Erde strahlt die Energie als langwellige Wärmestrahlung (<b>Infrarot</b>) ab",
+    "Wasserdampf, CO₂ und Methan nehmen einen Teil auf und strahlen ihn in alle Richtungen ab, auch zurück zur Erde",
+    "Ohne ihn ca. <b>−18 °C statt +15 °C</b> → lebensnotwendig",
+    "Anthropogen: seit der Industrialisierung zusätzliche Treibhausgase (Kohle, Öl, Gas verbrennen, Abholzung, Viehzucht, Dünger)",
+    "Mehr Wärme wird zurückgehalten → zusätzliche Erwärmung = Ursache des heutigen Klimawandels"
+   ],
+   "m": "<b>Rein kurzwellig, raus langwellig:</b> Sonnenlicht kommt kurzwellig rein, die Erde strahlt Infrarot ab, die Gase schicken einen Teil wieder runter. −18 °C ohne, +15 °C mit: 33 °C Unterschied."
+  },
+  {
+   "id": "k2",
+   "c": "k",
+   "q": "Welche klimatischen Veränderungen erwarten Österreich durch den Treibhauseffekt? Was sind ihre Folgen?",
+   "p": [
+    "Seit 1900 ca. <b>+3,1 °C</b>, mehr als doppelt so viel wie im globalen Schnitt",
+    "Veränderung: mehr Hitzetage und Tropennächte, längere Hitzewellen",
+    "Veränderung: weniger Schnee, kürzere Winter",
+    "Veränderung: mehr Dürren und gleichzeitig mehr Starkregen",
+    "Veränderung: Gletscherschmelze, Permafrost taut auf",
+    "Folge: mehr Hochwasser, Muren, Steinschlag, Felsstürze",
+    "Folge: Ernteausfälle durch Trockenheit, v. a. im Osten",
+    "Folge: Fichtenwälder leiden, Borkenkäfer breitet sich aus",
+    "Folge: Skigebiete in tieferen Lagen werden unrentabel",
+    "Folge: Hitzestress für ältere Menschen, neue Arten wie die Tigermücke",
+    "Folge: Gletscher fallen als Wasserspeicher weg, Wasserkraft hat im Sommer weniger Wasser"
+   ],
+   "m": "<b>Reise durch Österreich</b> für die Folgen: Berg (Muren) → Feld (Ernte) → Wald (Borkenkäfer) → Piste (Ski) → Mensch (Hitze, Tigermücke) → Kraftwerk (Gletscher, Wasserkraft). Veränderungen: heiß, schneearm, zu trocken und zu nass, Eis weg."
+  },
+  {
+   "id": "k3",
+   "c": "k",
+   "q": "Welche Treibhausgase gibt es? Nennen Sie vier Beispiele inkl. Summenformel.",
+   "p": [
+    "<b>CO₂</b> Kohlenstoffdioxid: Verbrennung fossiler Brennstoffe, Zement, Abholzung",
+    "<b>CH₄</b> Methan: Rinderhaltung, Reisanbau, Mülldeponien",
+    "<b>N₂O</b> Distickstoffmonoxid (Lachgas): Stickstoffdünger",
+    "<b>H₂O</b> Wasserdampf: Verdunstung"
+   ],
+   "m": "Die vier sichersten: <b>CO₂, CH₄, N₂O, H₂O</b> – „Auto, Kuh, Dünger, Wolke“. Immer Name, Formel und Quelle nennen."
+  },
+  {
+   "id": "k4",
+   "c": "k",
+   "q": "Beschreiben Sie die Entwicklung von CO₂ in der Atmosphäre im letzten Jahrhundert.",
+   "p": [
+    "Vor der Industrialisierung ca. <b>280 ppm</b>, um 1900 ca. 295 ppm",
+    "Seit 1958 Messung am <b>Mauna Loa</b> (Hawaii) = <b>Keeling-Kurve</b>; 1958: 313 ppm",
+    "Frühling 2026: <b>432 ppm</b> = ca. 153 % des vorindustriellen Werts",
+    "Anstieg wird schneller: 1960er ca. 0,9 ppm pro Jahr, letzte 15 Jahre ca. 2,5 ppm pro Jahr",
+    "Eisbohrkerne: in den letzten 800.000 Jahren nie so hoch",
+    "Kurve zackig: Pflanzen der Nordhalbkugel nehmen im Sommer viel CO₂ auf, im Winter wird mehr abgegeben"
+   ],
+   "m": "Zahlenleiter: <b>280 → 295 → 313 → 432 ppm</b> (vorindustriell → 1900 → 1958 → 2026). Tempo: 0,9 → 2,5 ppm pro Jahr. Die Zacken sind die Nordhalbkugel, die im Sommer CO₂ „einatmet“."
+  },
+  {
+   "id": "k5",
+   "c": "k",
+   "q": "Was sind Ozonlöcher? Durch welche Gase entstehen bzw. vergrößern sie sich?",
+   "p": [
+    "Ozonschicht: <b>Stratosphäre</b>, ca. 15–35 km Höhe, filtert einen Großteil der UV-Strahlung",
+    "Ozonloch = Bereich, in dem die Ozonschicht stark ausgedünnt ist",
+    "Am stärksten im <b>antarktischen Frühling</b> (September–November) über dem Südpol",
+    "Folgen: mehr UV, höheres Hautkrebsrisiko, Augenschäden, Schäden an Pflanzen und Plankton",
+    "Gase: <b>FCKW</b> (z. B. CCl₂F₂), <b>Halone</b> (bromhaltig, Feuerlöscher), CCl₄, CH₃Br, zunehmend N₂O",
+    "FCKW steigen in die Stratosphäre, UV-Strahlung spaltet sie → Chlor-Radikale werden frei",
+    "<b>Cl + O₃ → ClO + O₂</b> und <b>ClO + O → Cl + O₂</b>",
+    "Chlor wird nicht verbraucht = <b>Katalysator</b>; ein Cl zerstört bis zu 100.000 O₃"
+   ],
+   "m": "Chlor ist ein <b>Pac-Man</b>: frisst O₃, spuckt O₂ aus und kommt unverändert zurück. Deshalb Katalysator und bis zu 100.000 Ozonmoleküle."
+  },
+  {
+   "id": "k6",
+   "c": "k",
+   "q": "Beschreiben Sie den Einfluss des Golfstroms auf Europa. Wieso wird dieser schwächer?",
+   "p": [
+    "Warme Meeresströmung aus dem <b>Golf von Mexiko</b>, entlang der US-Ostküste, als Nordatlantikstrom nach Europa; Teil der <b>AMOC</b> (atlantische Umwälzströmung)",
+    "Bringt viel Wärme nach Norden → West- und Nordeuropa mehrere Grad wärmer als gleiche Breite anderswo",
+    "Beispiel: norwegische Häfen im Winter eisfrei, Kanada auf gleicher Breite viel kälter; Klima milder und feuchter",
+    "Antrieb: im Nordatlantik kühlt das Wasser ab, ist salzreich und schwer, sinkt ab und zieht warmes Wasser nach = <b>thermohaline Zirkulation</b>",
+    "Schwächer, weil Grönlandeis schmilzt und es mehr regnet → <b>weniger Salz</b>",
+    "und weil das Oberflächenwasser <b>wärmer</b> ist → beides macht das Wasser leichter, es sinkt schlechter ab"
+   ],
+   "m": "<b>Thermo-halin = Wärme + Salz.</b> Die Pumpe läuft, solange das Wasser im Norden kalt und salzig, also schwer, ist und absinkt. Süßer und wärmer heißt leichter, dann stottert die Pumpe."
+  },
+  {
+   "id": "k7",
+   "c": "k",
+   "q": "Welche Maßnahmen kann man treffen, um dem Klimawandel entgegenzuwirken?",
+   "p": [
+    "<b>Energie:</b> erneuerbare Energie (Wasser, Wind, Photovoltaik), sparen, effizienter nutzen",
+    "<b>Verkehr:</b> Öffis und Bahn ausbauen (Klimaticket), Rad, E-Mobilität, weniger fliegen",
+    "<b>Gebäude:</b> Wärmedämmung, Öl- und Gasheizungen durch Wärmepumpen oder Fernwärme ersetzen",
+    "<b>Ernährung & Landwirtschaft:</b> weniger Fleisch, regional und saisonal, weniger wegwerfen, weniger Dünger",
+    "<b>Natur als CO₂-Speicher:</b> aufforsten, Wälder erhalten, Moore wiedervernässen",
+    "<b>Politik:</b> CO₂-Bepreisung, Emissionshandel, Pariser Abkommen (unter 2 °C, möglichst 1,5 °C), Österreich klimaneutral bis 2040",
+    "<b>Kreislaufwirtschaft:</b> reparieren, wiederverwenden, recyceln"
+   ],
+   "m": "<b>„Eva verkauft gern Erdbeeren nach Paris und Köln“</b> = Energie, Verkehr, Gebäude, Ernährung, Natur, Politik, Kreislaufwirtschaft."
+  },
+  {
+   "id": "t1",
+   "c": "t",
+   "q": "Was sind Tenside, wie sind sie aufgebaut und wie verhalten sie sich in Wasser?",
+   "p": [
+    "Verbindungen mit einem <b>polaren (hydrophilen)</b> und einem <b>unpolaren (hydrophoben, lipophilen)</b> Molekülteil",
+    "Hydrophober Teil: unpolare Kohlenwasserstoffkette mit ca. <b>10–20 C-Atomen</b>",
+    "Hydrophiler Teil: polarer Kopf, vier mögliche Bauarten",
+    "An der Grenzfläche Wasser/Luft reichern sie sich an → <b>Oberflächenspannung</b> sinkt stark",
+    "Im Inneren des Wassers: einige Nanometer große Agglomerate = <b>Kugel- oder Stabmicellen</b>",
+    "Micellen streuen Licht → Lösung ist trüb (Opazität) = <b>Tyndalleffekt</b>"
+   ],
+   "m": "<b>Streichholz-Bild:</b> Kopf liebt Wasser, Schwanz hasst Wasser. An der Oberfläche strecken die Schwänze in die Luft; im Wasser verstecken sie sich in einer Kugel mit den Köpfen nach außen: der Micelle."
+  },
+  {
+   "id": "t2",
+   "c": "t",
+   "q": "Wie entsteht Schaum und in welchen Schritten läuft der Waschvorgang ab?",
+   "p": [
+    "Schaum: Tensidlösung wird mit einem Gas (Luft) vermischt",
+    "Tenside senken die Grenzflächenspannung → sehr große Oberfläche wird möglich",
+    "Schaumblase = dünne Wasserhaut (<b>Lamelle</b>), auf beiden Seiten von Tensidmolekülen stabilisiert",
+    "1. Oberflächenspannung des Wassers senken",
+    "2. Gewebe benetzen",
+    "3. Schmutz ablösen",
+    "4. Schmutz in feinste Teilchen zerteilen (<b>emulgieren und dispergieren</b>)",
+    "5. Waschlauge ausspülen"
+   ],
+   "m": "Die 5 Schritte S-B-A-Z-A: <b>„Sonja bügelt am zehnten April“</b> = Senken, Benetzen, Ablösen, Zerteilen, Ausspülen."
+  },
+  {
+   "id": "t3",
+   "c": "t",
+   "q": "Welche vier Tensidarten unterscheidet man? Nennen Sie jeweils Ladung, Beispiele sowie Eigenschaften oder Einsatzgebiete.",
+   "p": [
+    "<b>Anionisch (−):</b> Seifen R–COO⁻, Alkylbenzensulfonate R–SO₃⁻ (wirtschaftlich wichtigste), Fettalkoholsulfate R–O–SO₃⁻ (z. B. Natriumlaurylsulfat); in Vollwaschmitteln (LAS, FAS)",
+    "<b>Kationisch (+):</b> quartäre Ammoniumverbindungen; Weichspüler, Trocknungshilfe in Autowaschanlagen (hydrophob)",
+    "<b>Amphoter (+ und −):</b> Betaine (Carboxy- + quartäre Ammoniumgruppe), Phosphatidylcholin; bessere Hautverträglichkeit",
+    "<b>Nichtionisch (ungeladen):</b> Polyalkylenglycolether, Fettalkohole, kurzkettige Polyoxyethylene; hautverträglich, Körperpflege und Vollwaschmittel"
+   ],
+   "m": "<b>Kation = Katze</b> (positiv, kuschelig) → Weichspüler. <b>Anion</b> = negativ = die Arbeitstiere im Waschmittel. <b>Amphoter</b> = beides, wie eine Amphibie. <b>Nichtionisch</b> = neutral. Die letzten zwei sind die hautfreundlichen."
+  },
+  {
+   "id": "t4",
+   "c": "t",
+   "q": "Welches Umweltproblem verursachten frühe synthetische Tenside und wie wurde es gelöst?",
+   "p": [
+    "Nach dem 2. Weltkrieg bis Mitte der 1960er: <b>Tetrapropylenbenzensulfonat (TPS)</b> häufigstes Tensid",
+    "Billig aus Erdöl, aber im Molekül <b>stark verzweigt</b>",
+    "Verzweigt → biologisch schlecht abbaubar → <b>Schaumberge</b> in Flüssen und Seen",
+    "Lösung: <b>lineare Alkylbenzensulfonate (LAS)</b>, biologisch viel besser abbaubar"
+   ],
+   "m": "Bakterien knabbern gerade Ketten gut ab, an Verzweigungen bleiben sie hängen. Verzweigt (TPS) = Schaumberg, linear (LAS) = abbaubar."
+  },
+  {
+   "id": "t5",
+   "c": "t",
+   "q": "Wie werden Seifen hergestellt? Erläutern Sie die Verseifung (inkl. Reaktionsgleichung) sowie den Unterschied zwischen Kern- und Schmierseife.",
+   "p": [
+    "Seifen = <b>Natrium- oder Kaliumsalze langkettiger Fettsäuren</b>",
+    "Aus pflanzlichen und tierischen Ölen und Fetten durch alkalische Esterspaltung = <b>Verseifung</b>",
+    "<b>Fett (Triglycerid) + 3 NaOH → Glycerin + 3 R–COO⁻ Na⁺</b> (z. B. C₁₇H₃₅–COO⁻ Na⁺)",
+    "Industriell: Fette mit Heißdampf in Fettsäuren und Glycerin spalten, Glycerin abtrennen, Fettsäuren reinigen, dann mit Natron- oder Kalilauge zum Salz",
+    "<b>Kernseife:</b> Natriumsalze, mit Natronlauge NaOH",
+    "<b>Schmierseife:</b> Kaliumsalze, mit Kalilauge KOH"
+   ],
+   "m": "Schmierseife ist weich wie <b>K</b>netmasse: <b>K</b>alium, <b>K</b>OH. Kernseife ist der harte Kern: Natrium. Verseifung = Ester + Lauge → Alkohol (Glycerin) + Salz (Seife)."
+  },
+  {
+   "id": "t6",
+   "c": "t",
+   "q": "Welche Vor- und Nachteile haben klassische Seifen beim Waschen?",
+   "p": [
+    "Vorteil: biologisch gut abbaubar",
+    "Nachteil: stark alkalisch → Hautreizungen",
+    "Nachteil: in hartem Wasser mit Ca²⁺/Mg²⁺ unlösliche <b>Kalkseifen</b> → Grauschleier auf der Wäsche",
+    "Nachteil: im sauren Milieu freie Fettsäuren → weniger Waschaktivität, Flecken",
+    "Nachteil: schäumen sehr stark"
+   ],
+   "m": "<b>Ein Plus</b> (abbaubar), <b>vier Minus</b>: Haut, Kalk, Säure, Schaum."
+  },
+  {
+   "id": "t7",
+   "c": "t",
+   "q": "Wie wirken Tenside, Wasserenthärter und Waschalkalien in einem Vollwaschmittel zusammen?",
+   "p": [
+    "<b>Tenside:</b> LAS, FAS und nichtionische Tenside lösen den Schmutz",
+    "<b>Wasserenthärter:</b> Zeolith A (synthetisches Natrium-Aluminium-Silicat, Handelsname <b>Sasil</b>)",
+    "Zeolith tauscht Ca²⁺/Mg²⁺ gegen Na⁺ → keine Kalkablagerungen, Tenside bleiben wirksam",
+    "<b>[Zeolith · 2 Na⁺] + Ca²⁺ → [Zeolith · Ca²⁺] + 2 Na⁺</b>",
+    "<b>Waschalkali:</b> Soda Na₂CO₃ → pH steigt, Faser quillt auf, Schmutz löst sich leichter"
+   ],
+   "m": "<b>Zeolith = Wechselstube:</b> nimmt 1 Ca²⁺ und gibt dafür 2 Na⁺ heraus, die Ladung bleibt gleich. Soda macht basisch, die Faser quillt, der Schmutz geht leichter raus."
+  },
+  {
+   "id": "t8",
+   "c": "t",
+   "q": "Welche Aufgaben erfüllen Bleichmittel, Bleichaktivatoren, Enzyme und optische Aufheller im Vollwaschmittel?",
+   "p": [
+    "<b>Bleichmittel:</b> zerstören farbige Flecken (Obst, Rotwein, Tinte) oxidativ, die Tenside nicht lösen können",
+    "Natriumperborat spaltet ab ca. <b>60 °C H₂O₂</b> ab (zerfällt in O₂ und H₂O)",
+    "<b>Bleichaktivator TAED</b> (Tetraacetylethylendiamin): bleicht schon bei niedriger Temperatur",
+    "<b>TAED + 2 H₂O₂ → N,N’-Diacetylethylendiamin + 2 CH₃–CO–O–OH</b> (Peroxyessigsäure)",
+    "<b>Enzyme</b> spalten Schmutz schon bei niedriger Temperatur: Proteasen → Eiweiß, Amylasen → Kohlenhydrate, Lipasen → Fette",
+    "<b>Cellulasen</b> entfernen winzige Cellulosefasern → Farben wirken frischer",
+    "<b>Optische Aufheller</b> gegen Vergilbung: Fluoreszenzfarbstoffe absorbieren UV und strahlen sichtbares Licht ab → „strahlend“ weiß"
+   ],
+   "m": "Enzym-Namen verraten das Ziel: <b>Prote</b>ase → Protein, <b>Amyl</b>ase → Amylum (Stärke), <b>Lip</b>ase → Lipid (Fett), <b>Cellul</b>ase → Cellulose. Perborat braucht 60 °C, TAED holt die Bleiche in die Kaltwäsche."
+  },
+  {
+   "id": "h1",
+   "c": "h",
+   "q": "Was sind Halogenkohlenwasserstoffe aus chemischer Sicht, und welche vier Halogene kommen darin vor?",
+   "p": [
+    "Organische Moleküle, bei denen ein oder mehrere <b>H-Atome durch Halogenatome ersetzt</b> sind",
+    "<b>Fluor F, Chlor Cl, Brom Br, Iod I</b>"
+   ],
+   "m": "7. Hauptgruppe von oben nach unten: <b>F – Cl – Br – I</b>."
+  },
+  {
+   "id": "h2",
+   "c": "h",
+   "q": "Nenne typische Eigenschaften von Halogenkohlenwasserstoffen und erkläre, wie sie fachgerecht entsorgt werden müssen.",
+   "p": [
+    "Bei Raumtemperatur meist <b>flüssig</b>",
+    "Schwach polar, <b>lipophil</b> → nicht wasserlöslich, aber gute Lösungsmittel für organische Stoffe",
+    "Schwer bis gar nicht <b>entflammbar</b>",
+    "Chemisch sehr <b>stabil</b> → in der Natur schlecht abbaubar",
+    "Häufig <b>giftig (leberschädigend)</b>, teils krebserregend",
+    "Entsorgung: bei hohen Temperaturen in <b>Sondermüllverbrennungsanlagen</b>, weil schwer entflammbar"
+   ],
+   "m": "Fünf F: <b>flüssig, fettlösend, feuerfest, fast unzerstörbar, fies</b> (Leber). Weil feuerfest, nur heiße Sondermüllverbrennung."
+  },
+  {
+   "id": "h3",
+   "c": "h",
+   "q": "Über welchen Reaktionsmechanismus werden Halogenkohlenwasserstoffe aus Alkanen hergestellt, und welches Abkommen von 1987 regelt die Reduktion ozonschädigender Substanzen?",
+   "p": [
+    "<b>Radikalische Substitution (S<sub>R</sub>)</b>",
+    "<b>Protokoll von Montreal (1987)</b>: langfristige Reduzierung und vollständige Abschaffung ozonschädigender Chemikalien"
+   ],
+   "m": "Kurz zum Ablauf: Licht spaltet Cl₂ in Chlor-Radikale, die ein H am Alkan ersetzen, z. B. CH₄ + Cl₂ → CH₃Cl + HCl. Montreal 1987 ist dasselbe Abkommen wie beim Ozonloch."
+  },
+  {
+   "id": "h4",
+   "c": "h",
+   "q": "Warum wurde Trichlormethan (Chloroform) im 19. Jahrhundert als Narkosemittel eingesetzt und weshalb heute nicht mehr?",
+   "p": [
+    "Angenehmer Geruch und <b>schnell einsetzende Narkosewirkung</b> → im 19. Jh. beliebt (z. B. bei Geburten)",
+    "Anfang des 20. Jh. erkannt: <b>stark toxisch, leberschädigend</b> → seither nicht mehr verwendet"
+   ],
+   "m": "Riecht gut, wirkt schnell → beliebt. Leber kaputt → raus."
+  },
+  {
+   "id": "h5",
+   "c": "h",
+   "q": "Zu welcher Stoffklasse gehören Isofluran, Sevofluran und Desfluran, und welche Vorteile bieten sie?",
+   "p": [
+    "Flurane = <b>fluor- und chlorhalogenierte Ether</b>",
+    "Leicht verdampfbar (flüchtig), <b>unbrennbar</b>, nur geringe Nebenwirkungen"
+   ],
+   "m": "Ether = R–O–R, der Sauerstoff sitzt in der Mitte. Isofluran hat ein Cl, Desfluran an derselben Stelle ein F."
+  },
+  {
+   "id": "h6",
+   "c": "h",
+   "q": "Vergleiche Tetrachlorethen („Per“) und Trichlorethen („Tri“) hinsichtlich Verwendung und Gründen für Ersatzstoffe.",
+   "p": [
+    "<b>Per</b> = Tetrachlorethen Cl₂C=CCl₂: Fettlösemittel für Metallindustrie und <b>chemische Textilreinigung</b> (Pflegesymbol „P“)",
+    "<b>Tri</b> = Trichlorethen Cl₂C=CHCl: früher Fleckenputzmittel, heute wegen <b>Giftigkeit</b> nicht mehr erlaubt",
+    "Ersatz: Gemische aus <b>n-Alkanen und Alkoholen</b> → weniger gesundheitsschädlich, aber leicht entzündlich"
+   ],
+   "m": "<b>Per</b> = das „P“ auf dem Pflegeetikett. Tetra = 4 Cl, Tri = 3 Cl + 1 H."
+  },
+  {
+   "id": "h7",
+   "c": "h",
+   "q": "Wofür wurde DDT eingesetzt, und welche Folgen führten zu seinem Verbot in den 1970er-Jahren?",
+   "p": [
+    "Erfolgreich gegen Tropenkrankheiten: <b>Malaria</b> und Gelbfieber (Überträger laut Unterlage: Anophelesmücke)",
+    "Sehr umweltstabil → <b>reichert sich in der Nahrungskette an</b>, v. a. in fettreichen Lebensmitteln",
+    "Wirkt <b>hormonähnlich</b> → Greifvögel: dünnere Eierschalen, starke Bestandseinbrüche",
+    "<b>Krebsverdacht</b> beim Menschen"
+   ],
+   "m": "Name zerlegen: Di-chlor-di-phenyl-tri-chlor-ethan → 2 Benzolringe mit je 1 Cl, dazu eine CCl₃-Gruppe = 5 Cl. Kette: Mücke → Fett → Greifvogel → Mensch. (Streng genommen überträgt Anopheles nur Malaria, Gelbfieber kommt von der Aedes-Mücke.)"
+  },
+  {
+   "id": "h8",
+   "c": "h",
+   "q": "Weitere historische Pestizide und chlorierte Schadstoffe: Agent Orange, TCDD-Dioxin, Lindan.",
+   "p": [
+    "<b>Agent Orange</b> (2,4-D & 2,4,5-T): chlorhaltige Phenoxyessigsäure-Verbindungen, sehr wirksame Herbizide, Entlaubungsmittel im <b>Vietnamkrieg</b>, heute nicht mehr zugelassen",
+    "<b>TCDD-Dioxin („Sevesogift“)</b>: 2,3,7,8-Tetrachlordibenzodioxin, hochgiftiges Nebenprodukt bei der Herstellung chlorierter Phenoxyessigsäure-Herbizide",
+    "<b>Lindan</b> (γ-Hexachlorcyclohexan): hochgiftiges, umweltgefährdendes Insektizid, Pflanzenschutz und v. a. <b>Holzschutzmittel</b>, heute verboten"
+   ],
+   "m": "<b>Strukturen in Worten:</b> 2,4,5-T = Benzolring mit 3 Cl und –O–CH₂–COOH. TCDD = zwei Benzolringe, über zwei O-Brücken verbunden, außen je 2 Cl. Lindan = Cyclohexanring mit einem Cl an jedem der 6 C. Der Name kommt vom Chemieunfall in Seveso (Italien, 1976)."
+  },
+  {
+   "id": "h9",
+   "c": "h",
+   "q": "Unterschied FCKW und CFK? Wofür wurden FCKW und Halone eingesetzt, welche Alternativen gibt es heute?",
+   "p": [
+    "<b>FCKW</b> (IUPAC: CFKW): H-Atome von Methan- oder Ethanderivaten <b>teilweise oder vollständig</b> durch F und Cl ersetzt",
+    "<b>CFK</b> (Chlorfluorkohlenstoffe): <b>sämtliche</b> H-Atome durch Halogene ersetzt",
+    "FCKW (z. B. Freon): <b>Treibgase und Kältemittel</b>",
+    "<b>Halone</b> (bromhaltig): Feuerlöschmittel",
+    "Beide zerstören die Ozonschicht → weitgehend verboten",
+    "Ersatz: <b>Propan, Butan, Pentan, Ammoniak, CO₂</b>"
+   ],
+   "m": "<b>CFK = komplett</b> ohne H. Ersatz = die Campingkocher-Gase (Propan, Butan, Pentan) plus Ammoniak und CO₂."
+  },
+  {
+   "id": "h10",
+   "c": "h",
+   "q": "Warum muss PVC bei hohen Temperaturen in Spezialanlagen verbrannt werden, und wie sieht die Polymerisation zum PVC aus?",
+   "p": [
+    "Bei zu niedriger Temperatur entstehen ätzendes <b>Hydrogenchlorid (HCl)</b> und hochgiftige <b>Dioxine</b>",
+    "Deshalb: stofflich recyceln oder in Hochtemperatur-Verbrennungsanlagen entsorgen",
+    "Monomer: <b>Vinylchlorid (Chlorethen)</b> H₂C=CHCl",
+    "<b>n H₂C=CHCl → [–CH₂–CHCl–]ₙ</b> (Polyvinylchlorid)"
+   ],
+   "m": "PVC = Poly-Vinyl-Chlorid: viele Vinylchloride hintereinander. Zu kalt verbrannt: HCl + Dioxine."
+  },
+  {
+   "id": "h11",
+   "c": "h",
+   "q": "Warum können Weichmacher wie Phthalate und PCB aus Weich-PVC entweichen, und welche Risiken bergen sie?",
+   "p": [
+    "Äußere Weichmacher sind <b>nicht kovalent</b> ins Polymer eingebunden",
+    "Nur Wechselwirkung über polare Gruppen mit dem PVC → sie können <b>ausdampfen</b> („Neuwagengeruch“)",
+    "Aufnahme über Atmung, Nahrung oder Haut",
+    "Entwicklungs- und reproduktionshemmend, stören den <b>Hormonhaushalt</b>, weniger Spermien"
+   ],
+   "m": "Weichmacher sind nicht festgeschraubt, sie liegen nur lose zwischen den Ketten und wandern deshalb raus."
+  },
+  {
+   "id": "h12",
+   "c": "h",
+   "q": "Nenne drei Materialeigenschaften von PTFE (Teflon) und erkläre das Prinzip einer PTFE-Membran (Gore-Tex).",
+   "p": [
+    "Ausgezeichnete <b>Chemikalienbeständigkeit</b>",
+    "Sehr geringer <b>Reibungskoeffizient</b>",
+    "Extrem niedrige <b>Oberflächenspannung</b>",
+    "Gore-Tex: PTFE mechanisch expandiert → <b>mikroporöse Membran</b>",
+    "<b>Wasserundurchlässig</b> (Regenschutz), aber <b>dampfdiffusionsoffen</b> (Schweiß entweicht als Wasserdampf)"
+   ],
+   "m": "<b>Bratpfanne:</b> nichts reagiert, nichts reibt, nichts haftet = die drei Eigenschaften. Gore-Tex: Poren zu klein für Regentropfen, groß genug für Wasserdampf."
+  }
+ ],
+ "F": [
+  {
+   "id": "f0",
+   "c": "k",
+   "q": "Wie warm wäre die Erde ohne natürlichen Treibhauseffekt?",
+   "a": "ca. −18 °C statt +15 °C"
+  },
+  {
+   "id": "f1",
+   "c": "k",
+   "q": "Welche Strahlung kommt von der Sonne, welche gibt die Erde ab?",
+   "a": "Sonne: kurzwellig · Erde: langwellige Wärmestrahlung (Infrarot)"
+  },
+  {
+   "id": "f2",
+   "c": "k",
+   "q": "Um wie viel ist es in Österreich seit 1900 wärmer geworden?",
+   "a": "ca. 3,1 °C, mehr als doppelt so viel wie global"
+  },
+  {
+   "id": "f3",
+   "c": "k",
+   "q": "Warum erwärmt sich Österreich stärker als der globale Schnitt?",
+   "a": "Landmassen erwärmen sich stärker als Ozeane"
+  },
+  {
+   "id": "f4",
+   "c": "k",
+   "q": "Erwärmungstempo in Österreich seit den 1980ern?",
+   "a": "ca. 0,5 °C pro Jahrzehnt"
+  },
+  {
+   "id": "f5",
+   "c": "k",
+   "q": "Summenformel von Methan, und woher kommt es?",
+   "a": "CH₄ – Rinderhaltung, Reisanbau, Mülldeponien"
+  },
+  {
+   "id": "f6",
+   "c": "k",
+   "q": "Summenformel von Lachgas, und woher kommt es?",
+   "a": "N₂O (Distickstoffmonoxid) – Stickstoffdünger"
+  },
+  {
+   "id": "f7",
+   "c": "k",
+   "q": "Was ist SF₆, und wofür wird es verwendet?",
+   "a": "Schwefelhexafluorid – Isoliergas in Hochspannungsanlagen"
+  },
+  {
+   "id": "f8",
+   "c": "k",
+   "q": "CO₂-Gehalt vor der Industrialisierung und um 1900?",
+   "a": "ca. 280 ppm · um 1900 ca. 295 ppm"
+  },
+  {
+   "id": "f9",
+   "c": "k",
+   "q": "Wo und seit wann wird CO₂ gemessen? Wert am Anfang? Name der Kurve?",
+   "a": "Mauna Loa (Hawaii), seit 1958 · 313 ppm · Keeling-Kurve"
+  },
+  {
+   "id": "f10",
+   "c": "k",
+   "q": "CO₂-Gehalt im Frühling 2026?",
+   "a": "432 ppm, ca. 153 % des vorindustriellen Werts"
+  },
+  {
+   "id": "f11",
+   "c": "k",
+   "q": "Wie schnell steigt CO₂, früher und heute?",
+   "a": "1960er ca. 0,9 ppm pro Jahr · letzte 15 Jahre ca. 2,5 ppm pro Jahr"
+  },
+  {
+   "id": "f12",
+   "c": "k",
+   "q": "Warum ist die Keeling-Kurve zackig?",
+   "a": "Pflanzen der Nordhalbkugel nehmen im Sommer CO₂ auf → Höchstwert im Frühling, Tiefstwert im Herbst"
+  },
+  {
+   "id": "f13",
+   "c": "k",
+   "q": "Was zeigen Eisbohrkerne über das heutige CO₂?",
+   "a": "So hoch war es in den letzten 800.000 Jahren nie"
+  },
+  {
+   "id": "f14",
+   "c": "k",
+   "q": "In welcher Schicht und Höhe liegt die Ozonschicht?",
+   "a": "Stratosphäre, ca. 15–35 km"
+  },
+  {
+   "id": "f15",
+   "c": "k",
+   "q": "Wann und wo ist das Ozonloch am stärksten?",
+   "a": "im antarktischen Frühling (September–November) über dem Südpol"
+  },
+  {
+   "id": "f16",
+   "c": "k",
+   "q": "Die zwei Reaktionsgleichungen des Ozonabbaus?",
+   "a": "Cl + O₃ → ClO + O₂ · ClO + O → Cl + O₂"
+  },
+  {
+   "id": "f17",
+   "c": "k",
+   "q": "Wie viele Ozonmoleküle kann ein Chloratom zerstören, und warum so viele?",
+   "a": "bis zu 100.000 – Chlor wird nicht verbraucht (Katalysator)"
+  },
+  {
+   "id": "f18",
+   "c": "k",
+   "q": "Welches Abkommen verbot FCKW? Wann erholt sich das Ozonloch?",
+   "a": "Montreal-Protokoll 1987 · über der Antarktis ca. 2060–2070"
+  },
+  {
+   "id": "f19",
+   "c": "k",
+   "q": "Was bedeutet „thermohaline Zirkulation“?",
+   "a": "Strömung, angetrieben von Temperatur (thermo) und Salz (halin): kaltes, salziges Wasser sinkt ab und zieht warmes nach"
+  },
+  {
+   "id": "f20",
+   "c": "k",
+   "q": "Wofür steht AMOC?",
+   "a": "atlantische Umwälzströmung – der Golfstrom ist ein Teil davon"
+  },
+  {
+   "id": "f21",
+   "c": "k",
+   "q": "Zwei Gründe, warum der Golfstrom schwächer wird?",
+   "a": "weniger Salz (Grönlandeis schmilzt, mehr Regen) und wärmeres Oberflächenwasser → leichter, sinkt schlechter ab"
+  },
+  {
+   "id": "f22",
+   "c": "k",
+   "q": "Ziele des Pariser Abkommens und Österreichs?",
+   "a": "Paris: unter 2 °C, möglichst 1,5 °C · Österreich: klimaneutral bis 2040"
+  },
+  {
+   "id": "f23",
+   "c": "t",
+   "q": "Wie lang ist die hydrophobe Kette eines Tensids?",
+   "a": "unpolare Kohlenwasserstoffkette mit ca. 10–20 C-Atomen"
+  },
+  {
+   "id": "f24",
+   "c": "t",
+   "q": "Was sind Micellen?",
+   "a": "einige Nanometer große Tensid-Agglomerate im Wasser: Kugel- oder Stabmicellen"
+  },
+  {
+   "id": "f25",
+   "c": "t",
+   "q": "Warum sind Tensidlösungen trüb?",
+   "a": "Licht wird an den Micellen gestreut: Tyndalleffekt (Opazität)"
+  },
+  {
+   "id": "f26",
+   "c": "t",
+   "q": "Woraus besteht eine Schaumblase?",
+   "a": "dünne Wasserhaut (Lamelle), beidseitig von Tensidmolekülen stabilisiert"
+  },
+  {
+   "id": "f27",
+   "c": "t",
+   "q": "Die 5 Schritte des Waschvorgangs?",
+   "a": "Oberflächenspannung senken → Gewebe benetzen → Schmutz ablösen → zerteilen (emulgieren, dispergieren) → ausspülen"
+  },
+  {
+   "id": "f28",
+   "c": "t",
+   "q": "Beispiele für wasserlöslichen und wasserunlöslichen Schmutz?",
+   "a": "löslich: Salze, Harnstoff · unlöslich: Eiweiß, Kohlenhydrate, Fett, Ruß"
+  },
+  {
+   "id": "f29",
+   "c": "t",
+   "q": "Ladung und hydrophile Gruppe einer Seife?",
+   "a": "anionisch (−) · Carboxylatgruppe R–COO⁻"
+  },
+  {
+   "id": "f30",
+   "c": "t",
+   "q": "Was ist LAS, welche Gruppe hat es?",
+   "a": "lineare Alkylbenzensulfonate, R–SO₃⁻ – anionisch, wirtschaftlich am wichtigsten"
+  },
+  {
+   "id": "f31",
+   "c": "t",
+   "q": "Was ist FAS? Ein Beispiel?",
+   "a": "Fettalkoholsulfate R–O–SO₃⁻, z. B. Natriumlaurylsulfat (Natriumdodecylsulfat)"
+  },
+  {
+   "id": "f32",
+   "c": "t",
+   "q": "Kationische Tenside: Beispiel und Einsatz?",
+   "a": "quartäre Ammoniumverbindungen – Weichspüler, Trocknungshilfe in Autowaschanlagen"
+  },
+  {
+   "id": "f33",
+   "c": "t",
+   "q": "Amphotere Tenside: Beispiele und Vorteil?",
+   "a": "Betaine, Phosphatidylcholin – bessere Hautverträglichkeit"
+  },
+  {
+   "id": "f34",
+   "c": "t",
+   "q": "Nichtionische Tenside: Beispiele und Einsatz?",
+   "a": "Polyalkylenglycolether, Fettalkohole, Polyoxyethylene – Körperpflege und Vollwaschmittel"
+  },
+  {
+   "id": "f35",
+   "c": "t",
+   "q": "Was war TPS, und welches Problem machte es?",
+   "a": "Tetrapropylenbenzensulfonat – stark verzweigt, schlecht abbaubar → Schaumberge in Flüssen"
+  },
+  {
+   "id": "f36",
+   "c": "t",
+   "q": "Reaktionsgleichung der Verseifung?",
+   "a": "Fett (Triglycerid) + 3 NaOH → Glycerin + 3 R–COO⁻ Na⁺"
+  },
+  {
+   "id": "f37",
+   "c": "t",
+   "q": "Kernseife oder Schmierseife: welches Salz, welche Lauge?",
+   "a": "Kernseife: Natriumsalze, NaOH · Schmierseife: Kaliumsalze, KOH"
+  },
+  {
+   "id": "f38",
+   "c": "t",
+   "q": "Was sind Kalkseifen?",
+   "a": "unlösliche Salze aus Seife und Ca²⁺/Mg²⁺ in hartem Wasser → Grauschleier"
+  },
+  {
+   "id": "f39",
+   "c": "t",
+   "q": "Welcher Wasserenthärter steckt im Vollwaschmittel? Handelsname?",
+   "a": "Zeolith A (Natrium-Aluminium-Silicat), Handelsname Sasil"
+  },
+  {
+   "id": "f40",
+   "c": "t",
+   "q": "Reaktionsgleichung des Zeoliths?",
+   "a": "[Zeolith · 2 Na⁺] + Ca²⁺ → [Zeolith · Ca²⁺] + 2 Na⁺"
+  },
+  {
+   "id": "f41",
+   "c": "t",
+   "q": "Welches Waschalkali, und was bewirkt es?",
+   "a": "Soda Na₂CO₃ – pH steigt, Faser quillt auf, Schmutz löst sich leichter"
+  },
+  {
+   "id": "f42",
+   "c": "t",
+   "q": "Welches Bleichmittel, ab welcher Temperatur, was spaltet es ab?",
+   "a": "Natriumperborat – ab ca. 60 °C – H₂O₂ (zerfällt in O₂ und H₂O)"
+  },
+  {
+   "id": "f43",
+   "c": "t",
+   "q": "TAED: ausgeschrieben und Aufgabe?",
+   "a": "Tetraacetylethylendiamin – Bleichaktivator: bildet mit H₂O₂ Peroxyessigsäure, bleicht schon bei niedriger Temperatur"
+  },
+  {
+   "id": "f44",
+   "c": "t",
+   "q": "Was spalten Protease, Amylase, Lipase?",
+   "a": "Protease: Eiweiß · Amylase: Kohlenhydrate · Lipase: Fette"
+  },
+  {
+   "id": "f45",
+   "c": "t",
+   "q": "Wozu sind Cellulasen im Waschmittel?",
+   "a": "entfernen winzige Cellulosefasern → Farben wirken frischer"
+  },
+  {
+   "id": "f46",
+   "c": "t",
+   "q": "Wie wirken optische Aufheller?",
+   "a": "Fluoreszenzfarbstoffe: absorbieren UV, strahlen sichtbares Licht ab → strahlend weiß statt vergilbt"
+  },
+  {
+   "id": "f47",
+   "c": "t",
+   "q": "Temperaturbereich eines Vollwaschmittels?",
+   "a": "20 bis 95 °C, für fast alle Gewebe"
+  },
+  {
+   "id": "f48",
+   "c": "h",
+   "q": "Die vier Halogene in Halogenkohlenwasserstoffen?",
+   "a": "Fluor F, Chlor Cl, Brom Br, Iod I"
+  },
+  {
+   "id": "f49",
+   "c": "h",
+   "q": "Wie entsorgt man Halogenkohlenwasserstoffe, und warum so?",
+   "a": "bei hohen Temperaturen in Sondermüllverbrennungsanlagen, weil schwer entflammbar"
+  },
+  {
+   "id": "f50",
+   "c": "h",
+   "q": "Mechanismus der Herstellung aus Alkanen?",
+   "a": "radikalische Substitution (S<sub>R</sub>)"
+  },
+  {
+   "id": "f51",
+   "c": "h",
+   "q": "Chloroform: chemischer Name, und warum kein Narkosemittel mehr?",
+   "a": "Trichlormethan – stark giftig, leberschädigend"
+  },
+  {
+   "id": "f52",
+   "c": "h",
+   "q": "Stoffklasse von Isofluran, Sevofluran, Desfluran, und Vorteile?",
+   "a": "fluor- und chlorhalogenierte Ether – flüchtig, unbrennbar, wenig Nebenwirkungen"
+  },
+  {
+   "id": "f53",
+   "c": "h",
+   "q": "„Per“: Name, Formel, Verwendung?",
+   "a": "Tetrachlorethen Cl₂C=CCl₂ – Fettlöser für Metallindustrie und chemische Reinigung (Pflegesymbol „P“)"
+  },
+  {
+   "id": "f54",
+   "c": "h",
+   "q": "„Tri“: Name, Formel, heutiger Status?",
+   "a": "Trichlorethen Cl₂C=CHCl – früher Fleckenputzmittel, wegen Giftigkeit verboten"
+  },
+  {
+   "id": "f55",
+   "c": "h",
+   "q": "Woraus bestehen moderne Fleckenputzmittel? Nachteil?",
+   "a": "n-Alkane und Alkohole – weniger giftig, aber leicht entzündlich"
+  },
+  {
+   "id": "f56",
+   "c": "h",
+   "q": "DDT ausgeschrieben, und wogegen wurde es eingesetzt?",
+   "a": "Dichlordiphenyltrichlorethan – gegen Malaria und Gelbfieber (Anophelesmücke)"
+  },
+  {
+   "id": "f57",
+   "c": "h",
+   "q": "Warum wurde DDT verboten?",
+   "a": "reichert sich in der Nahrungskette an, hormonähnlich (dünne Eierschalen bei Greifvögeln), Krebsverdacht"
+  },
+  {
+   "id": "f58",
+   "c": "h",
+   "q": "Was ist Agent Orange?",
+   "a": "2,4-D und 2,4,5-T: chlorhaltige Phenoxyessigsäuren, Herbizide, Entlaubungsmittel im Vietnamkrieg"
+  },
+  {
+   "id": "f59",
+   "c": "h",
+   "q": "Was ist das „Sevesogift“?",
+   "a": "TCDD = 2,3,7,8-Tetrachlordibenzodioxin, hochgiftiges Nebenprodukt der Herbizid-Herstellung"
+  },
+  {
+   "id": "f60",
+   "c": "h",
+   "q": "Was ist Lindan?",
+   "a": "γ-Hexachlorcyclohexan – Insektizid, v. a. in Holzschutzmitteln, heute verboten"
+  },
+  {
+   "id": "f61",
+   "c": "h",
+   "q": "Unterschied FCKW und CFK?",
+   "a": "FCKW: H teilweise oder ganz durch F und Cl ersetzt · CFK: sämtliche H durch Halogene ersetzt"
+  },
+  {
+   "id": "f62",
+   "c": "h",
+   "q": "Was sind Halone, und wofür wurden sie verwendet?",
+   "a": "bromhaltige Halogenkohlenwasserstoffe – Feuerlöschmittel"
+  },
+  {
+   "id": "f63",
+   "c": "h",
+   "q": "Ersatzstoffe für FCKW?",
+   "a": "Propan, Butan, Pentan, Ammoniak, CO₂"
+  },
+  {
+   "id": "f64",
+   "c": "h",
+   "q": "Formeln von Freon-11, Freon-12, Freon-113?",
+   "a": "CCl₃F · CCl₂F₂ · C₂Cl₃F₃"
+  },
+  {
+   "id": "f65",
+   "c": "h",
+   "q": "Was entsteht, wenn PVC zu kalt verbrennt?",
+   "a": "ätzendes Hydrogenchlorid (HCl) und hochgiftige Dioxine"
+  },
+  {
+   "id": "f66",
+   "c": "h",
+   "q": "Polymerisation zu PVC?",
+   "a": "n H₂C=CHCl (Vinylchlorid, Chlorethen) → [–CH₂–CHCl–]ₙ"
+  },
+  {
+   "id": "f67",
+   "c": "h",
+   "q": "Warum entweichen Weichmacher aus Weich-PVC?",
+   "a": "nicht kovalent gebunden, nur über polare Gruppen angelagert → dampfen aus („Neuwagengeruch“)"
+  },
+  {
+   "id": "f68",
+   "c": "h",
+   "q": "Risiken von Phthalaten und PCB, und wo sind sie verboten?",
+   "a": "hormonstörend, entwicklungs- und reproduktionshemmend, weniger Spermien · EU: Babyartikel, Spielzeug · AT: Lebensmittelverpackungen"
+  },
+  {
+   "id": "f69",
+   "c": "h",
+   "q": "Drei Eigenschaften von PTFE (Teflon)?",
+   "a": "sehr chemikalienbeständig · sehr geringe Reibung · extrem niedrige Oberflächenspannung"
+  },
+  {
+   "id": "f70",
+   "c": "h",
+   "q": "Wie funktioniert eine Gore-Tex-Membran?",
+   "a": "expandiertes, mikroporöses PTFE: wasserundurchlässig, aber Wasserdampf (Schweiß) kommt durch"
+  },
+  {
+   "id": "f71",
+   "c": "h",
+   "q": "Polymerisation zu Teflon?",
+   "a": "n F₂C=CF₂ (Tetrafluorethen) → [–CF₂–CF₂–]ₙ, mit Radikalbildner"
+  }
+ ]
+}

@@ -40,7 +40,7 @@
    "c": "k",
    "q": "Welche klimatischen Veränderungen erwarten Österreich durch den Treibhauseffekt? Was sind ihre Folgen?",
    "p": [
-    "Seit 1900 ca. <b>+3,1 °C</b>, mehr als doppelt so viel wie im globalen Schnitt",
+    "Seit 1900 ca. <b>+3,1 °C</b>, mehr als doppelt so viel wie im globalen Schnitt (Landmassen erwärmen sich stärker als Ozeane; seit den 1980ern ca. 0,5 °C pro Jahrzehnt)",
     "Veränderung: mehr Hitzetage und Tropennächte, längere Hitzewellen",
     "Veränderung: weniger Schnee, kürzere Winter",
     "Veränderung: mehr Dürren und gleichzeitig mehr Starkregen",
@@ -62,7 +62,7 @@
     "<b>CO₂</b> Kohlenstoffdioxid: Verbrennung fossiler Brennstoffe, Zement, Abholzung",
     "<b>CH₄</b> Methan: Rinderhaltung, Reisanbau, Mülldeponien",
     "<b>N₂O</b> Distickstoffmonoxid (Lachgas): Stickstoffdünger",
-    "<b>H₂O</b> Wasserdampf: Verdunstung"
+    "<b>H₂O</b> Wasserdampf: Verdunstung (zählt auch: <b>SF₆</b> Schwefelhexafluorid, Isoliergas in Hochspannungsanlagen, oder <b>FCKW</b> z. B. CCl₂F₂)"
    ],
    "m": "Die vier sichersten: <b>CO₂, CH₄, N₂O, H₂O</b> – „Auto, Kuh, Dünger, Wolke“. Immer Name, Formel und Quelle nennen."
   },
@@ -76,7 +76,7 @@
     "Frühling 2026: <b>432 ppm</b> = ca. 153 % des vorindustriellen Werts",
     "Anstieg wird schneller: 1960er ca. 0,9 ppm pro Jahr, letzte 15 Jahre ca. 2,5 ppm pro Jahr",
     "Eisbohrkerne: in den letzten 800.000 Jahren nie so hoch",
-    "Kurve zackig: Pflanzen der Nordhalbkugel nehmen im Sommer viel CO₂ auf, im Winter wird mehr abgegeben"
+    "Kurve zackig: Pflanzen der Nordhalbkugel nehmen im Sommer viel CO₂ auf, im Winter wird mehr abgegeben; Höchstwert im Frühling, Tiefstwert im Herbst"
    ],
    "m": "Zahlenleiter: <b>280 → 295 → 313 → 432 ppm</b> (vorindustriell → 1900 → 1958 → 2026). Tempo: 0,9 → 2,5 ppm pro Jahr. Die Zacken sind die Nordhalbkugel, die im Sommer CO₂ „einatmet“."
   },
@@ -92,7 +92,8 @@
     "Gase: <b>FCKW</b> (z. B. CCl₂F₂), <b>Halone</b> (bromhaltig, Feuerlöscher), CCl₄, CH₃Br, zunehmend N₂O",
     "FCKW steigen in die Stratosphäre, UV-Strahlung spaltet sie → Chlor-Radikale werden frei",
     "<b>Cl + O₃ → ClO + O₂</b> und <b>ClO + O → Cl + O₂</b>",
-    "Chlor wird nicht verbraucht = <b>Katalysator</b>; ein Cl zerstört bis zu 100.000 O₃"
+    "Chlor wird nicht verbraucht = <b>Katalysator</b>; ein Cl zerstört bis zu 100.000 O₃",
+    "<b>Montreal-Protokoll (1987)</b> verbietet FCKW; Erholung über der Antarktis erst ca. 2060–2070"
    ],
    "m": "Chlor ist ein <b>Pac-Man</b>: frisst O₃, spuckt O₂ aus und kommt unverändert zurück. Deshalb Katalysator und bis zu 100.000 Ozonmoleküle."
   },
